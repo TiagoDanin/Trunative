@@ -77,6 +77,17 @@ The blurred oval behind the form, the glow under the logo tile, the three gradie
 - Abstract is allowed where the product is abstract, and the test does not care about style: somebody who has not seen the app can say what the picture shows.
 - A drawing has to be good enough to be the thing. A trolley that reads as a tangle of lines, grass that reads as a smear, a jar that reads as a battery: each one is worse than the plain symbol from the icon set or a held photo frame, because it is the largest element on the screen and it looks broken. When the subject cannot be drawn well at that size, draw less of it, a silhouette or the one recognisable part, or use the photograph slot.
 
+## <Rule id="icon-art-set" description="Illustrations come from one hand" />
+
+The glyphs are one set under `icon-one-set`. The larger artwork owes the same, the empty state, the onboarding panel, the success moment, the hero, and it is where generated assets come apart first: each was produced on its own, so each carries its own light, its own line weight and its own idea of the palette, and side by side they read as stock bought from four shops.
+
+- A set exists when a short written brief exists that every piece answers to, and it exists before the first piece does. It says how things are rendered (line, flat fill, dimensional, photographic), which colour roles from `DESIGN.md` may appear and on which background they land, where the light falls, and what is allowed to appear at all, people, objects, a mascot or none of them. It lives in `DESIGN.md` next to the palette, in the sections that file already has.
+- A new piece is judged next to the pieces already in the app, at the size it will be drawn. Checked only against its own description it can match every word and still not belong.
+- Edges are where a generated piece gives itself away: a pale rim left by the ground it was made on, a dark fringe from a matte, blocks from compression. Look for them on both surfaces (`icon-dark`). Letters and signature-like marks are `icon-lettered`.
+- A piece is made for its slot. Its subject sits in the part of the frame the slot leaves free, clear of the text and the action sharing that frame and inside the insets, and a picture that needs cropping to fit was made for some other slot.
+
+How to produce a coherent set with an image model is in `references/icon-and-image-assets.md`.
+
 ## <Rule id="icon-stand-in" description="A domain with pictures in it gets pictures" />
 
 Some products are mostly text and some are not. Where the thing the screen is about has a look, what it looks like is content: the dish, the movement, the place, the garment, the room, the face of the person the row is about. A screen that replaces those with a glyph centred in a filled rectangle has not drawn its content, it has labelled the absence of it, and a column of those is the screen saying it has nothing to show. That is `icon-depicts` in the form it takes most often, because a glyph is easy and a picture is not.
@@ -177,6 +188,7 @@ Whatever the build sets as the display name on each platform, checked on the hom
 <Verify rule="icon-reserve">Every remote image outside a list takes its dimensions from the layout before the request is made, and nothing below it moves when it lands.</Verify>
 <Verify rule="icon-crop">Each image surface names one aspect ratio, or a fixed short list of them, plus one fill mode, and images crop rather than stretch or letterbox.</Verify>
 <Verify rule="icon-depicts">Every region larger than a touch target that is not text, a control or data depicts something nameable in the product, and no glow, blob, wash or abstract gradient stands where an image belongs.</Verify>
+<Verify rule="icon-art-set">A written brief for the artwork exists in `DESIGN.md`, every illustration answers to it and sits beside the others as one set, no edge shows a rim, fringe or compression blocks on either surface, and every subject sits in the free part of its slot.</Verify>
 <Verify rule="icon-stand-in">Everything the screen is about that has an appearance is shown as a photograph or a drawing of its subject, seeded so it stays with its item, rather than as a glyph on a filled rectangle; nothing that stands in for missing bytes ships; and no content artwork carries an added decorative frame.</Verify>
 <Verify rule="icon-alt">Every image either describes what it shows or is hidden as decoration, and no description is a file name or the word image.</Verify>
 <Verify rule="icon-lettered">No headline, price, date or call to action is painted into a bitmap: words are text over the artwork with room for translation and a measured ground, server-sent artwork carries its words as fields or as its description, and lettering that is the artwork ships per locale with an accessible name.</Verify>

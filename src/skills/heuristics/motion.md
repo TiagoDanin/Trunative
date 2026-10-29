@@ -4,7 +4,7 @@ A phone shows one screen at a time, so every screen replaces the last one outrig
 
 Generated screens fail this in a recognisable way: motion appears everywhere except the three places it was needed, an entrance animation on content that never changed, a pulse on a badge, a fade-in on the first screenful, and no fallback at all for a person who turned movement off.
 
-Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. Token values and per-stack API names are in `references/motion-tokens.md`.
+Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. What a drag does when it is let go is `touch-release`. Token values and per-stack API names are in `references/motion-tokens.md`.
 
 ## <Rule id="motion-job" description="Every animation answers a question, and there are three questions" />
 

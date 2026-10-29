@@ -210,6 +210,24 @@ Every `put`, `night`, `wm size`, overlay and airplane change above is a setting 
 
 Some defects only exist over time, and a capture of the settled screen shows none of them. Capture the screen while it loads and again once content arrives, and compare where things sit, since `state-loading` fails in the step between the two. Leave the screen open for a minute and look again: a relative time that never changes, a figure that should have refreshed, a banner that should have gone. Time the ordinary interactions, the sheet opening, the tab switching, the list returning, instead of judging them by feel.
 
+Movement has the same blind spot at a smaller scale: a capture shows where everything came to rest and nothing about how it got there. Some rules are only about that path, and for them the evidence is a recording, cut into frames and read in order, since a reader that takes images cannot play a video. Record what each rule names: a cold open through to the first content, for `splash-match` and `state-loading`; a back pressed straight after each event `nav-one-way` lists; a hand-built drag released once fast and once slowly backwards, for `touch-release`; a tap landing during a transition, for `motion-blocks`; and the same flow again with reduced motion on, for `motion-reduced`. In the frames, look for discontinuity: a surface whose colour differs in one frame from the frames either side of it, a position that jumps between two frames without passing through the frames between, an element whose last frame of a transition is not where it then rests. No still capture counts as evidence for these rules.
+
+<If stack="flutter,react-native,swiftui,compose,unity">
+```sh
+xcrun simctl io booted recordVideo flow.mov                  # iOS simulator, stopped with Ctrl+C
+adb shell screenrecord --time-limit 60 /sdcard/flow.mp4      # Android, then: adb pull /sdcard/flow.mp4
+ffmpeg -i flow.mov -vf fps=30 frames/%04d.png                # or any tool that writes the frames out
+```
+</If>
+
+<If stack="web">
+Record the page in the mobile browser on the iOS simulator or an Android device, the same way a native build is recorded, and split it into frames.
+</If>
+
+<If stack="other">
+Record the running screen the way this platform records one, and split the recording into frames.
+</If>
+
 A device the user is working on is theirs. Before changing a setting on it, font scale, display size, rotation lock, theme, locale, animations, language, say which, and put every one back before the hand-off, listing what was changed and restored. A test that leaves the phone at double text size or with rotation locked has broken the next thing the user tries.
 
 How the two are kept apart depends on the harness you are running in:

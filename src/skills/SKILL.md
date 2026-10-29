@@ -59,7 +59,7 @@ Opened on every screen, before writing. Every screen has colour, text, targets, 
 |---|---|---|
 | `heuristics/colors.md` | `color-` | palette roles and tokens, the default palette, ramps, the accent, colour that varies per item, gradients, dark theme, contrast, color as state |
 | `heuristics/typography.md` | `type-` | the platform type scale, roles per screen, weight and its distribution, typeface choice, measure, text scaling, real strings |
-| `heuristics/touch.md` | `touch-` | hit areas and spacing, controls inside controls and pictures of controls, thumb reach, where destructive actions go, press feedback, gestures and system edges, the long press menu, the keyboard as layout |
+| `heuristics/touch.md` | `touch-` | hit areas and spacing, controls inside controls and pictures of controls, thumb reach, where destructive actions go, press feedback, gestures and system edges, what a drag does when it is let go, the long press menu, the keyboard as layout |
 | `heuristics/buttons.md` | `button-` | one primary per screen, the emphasis ladder, button size, labels, button states, the FAB, chips, tabs and segmented controls, an action standing in the tab bar |
 | `heuristics/layout.md` | `layout-` | insets and safe areas, the spacing scale, grouping and density, radius and shape, one column, the width range, centring between unequal groups, fixed chrome, the floating tab bar and overlays, the first screenful, orientation |
 | `heuristics/composition.md` | `comp-` | a composition chosen between alternatives, how far apart candidates have to be, the moment of use deciding the arrangement, an arrangement that could only be this product's, sibling screens that are not one template |
@@ -67,7 +67,7 @@ Opened on every screen, before writing. Every screen has colour, text, targets, 
 | `heuristics/motion.md` | `motion-` | what earns an animation, the platform's own transitions, springs against durations, choreography, loops, panels that advance on a clock, motion that blocks input, cheap properties, reduced motion |
 | `heuristics/accessibility.md` | `a11y-` | names, roles and values, hidden decoration, focus order, announcements, focus containment, gesture alternatives, alternative input, the system settings, media, how to test it |
 | `heuristics/copy.md` | `copy-` | the word budget, the first word, voice, error wording, jargon, one term per thing, capitalisation, what absence says, sample content and its arithmetic, numbers, figures that describe the product, rationale text |
-| `heuristics/icons-and-imagery.md` | `icon-` | one icon set, icon weight, emoji standing in for an icon, vector and density, reserving space, cropping, artwork that depicts nothing, words painted into pictures and banners, dark variants, avatars, the app icon |
+| `heuristics/icons-and-imagery.md` | `icon-` | one icon set, icon weight, emoji standing in for an icon, vector and density, reserving space, cropping, artwork that depicts nothing, illustrations from one hand, words painted into pictures and banners, dark variants, avatars, the app icon |
 
 ### Extra
 
@@ -83,7 +83,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 
 | File | Prefix | Covers |
 |---|---|---|
-| `heuristics/navigation.md` | `nav-` | how deep the hierarchy goes, choosing between screen, tab, modal and sheet, a sheet that stays over a live layer, back and up, where the screen is, a value that scopes the whole screen (address, branch, day, mode), deep links, per-destination stacks, an item whose home is another section, search, state after interruption |
+| `heuristics/navigation.md` | `nav-` | how deep the hierarchy goes, choosing between screen, tab, modal and sheet, a sheet that stays over a live layer, back and up, doors that close behind the person (sign in, onboarding, purchase), where the screen is, a value that scopes the whole screen (address, branch, day, mode), deep links, per-destination stacks, an item whose home is another section, search, state after interruption |
 | `heuristics/lists.md` | `list-` | virtualisation, row density and the row as a target, separators, swipe actions, images, sections, the end of the list, refresh, selection, saving and favourites |
 | `heuristics/forms.md` | `form-` | one column, field count, persistent labels, required marks, choice groups and their limits, input type and keypads the app draws, sliders and ranges, autofill, when to validate, error recovery, what survives backgrounding, submit |
 | `heuristics/chat.md` | `chat-` | the transcript's anchor and where it opens, paging history upward, arrivals while reading, grouping and time, the row, the empty conversation, the composer's ceiling, the state of one message, attachments, presence, announcing an arrival |
