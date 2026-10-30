@@ -119,6 +119,18 @@ The patterns below the first four read who the person is. These four are what th
 - Shippable: every page has the exit that `sub-exit` requires, and the pages are not counted as onboarding progress (`sub-honest`).
 - Departs from: none.
 
+**Long question flow.** More than ten screens of questions before the product, each answer feeding the plan or the offer at the end.
+- Build: one question per screen as `onboard-questions` shapes it, a progress bar that covers them all, and the answers repeated by name on the plan and on the offer page.
+- Moves: trial starts and day zero conversion, from people who have already put the answers in.
+- Shippable: every answer is used where the person can see it, skip is on every screen, and the offer at the end is not counted as a step (`sub-honest`).
+- Departs from: `onboard-screens`.
+
+**Built for you wait.** A short screen between the questions and the result that lists the steps turning the answers into the plan, each filling as it completes.
+- Build: three or four steps named from the answers given ("Matching lessons to your level"), each tied to work the app really does with them, and the result screen opening on what they produced.
+- Moves: the perceived value of the plan, and conversion on the offer that follows.
+- Shippable: every step it names happens, and the screen is held no longer than that work plus the time to read the steps once.
+- Departs from: `motion-blocks`, when the screen is held for reading.
+
 **Quiet close.** The close control present but not competing with the offer.
 - Build: a small close in the top corner, in the secondary text colour, with the offer occupying the screen.
 - Moves: paywall dwell time and conversion.
@@ -370,6 +382,7 @@ These are not growth patterns but misrepresentation or taking money without a cl
 | A reminder switch that cannot remind, a close that opens a chain of offers | Trial timeline, exit offer |
 | Removing ads while some still show, unannounced | Remove ads as a product, with what stays named |
 | The result of a round, a test or a quiz the person finished, held back until they pay | The offer after the result, under `game-result` |
+| A personalising screen naming work that never happens, or first-run questions whose answers are thrown away | Built for you wait, long question flow |
 
 ## 4. Hand-back
 

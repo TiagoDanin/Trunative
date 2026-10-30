@@ -8,7 +8,7 @@ Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `st
 
 ## <Rule id="motion-job" description="Every animation answers a question, and there are three questions" />
 
-Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed. Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
+Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed, and where it completed something the person was counting toward, a run of days, a goal, a first, what it completed (`motion-milestone`). Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
 
 The frequent interactions are already animated, and the two platforms want different things done about it. On iOS, do not add motion to a switch, a row selection or a tab change: the system tuned those and a hand-written replacement trades something tuned for something invented. On Android those same components move from the theme's motion scheme, so a build that wants them calmer or livelier changes the scheme rather than animating the component where it is used.
 
@@ -66,7 +66,7 @@ An animation that repeats without end has no question to answer: the tap already
 - Auto-updating information gets the same control at any duration, because a figure that rewrites itself under the eye has no safe length.
 - Nothing flashes more than 3 times in any 1 second.
 - Every animation ends when its reason ends. One still running after its cause is gone is a bug with an animation on it.
-- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing.
+- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing. A milestone the person has just reached is an event rather than a first screenful, and it moves under `motion-milestone`.
 
 ## <Rule id="motion-autoplay" description="Video and animated images start because the user started them" />
 
@@ -93,6 +93,17 @@ A run of full-screen panels that moves on by itself, segments filling along the 
 Nothing waits for an animation to finish. A second tap during a transition does not queue a second transition, the back gesture interrupts whatever is playing, and no input is gated on a completion callback. This matters more the more often the animation runs: a sequence that charms once is an obstacle by the fiftieth launch.
 
 Anything the user cannot skip and did not ask for is the failure case: a splash sequence played out before the content is reachable, a success animation held for a beat after the work is done, a modal that cannot be dismissed until its entrance completes.
+
+## <Rule id="motion-milestone" evidence="device" description="A milestone is told as a sequence, and the person can leave it at any frame" />
+
+A day added to a run, a goal met, a first lesson finished: this is the one moment where motion may run longer than a transition, because it reports something the person did and will not see happen again today. It earns that length by telling the change in order, and it keeps it only by never holding anyone.
+
+- It plays on the event and nowhere else. Opening the app, coming back to the screen or scrolling past an old achievement shows the result still.
+- One subject per beat, in the order the change happened: what was reached, the evidence, the number, then what to do next. The figure moves in step with the marks that make it, so a count of days rises by one as each day is checked and the motion explains the number. A counter spinning by itself beside marks that all appear at once is two animations about one fact.
+- The action that follows has its place reserved and takes a tap from the first frame, and a tap anywhere else jumps the sequence to its final state. Nothing waits for it to finish (`motion-blocks`).
+- The marks end where they live. When the sequence hands over to the screen that keeps the record, a calendar, a progress page, the subject and the marks travel into their places there (`motion-choreo`) instead of vanishing and being drawn again.
+- The full sequence plays the first time a kind of milestone is reached. Later ones of the same kind keep the order and finish inside the ceiling `motion-duration` sets for anything an interaction waits on.
+- With reduced motion set (`motion-reduced`), the final state arrives at once with the number and every mark in place, and the success haptic still fires (`touch-feedback`). What is now true is written on the screen either way (`fb-silent-success`).
 
 ## <Rule id="motion-cheap" evidence="device" description="Hand-written animation moves transform and opacity, not layout" />
 
@@ -130,9 +141,10 @@ Motion is also never the only carrier of a change. Anything that says its piece 
 <Verify rule="motion-autoplay">Autoplay is gated on the platform setting, anything that autoplays has a visible stop, and a looping asset stops with its screen.</Verify>
 <Verify rule="motion-timed">Timed panels pause on a hold and on any interruption and resume on the same panel, the segments show position and total with a visible close on every panel, nothing advances under the screen reader or reduced motion, a panel's time follows its content and a panel holding a control waits, the end leads somewhere stated, and nothing that must be read sits on a timed panel.</Verify>
 <Verify rule="motion-blocks">No input, dismissal or back gesture is blocked by an animation, and a repeated tap does not queue a second one.</Verify>
+<Verify rule="motion-milestone">A milestone sequence plays only on its event, leads with one subject per beat, moves the figure in step with the marks that make it, accepts its action and a skip from the first frame, carries the marks into the screen that keeps them, shortens on later occurrences of the same kind, and under reduced motion shows the final state at once with the haptic and the sentence.</Verify>
 <Verify rule="motion-cheap">Layout properties are animated only by the framework's own layout animations, hand-written animation stays on transform and opacity, and the React Native animations declare the native driver.</Verify>
 <Verify rule="motion-reduced">The reduced-motion flag is read on every platform the app ships to, iOS substitutes rather than deletes, and the Android screen still reads with nothing animating.</Verify>
 
-<Device>Four of these are not answered from the file. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.</Device>
+<Device>Five of these are not answered from the file. `motion-milestone` is answered by tapping the action on the sequence's first frame, tapping elsewhere during it, reaching the same kind of milestone a second time, and reaching it once more with reduced motion on. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.</Device>
 
 </Check>

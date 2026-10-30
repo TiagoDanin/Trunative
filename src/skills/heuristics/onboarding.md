@@ -13,19 +13,32 @@ If the product genuinely needs a branded frame, it belongs at the head of the fi
 - It is short enough that skipping it would not be a feature, and nothing the user came for is waiting behind it. A branded sequence played out before the content is reachable is the failure case in `motion-blocks`.
 - It runs on the first run and not on later launches. A brand gate paid once is a decision; paid five times a day it is the slowest part of the product.
 
-## <Rule id="onboard-screens" description="Three panels of explanation is the ceiling, and skip is on every one" />
+## <Rule id="onboard-screens" description="Three to six screens before the product, ten at most, and no more than three of them explaining" />
 
-Count the full-screen panels between launching and the first real screen. Three is the ceiling this file sets, no platform states a number, and zero is a legitimate answer for an app whose home screen explains itself.
+Count every full-screen step between launching and the first real screen: the panels that explain, the questions, and the screen that closes the flow. Three to six is the range this file sets, ten is the most it allows, no platform states a number, and zero is a legitimate answer for an app whose home screen explains itself. Inside that count the panels that only explain stop at three, and the rest of the room belongs to questions that pass `onboard-questions` and to the product's first action. A purchase offer and a system permission dialog are not steps and are not counted (`sub-honest`, `onboard-ask-order`).
 
-- Each panel shows the product actually doing the thing. A drawing and a slogan is what a generated first run reaches for by default, which is why the three-dot pager of stock illustrations is the single most recognisable first-run shape there is. If a panel would work unchanged in a competitor's app, it is not carrying anything.
+- Each panel shows the product doing the thing it is for. Real fragments of the interface count, a statement with its total, a lesson card with its first word, a map with the route drawn, and so does a character the product itself uses. Artwork and a slogan alone do not: if a panel would work unchanged in a competitor's app, it is not carrying anything. The artwork answers to `icon-art-set`.
+- The frame holds still while the content changes. The headline starts at the same height on every step, the primary button keeps its place, size and style, and the progress keeps its place, so moving forward replaces one region instead of redrawing the screen. The button's label changes where the step commits to something ("Build my plan", "Start the first lesson"), not merely for variety.
 - Skip is visible on every panel, meets `touch-floor`, and lands on the app rather than on a sign-in screen.
 - Skipping is permanent. The flow does not come back on the next launch, and it stays reachable from settings or help for whoever wants it later.
 - A first run of more than one step says where the user is in it, through a pager or a progress indicator that cannot be mistaken for decoration or for something to tap. Someone who can see two steps left finishes them; someone counting an unmarked sequence quits. Where the steps are fields, `form-steps` owns the rest.
 - The panels are content, so they reflow at the largest text setting rather than clipping the button off the bottom: `type-scaling`.
 
-**Default.** Three panels at most, and none where the first screen explains itself.
-**Exception.** A first run that is setup and not explanation: pairing a device, importing an account, choosing what a feed is built from. Those steps are the product's first real action and they take as many screens as the task has steps, under `form-steps` and `onboard-resume`. The ceiling counts panels that only explain.
-**Reason required.** What each step beyond the third collects or connects, and that the app cannot do its job without it.
+**Default.** Three to six steps with no more than three of them explaining, or none at all where the first screen explains itself.
+**Exception.** Seven to ten steps, where every step past the sixth is a question or the product's first action. Separately, a first run that is setup rather than explanation, pairing a device or importing an account, takes as many screens as the task has steps, under `form-steps` and `onboard-resume`, and those steps sit outside the count.
+**Reason required.** For each step past the sixth, what its answer or its action changes in what the person gets. Past ten, no reason passes this rule.
+
+## <Rule id="onboard-questions" description="A question in the first run earns its screen by changing what comes next" />
+
+A first-run question is a step paid for with a decision, on a device where leaving is a home swipe. It is worth that only when the answer changes something the person will see. The mechanics of the choice, its limit and its running count, are `form-choice`, and back moving one step is `form-steps`. This rule owns whether the question is there at all.
+
+- Every answer is used where the person can see it, before the flow ends or on the first real screen: the plan it shaped, the content it filtered, the name the next headline greets with. An answer kept only for analytics, or not kept at all, makes the question a test of patience, and the question goes.
+- The answer comes back on the next screen. Showing the chosen goal on the plan, or the name in the heading, is what tells the person that answering did something.
+- One question per screen. The options are large targets carrying a picture or icon, a title, and at most one line under it, so a choice is recognised at a glance rather than parsed.
+- Every question can be passed: a skip, a "not sure" option, or a sensible answer already selected. Where an answer can be changed later, a line beside the button says so and names where.
+- A question that needs the keyboard is the exception. Typing belongs in the first run where it is the product's own action, the first note or the first message, or where it is the name the next screen greets with.
+- A sensitive answer, health, money, religion, sexuality, is asked under one line saying where it is kept and who can see it, on that question's own screen rather than on a privacy panel several steps earlier.
+- Questions count toward `onboard-screens`, and the progress the flow shows covers them.
 
 ## <Rule id="onboard-in-place" description="A tour is what gets built when the interface does not explain itself" />
 
@@ -43,7 +56,7 @@ Sort the setup into two lists: what the app cannot start without, and what can b
 - Ship a working default instead of asking, which is `set-default-first`.
 - No rating prompt and no purchase ask before the user has seen the product work. Where a purchase ask is placed in the flow anyway, it is not one of the steps a progress bar counts, and closing it lands in the product (`sub-honest`).
 - The first run does not wait on a download. Content packs, models and offline data arrive in the background while the app is already usable.
-- Terms and licensing are not one of the three panels. Where consent is legally required it is one line with a link at the point it applies, not a wall to scroll to the bottom of.
+- Terms and licensing are not a step of the flow. Where consent is legally required it is one line with a link at the point it applies, not a wall to scroll to the bottom of.
 
 ## <Rule id="onboard-ask-order" description="A permission dialog during the first run is the exception, and it costs a screen" />
 
@@ -78,6 +91,8 @@ The account screen is the most expensive screen in the app: it arrives before an
 Run it on a device from a clean install and count the taps between the icon and something real. That count is a design decision somebody makes on purpose or inherits by accident, and every screen this file argues about is one line of it.
 
 - Real means the product's action, not the app's: a note written, a track played, a receipt scanned. Finishing the tour is not an action.
+- The first action can be a step of the flow itself. Asking for the first note, the first photo or the first answered exercise as the last step, before any account or offer, is the strongest ending a first run has, because the person leaves it having already used the product.
+- The closing screen shows what now exists: the thing they made, the plan their answers built, the first mark on the record. A screen that only announces readiness, a heading and a button over artwork, has nothing to close on, and it counts as one of the panels that explain.
 - Where the law puts a gate in front of that, identity or age verification, the gate is named as one and designed as one. It is not onboarding to be trimmed, and it is the one thing `onboard-defer` cannot defer.
 - A first run that completes into a blank home screen has failed with a perfect completion rate. That landing screen is the first-use empty from `state-empty`.
 
@@ -93,13 +108,14 @@ The system reclaims backgrounded apps without asking, and a setup flow is exactl
 <Check>
 
 <Verify rule="onboard-splash">Any branded frame sits after launching, is brief, blocks nothing, and does not run on later launches.</Verify>
-<Verify rule="onboard-screens">Three or fewer explanation panels, each showing the real product, with skip on every one, skip permanent, progress shown wherever there is more than one step, and the flow findable afterwards.</Verify>
+<Verify rule="onboard-screens">Six steps or fewer, or up to ten where every step past the sixth is a question or the first action with its reason written; no more than three panels that only explain; each panel showing the real product; headline, button and progress in the same place on every step; skip on every one, skip permanent, progress shown wherever there is more than one step, and the flow findable afterwards.</Verify>
+<Verify rule="onboard-questions">Every first-run question has an answer used visibly before the flow ends or on the first real screen, one question per screen, each one passable, sensitive answers asked under a line on where they are kept, and the keyboard used only for the product's own action or the name.</Verify>
 <Verify rule="onboard-in-place">Teaching happens at the control it applies to, one tip at a time, dismissible, never blocking, and nothing explains the phone.</Verify>
 <Verify rule="onboard-defer">Every setup step left in the flow is one the app cannot start without; the rest have defaults, and no rating, purchase, download or licensing wall sits in the path.</Verify>
 <Verify rule="onboard-ask-order">Zero system permission dialogs before the first real screen, or exactly one for a resource the app cannot function without, behind a single-button explanation screen, with a refusal reaching the reduced app.</Verify>
 <Verify rule="onboard-look-first">The app can be used before an account exists, the sign-in attaches to the feature that needs it, work made beforehand survives it, and the screen says why.</Verify>
 <Verify rule="onboard-account">Account deletion and social disconnection are both reachable in the app, any social login has an equivalent beside it or falls under a named exemption, credentials go through the platform's own UI, a new device restores the session, and only required data is collected at creation.</Verify>
-<Verify rule="onboard-first-action">The first run ends on the product's own action rather than a blank screen, with any legal gate named as one.</Verify>
+<Verify rule="onboard-first-action">The first run ends on the product's own action rather than a blank screen, the closing screen shows what now exists rather than only announcing readiness, and any legal gate is named as one.</Verify>
 <Verify rule="onboard-resume">The step is persisted as it completes and the done flag is read before the first draw, so a process kill resumes the step and a second launch shows nothing.</Verify>
 
 <Device>`onboard-splash`, `onboard-first-action` and `onboard-resume` are answered from a clean install on a device, in both appearances, with the process killed mid flow the way the system would kill it. None of them can be settled by reading the router, because a flow that is correct in the file is exactly the one that starts over from panel one.</Device>

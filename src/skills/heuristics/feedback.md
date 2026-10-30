@@ -23,7 +23,7 @@ People expect what they did to work, so the outcome worth reporting is failure. 
 
 Confirm explicitly only what the screen cannot show: money moved, something went to another person, a file left the device, an item was removed from a list the user is no longer looking at. Anything irreversible or financial takes the confirmation `state-queued` already specifies, which no transient rung can be.
 
-A completion screen, the full-screen moment after a booking, a transfer, a sign-up or the end of a lesson, is that confirmation at its largest, and it earns the screen only by what it says. It states what is now true and what happens next, with a time where there is one: arrives Thursday, leaves the account tomorrow, starts at nine. It offers the action that follows from it, and it costs one tap to leave. A celebration drawn on top of that sentence is fine, one drawn instead of it is not, and none of it holds the person still (`motion-blocks`).
+A completion screen, the full-screen moment after a booking, a transfer, a sign-up or the end of a lesson, is that confirmation at its largest, and it earns the screen only by what it says. It states what is now true and what happens next, with a time where there is one: arrives Thursday, leaves the account tomorrow, starts at nine. It offers the action that follows from it, and it costs one tap to leave. A celebration drawn on top of that sentence is fine, one drawn instead of it is not, and none of it holds the person still (`motion-blocks`). How a milestone moves is `motion-milestone`.
 
 ## <Rule id="fb-confirm-test" description="Uncommon and irreversible, both at once" />
 
