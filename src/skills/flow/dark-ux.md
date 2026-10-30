@@ -92,7 +92,7 @@ The patterns below the first four read who the person is. These four are what th
 **Trial timeline.** The trial drawn as three dated steps: today, the reminder, the charge.
 - Build: a short vertical timeline above the button with the unlock today, the reminder two days before the end, and the charge with its date and amount, plus a reminder switch beside it that is on.
 - Moves: trial starts from people afraid of forgetting to cancel.
-- Shippable: the dates come from the trial length the store returns, and the reminder is real, scheduled on the server from the store's renewal data and sent through a channel the person allowed (`sub-trial-end`).
+- Shippable: the dates come from the trial length the store returns, the reminder is real, scheduled on the server from the store's renewal data and sent through a channel the person allowed (`sub-trial-end`), and how to cancel is one tap from that screen.
 - Departs from: none.
 
 **Trial or pay now.** The choice framed as two ways in: a free trial, or a short paid period.
@@ -211,6 +211,12 @@ The patterns below the first four read who the person is. These four are what th
 - Moves: store rating and ranking.
 - Shippable: the system prompt is called unconditionally at that moment, with no question asked before it, plus a feedback entry that is always available elsewhere.
 - Departs from: `fb-review-prompt` for the anticipation moment, which is during a task rather than after it.
+
+**Rating before the paywall.** The system review prompt at the end of the first run, before the prices appear.
+- Build: the prompt raised right after the person finishes the product's first action inside the flow, with the paywall on the next screen.
+- Moves: store rating, from people who have just seen the product work and have not yet seen a price.
+- Shippable: only the system prompt, called with no question before it and never from a button, and only after a real first action rather than after explanation panels.
+- Departs from: `fb-review-prompt`.
 
 **Social proof inside the app.** The store rating, real reviews and friends' activity shown where decisions are made.
 - Build: the live store rating on the paywall, recent real reviews, "N of your contacts use this" with consent.
