@@ -65,6 +65,16 @@ Interaction is a way to get more, never the only way to get the essential. Put t
 - Decide per chart whether every mark is a stop or whether groups of marks are, then write each label with the value and the context that makes it mean something, such as its date or its category. Actual values, not "rapidly" or "almost", and no ambiguous abbreviation: "June 6" and "60 minutes" rather than "6/6" and "60m". Naming a control is `a11y-name`; this is naming the data inside it.
 - Once the marks carry those labels, hide the visible axis and tick labels from assistive technology so the same numbers are not read twice.
 
+## <Rule id="data-change" description="A figure moves from the value last seen, and every comparison names what it compares against" />
+
+A number on a stats screen is read against something: what it was, a goal, other people, an object the reader can picture. Left unnamed, that something is invented by the reader, and an animation from zero invents it for them.
+
+- A figure animates only from the value the person last saw to the new one, and appears still when nothing changed. Counting up from zero or a placeholder on every visit tells the person the value is new each time (`motion-loop`). The first visit after an event is the case that moves, under `motion-milestone`.
+- A change figure names its base, since last week, since you joined, versus your goal, and carries its sign as a glyph or a word as well as a colour (`color-not-alone`). "+12%" in green is a direction with nothing to be measured from.
+- A comparison with other people names the group and the period it was computed over: "top 5% of runners in your city this year", never "top 5%" alone. The figure is read from the data at display time (`copy-claims`).
+- A figure translated into something familiar, a height in buses, a distance in laps of a track, carries its conversion in one line, the same way `gamify-points` asks it of points.
+- Changing the period or the range keeps the axis and the encoding, moves the marks from their old values to their new ones, and writes the selected period in the header above the chart. An axis that has to grow relabels its ticks visibly as it does, so a bar that got shorter is not read as a value that fell.
+
 ## <Rule id="data-time-relative" evidence="device" description="Relative time ages while it is on screen, and it has a written crossover" />
 
 Take the string whole from the platform's relative formatter and place it on its own. Those strings are built as standalone phrases, and embedding one in a sentence is not reliably grammatical.
@@ -167,6 +177,7 @@ They are three different facts and they must not render as the same glyph. Zero 
 <Verify rule="data-chart-earns-it">Every chart shows a trend, a comparison or a part to whole; a single value in a range is a labelled number or a gauge; and any unfamiliar chart shape ships with the sentence that explains it.</Verify>
 <Verify rule="data-chart-scale">Units appear once, ticks follow a recognisable sequence, the axis lower bound is a stated decision, series are labelled on the plot and separable without hue, and the chart still reads at the largest text step.</Verify>
 <Verify rule="data-chart-reach">The headline figure is in text without interaction, the scrub target is the plot area at the touch floor, and the marks carry accessibility labels with values and context in a tree that was actually built.</Verify>
+<Verify rule="data-change">Figures animate only from the last value seen and sit still when unchanged, every change names its base and carries a sign beyond colour, every comparison with others names its group and period, a familiar-object translation shows its conversion, and a period change keeps the encoding, moves the marks, names the period in the header and relabels a growing axis visibly.</Verify>
 <Verify rule="data-time-relative">Relative strings come whole from the platform formatter, the crossover to absolute and the floor are named constants, on-screen labels are recomputed, and no span is measured against a constant year.</Verify>
 <Verify rule="data-time-instant">Instants are stored with a zone where the zone is a fact, calendar dates are never zone converted, the clock setting is read on Android, and no formatted string is parsed or asserted against.</Verify>
 <Verify rule="data-units">One measurement system per screen, converted at the display edge without gaining precision, and no figure reaches the screen without its unit on it or over its column.</Verify>
