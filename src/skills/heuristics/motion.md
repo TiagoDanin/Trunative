@@ -66,7 +66,7 @@ An animation that repeats without end has no question to answer: the tap already
 - Auto-updating information gets the same control at any duration, because a figure that rewrites itself under the eye has no safe length.
 - Nothing flashes more than 3 times in any 1 second.
 - Every animation ends when its reason ends. One still running after its cause is gone is a bug with an animation on it.
-- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing. A milestone the person has just reached is an event rather than a first screenful, and it moves under `motion-milestone`.
+- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing. A milestone the person has just reached is an event rather than a first screenful, and it moves under `motion-milestone`. A character reacting to an answer or an event moves once, in one beat, and then holds still; the same character bobbing beside the question it asked is the loop this rule removes.
 
 ## <Rule id="motion-autoplay" description="Video and animated images start because the user started them" />
 

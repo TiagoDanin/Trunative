@@ -7,7 +7,7 @@ It builds the patterns large consumer apps use to move those numbers. Most of th
 ## 1. How it runs
 
 1. **Name the number.** One metric per run, said in one line, with the screens it lives on. A pattern is chosen because it moves that metric, never because it is in the list.
-2. **Pick from section 2.** Usually two or three patterns that pull the same metric from different sides: a paywall pattern and a reminder pattern, or a streak and a reward.
+2. **Pick from section 2.** Usually two or three patterns that pull the same metric from different sides: a paywall pattern and a reminder pattern, or a streak and a reward. A first run carrying every onboarding pattern at once reads as the category template, which is the failure `onboard-own` names; each pattern picked is built in the product's own material rather than in the shape the catalogue describes.
 3. **Build it** through `flow/build.md`, and through `flow/spec.md` first when it changes hierarchy, actions, states or navigation, which a new paywall, a cancel flow or a reward screen always does.
 4. **Record the departures.** For every rule id under **Departs from**, write an exception in `STACK.md`, scoped to the screen: the metric as the reason, and who pays the cost. `references/accepted-exceptions.md` says what a good one looks like, and review then scores that rule `n/a` instead of a violation. The nine always in scope and every P0 rule admit no exception, so the pattern is built inside them: a quieter close is still a target that meets `touch-floor` and `color-contrast`.
 5. **Build the shippable conditions with it.** Each entry lists what keeps the app in the stores and out of a regulator's file. They are part of the pattern, not advice about it, and a pattern shipped without them is the version that gets the app removed.
@@ -77,6 +77,12 @@ The patterns below the first four read who the person is. These four are what th
 - Shippable: the comparison plan is on the same screen and named in the badge, and every option leads with its billed amount (`sub-discount`, `sub-billed-first`).
 - Departs from: none.
 
+**Pick your trial price.** The person chooses what to pay for the trial from three or four amounts, with the cost of running it named beside the highest.
+- Build: the same trial behind every amount, the highest one marked as what the trial costs the company, and the choice shown again on the receipt.
+- Moves: trial starts, from people who feel they set the price, and revenue from those who pick the higher amounts.
+- Shippable: every amount buys the identical trial, what it renews into is written on the same screen (`sub-trial-end`), and the lowest amount is never hidden below the fold.
+- Departs from: none.
+
 **Lifetime option.** A one time purchase priced near the annual plan, beside the subscriptions.
 - Build: a non consumable product as a third option, labelled as paid once, restorable like the subscription.
 - Moves: conversion of people who refuse subscriptions, and cash up front.
@@ -124,6 +130,30 @@ The patterns below the first four read who the person is. These four are what th
 - Moves: trial starts and day zero conversion, from people who have already put the answers in.
 - Shippable: every answer is used where the person can see it, skip is on every screen, and the offer at the end is not counted as a step (`sub-honest`).
 - Departs from: `onboard-screens`.
+
+**Attribution question.** "How did you hear about us?" as one of the first-run questions.
+- Build: one screen of large options naming the real channels (a video app, a friend, a search, the store), and the answer stored against the install.
+- Moves: knowing which channel brings the people who pay.
+- Shippable: skip is on the screen and the answer feeds nothing but analytics, which is what makes it a departure.
+- Departs from: `onboard-questions`.
+
+**Projection chart.** A chart of where the person will be by a date, drawn from their answers, shown just before the plan and the offer.
+- Build: a line from today's value to the goal with the date at the end ("158 lb by 7 April", "B1 by March"), computed from the pace they chose and the product's typical progress for that pace.
+- Moves: conversion on the offer that follows, from a goal that now has a date.
+- Shippable: the curve comes from the product's own outcome data for people with similar answers, and the chart says it is an estimate. A curve drawn to look good is a claim `copy-claims` refuses.
+- Departs from: none.
+
+**With versus without.** A chart comparing the result with the app against the result alone, shown between the questions and the plan.
+- Build: two bars or two curves, the person's own goal on the axis, the gap labelled ("2x the progress"), and a line saying where the figure comes from.
+- Moves: perceived value before the offer.
+- Shippable: both sides come from a measurement the product can name, a study or its own retention data, and the source line is on the screen (`copy-claims`). A gap drawn to persuade with nothing behind it is not built.
+- Departs from: none.
+
+**Commitment pledge.** The person commits out loud before the plan starts: a held button, a signature, "I promise", with the date written beside it.
+- Build: a screen restating the goal they chose and the daily amount, a control held for a second to commit, and the date of the promise kept on their profile and shown on their first streak.
+- Moves: day 1 and day 7 retention.
+- Shippable: skipping it is one tap and changes nothing in the product, and nothing later uses the promise to shame them.
+- Departs from: `onboard-screens`, for the step it adds.
 
 **Built for you wait.** A short screen between the questions and the result that lists the steps turning the answers into the plan, each filling as it completes.
 - Build: three or four steps named from the answers given ("Matching lessons to your level"), each tied to work the app really does with them, and the result screen opening on what they produced.
@@ -389,6 +419,7 @@ These are not growth patterns but misrepresentation or taking money without a cl
 | Removing ads while some still show, unannounced | Remove ads as a product, with what stays named |
 | The result of a round, a test or a quiz the person finished, held back until they pay | The offer after the result, under `game-result` |
 | A personalising screen naming work that never happens, or first-run questions whose answers are thrown away | Built for you wait, long question flow |
+| A spin wheel or scratch card whose discount was decided before it turned, a close button held back behind a timer, "offer ends when you leave this screen" for an offer that comes back | Exit offer with the discount stated plainly, quiet close, expiring personal offer |
 
 ## 4. Hand-back
 

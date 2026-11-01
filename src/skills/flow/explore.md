@@ -12,11 +12,15 @@ Variation is not exploration. Spacing, radius, type size, wording, colour and th
 
 Before any candidate, write one line describing the layout this screen would get if nobody thought about it: the regions, top to bottom, and where the action lands. Be literal about it.
 
+When the task is a flow rather than one screen, a first run above all, the default is the sequence its category ships, and it gets the same line. For a consumer subscription that sequence is well worn: a character welcomes, questions arrive one per screen, a loading screen names the plan being built, a projection and some proof follow, the paywall carries a trial timeline, a streak closes. The flow's candidates then differ in the relations of the flow, not of a screen: the medium the questions are asked through (a form, a conversation, a round of play, the camera, the product's own surface), where the first action happens and what the person makes in it, where the offer sits, and how the end is marked. Two flows that only reorder the same steps, or reskin them, are one candidate.
+
 ```text
 Default: top bar, a row of filter chips, equal cards in one column, a full-width button pinned low.
 ```
 
 When the user supplied an arrangement, a mockup, a sketch, a screen from another app they want this one to follow, that arrangement is the conventional candidate, written off the reference and not from memory. The other two lenses still run, since the user may not have seen the alternatives, but the supplied one is what they asked for: a different winner is a departure `flow/spec.md` puts in front of them beside the reference, and `comp-distinct` is never the reason to leave it.
+
+A reference that is a whole flow, or an app the user names without attaching it ("the way Duolingo does it"), is inventoried before any candidate is written: every step in order, and on each step the character and what it says, the motion, the sound, the proof shown, the offer, the permission asked and the question asked. A named app is looked up, through its store screenshots, a screen recording or a published teardown; where none can be reached, say so to the user rather than writing the flow from memory, because the remembered version is the cleaned-up one, and what gets cleaned up is precisely what made it work. The conventional candidate keeps every item on that inventory. Dropping one is a departure like any other, listed for the user with its reason, whether the item is a celebration, a proof panel, a mascot's line or an offer.
 
 That line is not a candidate yet. It is the thing the other candidates are measured against, and writing it down is what stops it from arriving later under a different name. It may still win in step 5, as the conventional candidate, with a reason. What it may not do is win because nothing else was on the table, or be the first thing written: when the candidates are written one after another, the spatial and the contextual ones come first and the conventional one last, so that the familiar layout is never the text the other two are written under.
 
