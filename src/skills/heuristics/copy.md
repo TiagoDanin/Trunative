@@ -29,6 +29,7 @@ A list row, a settings label, a section header and a notification line are all r
 ## <Rule id="copy-voice" description="Second person, present tense, active, and nobody is 'the user'" />
 
 - The reader is you. Not the user, not I or my. A possessive is usually dead weight, since Favourites says what Your favourites says in one word instead of two.
+- One speaker may say I: a character the art brief gives a voice, inside its own bubble (`icon-character`). Everything else on the screen is still the app speaking to you.
 - A control that names a thing is a noun: Notifications, not Notify me. Keep sentences for where the app is genuinely speaking to the reader.
 - Active voice, present tense, and the subject of a failure is the thing that failed. "Messages did not load" beats "We had trouble loading your messages". We and our stand for the company or they come out, and in an error they stand for nobody.
 - Cut please, sorry, oops, uh-oh and the exclamation mark. An alert about money, access or data owns the whole screen while it stands there, so the reader has nothing else to look at and the performance is all that is on offer.
@@ -143,7 +144,7 @@ Grep the view layer for digits inside display strings. Each hit is a claim, and 
 
 <Verify rule="copy-budget">No title wraps past 2 lines, no body runs past 1 sentence without a new fact in it, and no alert answer exceeds 2 words.</Verify>
 <Verify rule="copy-first-word">0 destination rows open with a generic verb, and 0 strings in a scannable column repeat their header or lead with a negated term.</Verify>
-<Verify rule="copy-voice">0 occurrences of "the user", "I", "my", "please", "sorry", "oops" and "!" in user-facing strings, "we" only where the sentence is about the company, and 0 gendered references the sentence does not need.</Verify>
+<Verify rule="copy-voice">0 occurrences of "the user", "please", "sorry", "oops" and "!" in user-facing strings, "I" and "my" only inside a declared character's bubble, "we" only where the sentence is about the company, and 0 gendered references the sentence does not need.</Verify>
 <Verify rule="copy-tells">0 em dashes and 0 en dashes in the string catalogue, 0 sales vocabulary anywhere in the interface, 0 chat leftovers, and no label above a headline or caption under a button that carries no fact.</Verify>
 <Verify rule="copy-error">Every string reporting a failed operation carries all 3 answers, the distinct failure sentences match the distinct moves rather than the 4 classes, and 0 of them lead with a code, blame the reader or spell out a settings path.</Verify>
 <Verify rule="copy-jargon">0 mechanism words, exception names or HTTP numbers in the string catalogue, sync, cache and queue only where the reader uses the word too, and every acronym either known to the audience or spelled out once.</Verify>

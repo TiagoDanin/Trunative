@@ -44,6 +44,7 @@ A free trial turns into a charge with no action from the person. Knowing when is
 
 - The options are a single-choice group: one selected at a time, the selection legible without colour (`color-not-alone`), and each option read as a radio with its name, billed amount, period and selected state (`a11y-name`).
 - Preselecting an option is allowed. The button commits to the option visibly selected, and that option's billed amount is on the screen.
+- Every option is visible at once, and selecting is a tap. A carousel that pages one plan into the centre, or a collapsed row that hides the rest, changes what the button buys by a swipe or a scroll, and leaves the plan the saving is measured against off the screen (`sub-discount`).
 - The button names what happens, starting a trial or paying now, with the amount where it is not the wallet button (`button-label`). Continue on a button that starts a charge describes nothing.
 - A plan reached through a "view all plans" link answers to every rule in this file on the screen it opens.
 - Someone already subscribed who reaches the paywall sees their plan, its renewal date and the way to change it, never a purchase of what they already have.
@@ -66,6 +67,7 @@ Play lists a trial whose dismiss button is missing or hard to see as a violation
 - What is bought is described before the price is asked for, and people may look at the product first (`onboard-look-first`).
 - A paywall placed inside onboarding is not a step of its progress, and closing it lands in the product (`onboard-first-action`).
 - Ratings, user counts and rankings shown beside the offer are claims under `copy-claims`.
+- A result the purchase might produce, drawn in the product's own live components, counters climbing on the person's post, their score improving, a chart of their data, is labelled as an estimate on the same frame and says where the figure comes from. Drawn without the label it reads as something that already happened.
 - The terms are legible at the size of everything else, not the smallest grey on the screen.
 
 ## <Rule id="sub-children" severity="p1" description="In an app declared for children, buying sits behind a parental gate" />
@@ -92,9 +94,9 @@ A manage-subscription entry buried several levels down reads as obstruction. It 
 <Verify rule="sub-billed-first">On every option the billed amount and period are the largest price, equivalents and savings are smaller and share one unit across options, and no trial price stands in for a plan price.</Verify>
 <Verify rule="sub-discount">Every struck reference is a store or actually charged price, no reference is computed from the sale price, and every saving names its comparison plan and is derived from store prices, rounded down.</Verify>
 <Verify rule="sub-trial-end">The trial end date, the amount billed then and its period sit beside the button at body size, the date comes from the store's trial length, any reminder control is wired to a reachable channel and scheduled on the server, and a trial switch updates the label and the billing line.</Verify>
-<Verify rule="sub-plan-choice">The plans are a single-choice group read as radios with name, billed amount, period and state, the button commits to the visibly selected option, its label names a trial or a charge, and an existing subscriber sees their plan rather than a purchase.</Verify>
+<Verify rule="sub-plan-choice">The plans are a single-choice group read as radios with name, billed amount, period and state, all visible at once and selected by a tap rather than a swipe, the button commits to the visibly selected option, its label names a trial or a charge, and an existing subscriber sees their plan rather than a purchase.</Verify>
 <Verify rule="sub-exit">An exit is present from the first frame, meets the touch floor, reaches 3:1 against the rendered background, survives every supported orientation, does not share its corner with restore, help or sign in, and leads to at most one further offer whose close leaves, with a cancelled system sheet treated as a no rather than an error.</Verify>
-<Verify rule="sub-honest">Every deadline is server owned and survives reinstall, the offer is described before the price, an onboarding paywall is outside the progress and closes into the product, and the terms are body size.</Verify>
+<Verify rule="sub-honest">Every deadline is server owned and survives reinstall, the offer is described before the price, an onboarding paywall is outside the progress and closes into the product, a simulated result is labelled as an estimate with its source, and the terms are body size.</Verify>
 <Verify rule="sub-children">Where the app declares a child audience, every purchase sits behind a parental gate and currency prices are distinguishable from money.</Verify>
 <Verify rule="sub-restore">A labelled restore control exists, is reachable from the paywall away from the exit, and reports its result.</Verify>
 <Verify rule="sub-cancel">A link to the system cancellation page is reachable from the account area rather than buried.</Verify>

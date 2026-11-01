@@ -89,6 +89,17 @@ The glyphs are one set under `icon-one-set`. The larger artwork owes the same, t
 
 How to produce a coherent set with an image model is in `references/icon-and-image-assets.md`.
 
+## <Rule id="icon-character" description="A character reacts to what already happened, speaks in live text, and never works on a decision" />
+
+A mascot is the one picture on the screen with a face, so it is read before the headline and believed before the figure. That is the reason to have one, and the reason it is held to more than the rest of the art set.
+
+- Its emotion follows the outcome of an act already done. A good result gets a pleased pose. A poor result gets a neutral or encouraging pose, never distress: no tears, no injury, no character hugging its knees over a low score. Practice is where a poor result is the material working (`learn-stakes`).
+- No emotion is aimed at a decision the person has not made yet: buying, staying, coming back, leaving. A character that looks sad beside a cancel button or excited beside a price is selling, which is `sub-honest` and, for children, `sub-children`.
+- Its words are live text in a bubble anchored to it, one sentence at a time, never lettered into the art (`icon-lettered`). The screen reader reads the line together with who is speaking. The character may say "I" where the art brief gives it a voice (`copy-voice`).
+- A price, terms, an error, a permission reason and anything the person has to act on are said by the app, in the app's voice, never put in the character's mouth.
+- Where its form stands for a value, a plant that grows, a statue carved further, a creature that evolves, each stage maps to a stated threshold and the number stays printed beside it (`gamify-level`). The drawing adds to the figure and never replaces it.
+- It moves in one beat on its event and then holds still or leaves (`motion-loop`). It stays clear of controls and of the text it is next to, in the slot the piece was drawn for.
+
 ## <Rule id="icon-stand-in" description="A domain with pictures in it gets pictures" />
 
 Some products are mostly text and some are not. Where the thing the screen is about has a look, what it looks like is content: the dish, the movement, the place, the garment, the room, the face of the person the row is about. A screen that replaces those with a glyph centred in a filled rectangle has not drawn its content, it has labelled the absence of it, and a column of those is the screen saying it has nothing to show. That is `icon-depicts` in the form it takes most often, because a glyph is easy and a picture is not.
@@ -190,6 +201,7 @@ Whatever the build sets as the display name on each platform, checked on the hom
 <Verify rule="icon-crop">Each image surface names one aspect ratio, or a fixed short list of them, plus one fill mode, and images crop rather than stretch or letterbox.</Verify>
 <Verify rule="icon-depicts">Every region larger than a touch target that is not text, a control or data depicts something nameable in the product, and no glow, blob, wash or abstract gradient stands where an image belongs.</Verify>
 <Verify rule="icon-art-set">A written brief for the artwork exists in `DESIGN.md`, any character in it has its poses listed per state and appears only in those, every illustration answers to it and sits beside the others as one set, no edge shows a rim, fringe or compression blocks on either surface, and every subject sits in the free part of its slot.</Verify>
+<Verify rule="icon-character">A character's emotion follows an outcome already reached and is never distress on a poor result, no emotion sits beside a pending decision, its lines are live text read with the speaker, no price, term, error or permission reason is in its mouth, a form standing for a value has stated thresholds with the number beside it, and it moves in one beat clear of controls and text.</Verify>
 <Verify rule="icon-stand-in">Everything the screen is about that has an appearance is shown as a photograph or a drawing of its subject, seeded so it stays with its item, rather than as a glyph on a filled rectangle; nothing that stands in for missing bytes ships; and no content artwork carries an added decorative frame.</Verify>
 <Verify rule="icon-alt">Every image either describes what it shows or is hidden as decoration, and no description is a file name or the word image.</Verify>
 <Verify rule="icon-lettered">No headline, price, date or call to action is painted into a bitmap: words are text over the artwork with room for translation and a measured ground, server-sent artwork carries its words as fields or as its description, and lettering that is the artwork ships per locale with an accessible name.</Verify>

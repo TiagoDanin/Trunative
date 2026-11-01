@@ -143,6 +143,12 @@ The patterns below the first four read who the person is. These four are what th
 - Shippable: the curve comes from the product's own outcome data for people with similar answers, and the chart says it is an estimate. A curve drawn to look good is a claim `copy-claims` refuses.
 - Departs from: none.
 
+**Locked personal result.** A value already computed about the person, shown scrambled or blurred behind the offer.
+- Build: the person's own figure (an age estimate from their data, a score, a ranking among their contacts) drawn in place with its shape visible and its digits shuffling or blurred, and an unlock chip on it that opens the paywall.
+- Moves: conversion, from curiosity about a number that exists and is theirs.
+- Shippable: the value is real and computed before it is hidden, the free version of the screen still says what kind of value it is, and the data behind it is declared in the store privacy answers.
+- Departs from: none.
+
 **With versus without.** A chart comparing the result with the app against the result alone, shown between the questions and the plan.
 - Build: two bars or two curves, the person's own goal on the axis, the gap labelled ("2x the progress"), and a line saying where the figure comes from.
 - Moves: perceived value before the offer.
@@ -266,7 +272,7 @@ The patterns below the first four read who the person is. These four are what th
 - Build: "Your 41 day streak ends in 2 hours", scheduled before the end of the person's day, with the copy tested in variants.
 - Moves: daily actives and streak survival.
 - Shippable: reminders are something the person turned on, there is a quiet hours window, and each kind of reminder has its own off switch.
-- Departs from: `notify-earns-it`, `notify-level`.
+- Departs from: `notify-earns-it`, `notify-level`, `gamify-voice`.
 
 **Learned send time.** Each person's notification sent at the hour they are most likely to open the app.
 - Build: open times and the source of each open (notification or icon) recorded per person, a model or a simple bandit choosing the hour and the copy, with a default for new users.
@@ -290,12 +296,12 @@ The patterns below the first four read who the person is. These four are what th
 - Build: groups of about thirty people with similar activity, points from the product's core action, the top places promoted to the next league and the bottom places relegated, the week's end held on the server, and notifications when someone overtakes the person or the week is about to close.
 - Moves: weekly actives and actions per active user.
 - Shippable: every name in the group is a real person or is labelled as a computer player, and the notifications are opt in.
-- Departs from: `notify-earns-it`.
+- Departs from: `notify-earns-it`, `gamify-rank`.
 
 **Daily reward.** A reward for coming back, growing with consecutive days.
 - Build: a reward calendar with a bigger prize on day 7, every prize shown in advance, and a reminder when the reward is ready.
 - Moves: daily actives.
-- Departs from: `notify-earns-it`.
+- Departs from: `notify-earns-it`, `gamify-earned`.
 
 **Badge as pull.** A count on the app icon for new things to see.
 - Build: the badge counting unseen items the person follows.

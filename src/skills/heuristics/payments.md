@@ -43,6 +43,7 @@ The app's job is what comes before the sheet and what happens after it. The shee
 State the full amount to be billed for anything on offer, of any type. On a phone the surprise arrives late, because the screen is short and the fee lands at the bottom.
 
 - Shipping, tax and every fee are visible on the screen where the user commits, not one step later. An estimate on the screen before it is not that total.
+- The largest amount on that screen is the amount the button charges. A subtotal before fees, or a figure a discount just rolled down to, set as the headline while the charge sits lower in smaller type, is the total hidden in plain sight.
 - An optional charge, a tip, a donation, insurance, starts at none on the checkout exactly as it does in the cart (`shop-upsell`), and the total changes in view when one is picked.
 - A hold or deposit placed on the card is stated before the method is chosen: the amount, when it is taken and when it is released. The person who later finds a larger pending amount on the statement reads it as an overcharge.
 - Currency, grouping and decimals come from the locale, which is `l10n-format`, and figures in a column align under `type-strings`.
@@ -97,7 +98,7 @@ A payment has four outcomes, not two: succeeded, failed, still pending, and reve
 <Verify rule="pay-steering">Any link to an external purchase page is conditional on the storefront at runtime, and the enabled storefronts are recorded.</Verify>
 <Verify rule="pay-wallet-first">The wallet button is the primary payment option where credentials exist, drawn by the platform API, no smaller than the alternatives and visible without scrolling, with all purchase options settled before the sheet.</Verify>
 <Verify rule="pay-sheet">No screen imitates, wraps or precedes the system purchase sheet with a lookalike.</Verify>
-<Verify rule="pay-total">The full billed amount, including shipping, tax and fees, is on the screen where the user commits, formatted for the locale, every optional charge starts at none, and any hold is stated with its amount and release before the method is chosen.</Verify>
+<Verify rule="pay-total">The full billed amount, including shipping, tax and fees, is on the screen where the user commits and is its largest amount, formatted for the locale, every optional charge starts at none, and any hold is stated with its amount and release before the method is chosen.</Verify>
 <Verify rule="pay-price-source">Every displayed price, and everything derived from one, comes from the store's product object, with a loading and a failure state instead of a placeholder amount, no invented reference price and no price held in remote configuration. No currency symbol appears in the view layer.</Verify>
 <Verify rule="pay-card">Card fields use autofill and the right keyboards, sit in one column, and survive a declined payment with the input intact.</Verify>
 <Verify rule="pay-handoff">A payment that leaves the app holds its pending order across the trip, routes the return to the outcome, and reconciles on next launch when the user does not return.</Verify>
