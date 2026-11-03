@@ -157,6 +157,7 @@ A badge is a sentence about the person. A badge that cannot be read back later, 
 
 - Each badge states the condition met, in the act's terms, on the screen that awards it and in the record where it stays.
 - Badges live in a record the person can open, earned ones dated, unearned ones with their condition visible, and a collection shows collected out of total.
+- A badge that comes in tiers shows its tiers in one row: the one just earned marked new, the ones before it kept, the next locked with what it takes.
 - A badge that unlocks something, a theme, a tool, says what and offers it in one tap. One that unlocks nothing is not presented as if it did.
 - A share or rarity figure on a badge ("held by 4% of players") is read from the data at display time (`copy-claims`).
 
@@ -192,7 +193,7 @@ The person did something. The copy around the number says what, in their terms.
 <Verify rule="gamify-in-task">During a task, rewards change the persistent element only, nothing clears the screen, delays the next item or asks for a tap, and a mid-task award is a non-blocking notice repeated on the completion screen.</Verify>
 <Verify rule="gamify-rank">The person's row is always visible, cut-off lines carry their rank and the time left, position changes move the rows, no other person's gain alerts this person, and leaving the ranking keeps the other counts.</Verify>
 <Verify rule="gamify-quest">A deadline goal states what remains in the act's unit and the deadline in the person's zone, offers decline beside accept at equal weight, and a miss takes nothing earned away.</Verify>
-<Verify rule="gamify-badge">Every badge states its condition where it is awarded and in a record, the record shows unearned conditions and collected out of total, a badge that unlocks something offers it, and rarity figures are read at display time.</Verify>
+<Verify rule="gamify-badge">Every badge states its condition where it is awarded and in a record, the record shows unearned conditions and collected out of total, a tiered badge shows every tier with the next one locked, a badge that unlocks something offers it, and rarity figures are read at display time.</Verify>
 <Verify rule="gamify-chance">The possible outcomes and their odds show before a reveal, a free random reward is never followed by a paid re-roll, upgrade or another box, and a draw shows entries or odds and the draw date beside its entry control.</Verify>
 <Verify rule="gamify-voice">The copy around the figure describes the act, nothing on the run's screens warns, guilts or saddens, and no zero count is shown before the first day.</Verify>
 
