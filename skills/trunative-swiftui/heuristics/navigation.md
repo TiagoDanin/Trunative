@@ -6,7 +6,7 @@ Then the session breaks. Someone walks away mid task, the system reclaims the pr
 
 `STACK.md` records which navigator this codebase uses and what its destinations are. This file is about the structure those choices produce. The tab bar as a control is `button-tabs`; the back gesture, the predictive animation and the system edge zones are `touch-gestures`. Container and restoration APIs per stack sit in `references/navigation-containers.md`, for one lookup rather than a read through.
 
-Rules in this file, in order: `nav-depth`, `nav-container`, `nav-modal`, `nav-sheet`, `nav-back`, `nav-back-control`, `nav-location`, `nav-scope`, `nav-deeplink`, `nav-tab-stack`, `nav-cross-tab`, `nav-drawer`, `nav-search`, `nav-restore`.
+Rules in this file, in order: `nav-depth`, `nav-container`, `nav-modal`, `nav-sheet`, `nav-back`, `nav-one-way`, `nav-back-control`, `nav-location`, `nav-scope`, `nav-deeplink`, `nav-tab-stack`, `nav-cross-tab`, `nav-drawer`, `nav-search`, `nav-restore`.
 
 ## `nav-depth` Three levels, and the job within two taps
 
@@ -63,6 +63,18 @@ On Android back is a system event that reaches every screen, sheet, cover and di
 - Intercepting it is allowed; ending in nothing is not. An interception resolves into a dismissal or a question, never into a screen that consumes the event and stays where it is.
 - From a top-level destination that is not the start destination, back unwinds to the start destination first, and only leaves the app from there. Dropping someone out of the app from the third tab ends the session by accident. That unwinding is the stack emptying, not back being repurposed.
 - Where an interception guards work that was typed and not saved, what happens to that work is `form-persist`.
+- Whatever the screen laid over itself counts as the top: a reorder mode with its handles showing, a filter row the person pulled open, a multi-select bar replacing the title. The first back returns the screen to the way it was entered, and only a back from that plain state leaves it, the same order `nav-sheet` gives an expanded sheet.
+
+## `nav-one-way` A door that closed stays closed behind the person [P1]
+
+The stack is a record of places. A few events end the world some of those places described: an account now exists, an order went through, a subscription is active, the introduction was dismissed by either of its buttons, the person signed out. Write down the stack as it stands right after each of these. Anything on it that only made sense before the event is a screen back can reach and should not.
+
+- What comes after the event is installed as the new base of the stack rather than added on top of the old one. From there back follows `nav-back` as it would from the start destination, so on Android the next back closes the app instead of reopening a form whose answer is already recorded.
+- A gate raised in the middle of a task is the other case, and the place is what has to survive it. Someone who tapped a heart and was asked to create an account wanted the heart: once the account exists the gate leaves, the item is saved, and they are where they tapped. A locked tool that raised an offer reopens as the tool once the purchase clears. Sending either person to the home screen afterwards keeps the stack clean by throwing away the reason they came.
+- Which side a cold open shows is read from stored state before anything draws (`splash-hold`, `splash-entry`). A launch that paints the account form and then swaps it for the home screen has told a signed in person, for one frame, that they were signed out.
+- After signing out, nothing that showed the account's data is reachable by back.
+
+The door is a state the root view switches on, `if session == nil { SignInView() } else { MainView() }`, never a destination appended to a `NavigationStack` path. Past it, the path is emptied with `path = NavigationPath()` rather than popped one level.
 
 ## `nav-back-control` A custom back control keeps the gesture it replaced
 
@@ -141,7 +153,8 @@ Review answers each of these against the code, pointing at the line:
 - Nothing that is a place in the app is presented modally: a surface a deep link resolves to, or one that appears in the destination list, belongs in a pushed screen or a destination. `nav-container`
 - Every modal names both exits, turns interactive dismissal off only where work would be lost and asks there, no modal opens over another, and a modal whose action navigates closes before the navigation runs. `nav-modal`
 - A sheet that stays over a live layer is the non-modal component, the layer under it takes touches below the tallest height, it rests at a few heights with a useful smallest one that is a floor rather than an exit, its height survives restoration, the layer under it frames content in the uncovered part, the drag hands off between resizing and scrolling, and back collapses it before leaving. `nav-sheet`
-- Back pops the surface on top, is not bound to a sideways or forward move, resolves every interception, and does not exit the app from a destination that is not the start destination. `nav-back`
+- Back pops the surface on top, is not bound to a sideways or forward move, resolves every interception, leaves a mode the screen entered before it leaves the screen, and does not exit the app from a destination that is not the start destination. `nav-back`
+- After each event that ends a state (account created, purchase cleared, introduction dismissed, sign out), the stack holds no screen that only made sense before it, a gate raised mid task returns the person to that task completed, and a cold open draws the correct side first with no frame of the other. `nav-one-way`
 - No screen hides or replaces the system back control without restoring the interactive pop gesture alongside it. `nav-back-control`
 - Every route builder sets a title, and a back control with more than one origin names where it returns to. `nav-location`
 - Every value that scopes the screen is shown at its top as the control that changes it, a change re-scopes everything and names what cannot carry over before it happens, a value the app picked says so, a date scope reaches today in one tap and names the day in words, and the value survives the process. `nav-scope`
@@ -152,7 +165,7 @@ Review answers each of these against the code, pointing at the line:
 - A collection people come to search rather than browse either carries a search field on its own screen or is covered by an app-wide search destination that keeps its query. `nav-search`
 - The destination, its stack, scroll, selection, filters and the open sheet come back after the process is killed, and the restore cutoff is a set number rather than forever. `nav-restore`
 
-`nav-deeplink` and `nav-restore` are answered by killing the process and launching from a link, not by reading the router. A graph that looks correct in the file is exactly the one that loses the stack on a cold link. `nav-sheet` is answered by touching the layer under the sheet at each resting height and by dragging from inside the sheet's own scroll, because a modal sheet styled to look persistent passes every static check.
+`nav-deeplink` and `nav-restore` are answered by killing the process and launching from a link, not by reading the router. A graph that looks correct in the file is exactly the one that loses the stack on a cold link. `nav-sheet` is answered by touching the layer under the sheet at each resting height and by dragging from inside the sheet's own scroll, because a modal sheet styled to look persistent passes every static check. `nav-one-way` is answered by pressing back, the gesture and the system button both, straight after each door, and by opening the app cold while signed in: a router file that replaces correctly can still be undone by a redirect or a deep link that pushes.
 
 ## Reaches
 
@@ -168,5 +181,6 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/scrolling.md`: `scroll-nest`, `scroll-restore`
 - `heuristics/search.md`: `search-surface`
 - `heuristics/sense.md`: `sense-accuracy`
+- `heuristics/splashscreen.md`: `splash-hold`, `splash-entry`
 - `heuristics/states.md`: `state-error`, `state-interrupt`
 - `heuristics/touch.md`: `touch-gestures`, `touch-reach`

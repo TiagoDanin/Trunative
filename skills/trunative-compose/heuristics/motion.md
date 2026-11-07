@@ -4,13 +4,13 @@ A phone shows one screen at a time, so every screen replaces the last one outrig
 
 Generated screens fail this in a recognisable way: motion appears everywhere except the three places it was needed, an entrance animation on content that never changed, a pulse on a badge, a fade-in on the first screenful, and no fallback at all for a person who turned movement off.
 
-Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. Token values and per-stack API names are in `references/motion-tokens.md`.
+Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. What a drag does when it is let go is `touch-release`. Token values and per-stack API names are in `references/motion-tokens.md`.
 
-Rules in this file, in order: `motion-job`, `motion-answered`, `motion-platform`, `motion-model`, `motion-duration`, `motion-choreo`, `motion-loop`, `motion-autoplay`, `motion-timed`, `motion-blocks`, `motion-cheap`, `motion-reduced`.
+Rules in this file, in order: `motion-job`, `motion-answered`, `motion-platform`, `motion-model`, `motion-duration`, `motion-choreo`, `motion-loop`, `motion-autoplay`, `motion-timed`, `motion-blocks`, `motion-milestone`, `motion-cheap`, `motion-reduced`.
 
 ## `motion-job` Every animation answers a question, and there are three questions
 
-Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed. Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
+Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed, and where it completed something the person was counting toward, a run of days, a goal, a first, what it completed (`motion-milestone`). Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
 
 The frequent interactions are already animated, and the two platforms want different things done about it. On iOS, do not add motion to a switch, a row selection or a tab change: the system tuned those and a hand-written replacement trades something tuned for something invented. On Android those same components move from the theme's motion scheme, so a build that wants them calmer or livelier changes the scheme rather than animating the component where it is used.
 
@@ -68,7 +68,7 @@ An animation that repeats without end has no question to answer: the tap already
 - Auto-updating information gets the same control at any duration, because a figure that rewrites itself under the eye has no safe length.
 - Nothing flashes more than 3 times in any 1 second.
 - Every animation ends when its reason ends. One still running after its cause is gone is a bug with an animation on it.
-- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing.
+- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing. A milestone the person has just reached is an event rather than a first screenful, and it moves under `motion-milestone`. A character reacting to an answer or an event moves once, in one beat, and then holds still; the same character bobbing beside the question it asked is the loop this rule removes.
 
 ## `motion-autoplay` Video and animated images start because the user started them
 
@@ -95,6 +95,18 @@ A run of full-screen panels that moves on by itself, segments filling along the 
 Nothing waits for an animation to finish. A second tap during a transition does not queue a second transition, the back gesture interrupts whatever is playing, and no input is gated on a completion callback. This matters more the more often the animation runs: a sequence that charms once is an obstacle by the fiftieth launch.
 
 Anything the user cannot skip and did not ask for is the failure case: a splash sequence played out before the content is reachable, a success animation held for a beat after the work is done, a modal that cannot be dismissed until its entrance completes.
+
+## `motion-milestone` A milestone is told as a sequence, and the person can leave it at any frame
+
+A day added to a run, a goal met, a first lesson finished: this is the one moment where motion may run longer than a transition, because it reports something the person did and will not see happen again today. It earns that length by telling the change in order, and it keeps it only by never holding anyone.
+
+- It plays on the event and nowhere else. Opening the app, coming back to the screen or scrolling past an old achievement shows the result still.
+- One subject per beat, in the order the change happened: what was reached, the evidence, the number, then what to do next. The figure moves in step with the marks that make it, so a count of days rises by one as each day is checked and the motion explains the number. A counter spinning by itself beside marks that all appear at once is two animations about one fact.
+- The action that follows has its place reserved and takes a tap from the first frame, and a tap anywhere else jumps the sequence to its final state. Nothing waits for it to finish (`motion-blocks`).
+- A figure or badge that turns, pulses or glints again beside the text after its beat is over is a loop next to something being read (`motion-loop`). The sequence settles and stays still.
+- The marks end where they live. When the sequence hands over to the screen that keeps the record, a calendar, a progress page, the subject and the marks travel into their places there (`motion-choreo`) instead of vanishing and being drawn again.
+- The full sequence plays the first time a kind of milestone is reached. Later ones of the same kind keep the order and finish inside the ceiling `motion-duration` sets for anything an interaction waits on.
+- With reduced motion set (`motion-reduced`), the final state arrives at once with the number and every mark in place, and the success haptic still fires (`touch-feedback`). What is now true is written on the screen either way (`fb-silent-success`).
 
 ## `motion-cheap` Hand-written animation moves transform and opacity, not layout
 
@@ -134,10 +146,11 @@ Review answers each of these against the code, pointing at the line:
 - Autoplay is gated on the platform setting, anything that autoplays has a visible stop, and a looping asset stops with its screen. `motion-autoplay`
 - Timed panels pause on a hold and on any interruption and resume on the same panel, the segments show position and total with a visible close on every panel, nothing advances under the screen reader or reduced motion, a panel's time follows its content and a panel holding a control waits, the end leads somewhere stated, and nothing that must be read sits on a timed panel. `motion-timed`
 - No input, dismissal or back gesture is blocked by an animation, and a repeated tap does not queue a second one. `motion-blocks`
+- A milestone sequence plays only on its event, leads with one subject per beat, moves the figure in step with the marks that make it, accepts its action and a skip from the first frame, settles to stillness once its beat is over, carries the marks into the screen that keeps them, shortens on later occurrences of the same kind, and under reduced motion shows the final state at once with the haptic and the sentence. `motion-milestone`
 - Layout properties are animated only by the framework's own layout animations, hand-written animation stays on transform and opacity, and the React Native animations declare the native driver. `motion-cheap`
 - The reduced-motion flag is read on every platform the app ships to, iOS substitutes rather than deletes, and the Android screen still reads with nothing animating. `motion-reduced`
 
-Four of these are not answered from the file. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.
+Five of these are not answered from the file. `motion-milestone` is answered by tapping the action on the sequence's first frame, tapping elsewhere during it, reaching the same kind of milestone a second time, and reaching it once more with reduced motion on. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.
 
 ## Reaches
 
@@ -145,8 +158,9 @@ The rules this file cites and the files that hold them. Open one when a citation
 
 - `heuristics/accessibility.md`: `a11y-media`, `a11y-gesture`
 - `heuristics/colors.md`: `color-roles`
+- `heuristics/feedback.md`: `fb-silent-success`
 - `heuristics/layout.md`: `layout-fold`
 - `heuristics/navigation.md`: `nav-container`
 - `heuristics/states.md`: `state-loading`, `state-offline`, `state-interrupt`
-- `heuristics/touch.md`: `touch-feedback`, `touch-gestures`
+- `heuristics/touch.md`: `touch-feedback`, `touch-gestures`, `touch-release`
 - `platform/performance.md`: `perf-frame`

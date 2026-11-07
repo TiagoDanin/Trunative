@@ -63,6 +63,7 @@ Title, then the value it is currently set to, on the row itself. In one column t
 
 - **On or off:** a switch on the row. A checkbox is for the negative case, restricting or blocking something, where a switch would have to be labelled with a "don't" and read backwards.
 - **One of several:** a subscreen or a sheet with the options as rows. A menu that drops open under the finger is covered by that same finger, and it hides how many options exist until it is opened.
+- An option whose effect the label cannot carry, a voice, a tone of reply, a sound, a theme, previews that effect when it is selected: a sample line in that voice, the sound played once, the theme applied to a sample of the screen. Choosing among names for something the person cannot hear or see is guessing.
 - Sliders and free text fields are the exceptions, each one costing a fine gesture or a keyboard, and each shows its current value as text next to it.
 - A row that leaves the app for a web page says so before it is tapped. A settings screen assembled out of links is a website wearing a title bar.
 
@@ -123,7 +124,7 @@ Review answers each of these against the code, pointing at the line:
 - No app-wide row duplicates a system setting, no language preference is stored outside the platform API, every row the app cannot fulfil itself is a deep link resolved before it is drawn and aimed at the app's own page, including one in-app place to change the notification answer, and any appearance row offers three values with Match system as the default and applies the stored one before the first frame. `set-system-owned`
 - No screen holds more than ten rows, groups carry headings, order runs by frequency, any Advanced section hides at least three rows behind one line of subtext, and a feature that can be switched off entirely has one main switch above dependent rows that stay visible and disabled. `set-shape`
 - Every row shows its current value, and no subscreen has to be opened to find out what the app is set to. `set-status`
-- On and off is a switch, one of several is a subscreen or sheet rather than a dropdown, and every slider or text field shows its value. `set-controls`
+- On and off is a switch, one of several is a subscreen or sheet rather than a dropdown, every slider or text field shows its value, and an option whose effect the label cannot carry previews it on selection. `set-controls`
 - The screen is instant or saved, stated by what it shows, with no instant control on a screen that has a commit action. `set-effect`
 - Every control writes to the preference store, every key is read somewhere outside the settings screen, every read declares a default, and the values survive killing the process. `set-wired`
 - Every preference is marked device-local or account-level, the screen says which, an account-level row waits for its stored value instead of offering a guess, and the collision rule for two devices is written down. `set-sync`

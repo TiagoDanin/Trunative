@@ -6,7 +6,7 @@ The ladder runs from nothing at all up to a dialog that stops everything, and th
 
 One structural fact decides half of this. Android ships a transient actionable message as a component, with a host that positions it and decides what becomes of the next one. Apple ships none: it has alerts, action sheets and inline status, and nothing that slides in and leaves. Anything transient on iOS is a component somebody in this codebase has to build and maintain, which is a cost worth knowing before the design assumes one.
 
-Rules in this file, in order: `fb-ladder`, `fb-silent-success`, `fb-confirm-test`, `fb-undo`, `fb-place`, `fb-duration`, `fb-reach`, `fb-queue`, `fb-survives`, `fb-blocking-shape`, `fb-unprompted`, `fb-review-prompt`.
+Rules in this file, in order: `fb-ladder`, `fb-silent-success`, `fb-completion`, `fb-confirm-test`, `fb-undo`, `fb-place`, `fb-duration`, `fb-reach`, `fb-queue`, `fb-survives`, `fb-blocking-shape`, `fb-unprompted`, `fb-review-prompt`.
 
 ## `fb-ladder` Four rungs, and the first one is nothing
 
@@ -25,7 +25,17 @@ People expect what they did to work, so the outcome worth reporting is failure. 
 
 Confirm explicitly only what the screen cannot show: money moved, something went to another person, a file left the device, an item was removed from a list the user is no longer looking at. Anything irreversible or financial takes the confirmation `state-queued` already specifies, which no transient rung can be.
 
-A completion screen, the full-screen moment after a booking, a transfer, a sign-up or the end of a lesson, is that confirmation at its largest, and it earns the screen only by what it says. It states what is now true and what happens next, with a time where there is one: arrives Thursday, leaves the account tomorrow, starts at nine. It offers the action that follows from it, and it costs one tap to leave. A celebration drawn on top of that sentence is fine, one drawn instead of it is not, and none of it holds the person still (`motion-blocks`).
+A completion screen, the full-screen moment after a booking, a transfer, a sign-up or the end of a lesson, is that confirmation at its largest, and what it has to hold is `fb-completion`.
+
+## `fb-completion` A completion screen says what is now true, offers one way on, and stays a completion
+
+The completion screen earns the whole screen only by what it says, and it is the screen most often spent on something else: an offer that grows out of it, an award laid over it, a second reward behind it.
+
+- It states what is now true and what happens next, with a time where there is one: arrives Thursday, leaves the account tomorrow, starts at nine. A celebration drawn on top of that sentence is fine, one drawn instead of it is not, and none of it holds the person still (`motion-blocks`). How a milestone moves is `motion-milestone`.
+- It offers the action that follows from it, one, and it costs one tap to leave. It never turns by itself into a sale, an upgrade or a second product: an offer opens only when the person taps for it. On a play surface the same holds through `game-result`.
+- Everything the same act earned is told on this screen: a badge, a level, a bonus are lines or beats inside it, never a message laid over it and never a chain of screens each with its own Continue. Several rewards of one kind show the first and summarise the rest with a count, with a control that reveals them all at once.
+- A completion that carries a reference, an amount, an order number, a date, a code, waits for a tap to leave. One that moves on by itself lands on a screen holding the same facts.
+- A check or a done mark appears only once the act has succeeded, and where the server decides that, once the server has said so (`state-queued`). A looping demonstration of the success beside the button that will cause it shows the person a result they have not had.
 
 ## `fb-confirm-test` Uncommon and irreversible, both at once
 
@@ -120,7 +130,8 @@ Use the system prompt and nothing else. The system rate limits it, at most 3 per
 Review answers each of these against the code, pointing at the line:
 
 - Every message takes the quietest rung that works, no actionable Android message is a `Toast`, no transient message offers more than 1 action, and the only dialog standing in front of the first screen is the one `onboard-ask-order` allows. A flow raising more than one blocking dialog is reported as a problem with the flow rather than counted as a violation. `fb-ladder`
-- No success message duplicates a result the screen already shows, the ones that remain are for outcomes the screen cannot show, and a completion screen states what is now true and what happens next, offers the next action and leaves in one tap. `fb-silent-success`
+- No success message duplicates a result the screen already shows, and the ones that remain are for outcomes the screen cannot show. `fb-silent-success`
+- A completion screen states what is now true and what happens next, offers one action and leaves in one tap, never becomes an offer by itself, tells every reward of the same act inside itself with batches summarised, waits for a tap when it carries a reference, and shows no success mark before the act succeeded. `fb-completion`
 - Every alert that stops the user is both rare and irreversible, counting effects on other people and on running systems as irreversible, and everything else acts and offers undo. `fb-confirm-test`
 - Undo either holds the work for a window written down in `STACK.md` or commits into a place the user can restore from, the message offering it never outlives that window, and it is reachable without a system gesture. `fb-undo`
 - Each message sits at the smallest scope that contains its cause, nothing that fits beside a control is raised as a dialog, and a message that has to name its cause is inline rather than transient. `fb-place`
@@ -142,9 +153,10 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/colors.md`: `color-not-alone`
 - `heuristics/composition.md`: `comp-context`
 - `heuristics/forms.md`: `form-error`
+- `heuristics/game.md`: `game-result`
 - `heuristics/layout.md`: `layout-overlays`
 - `heuristics/localization.md`: `l10n-strings`
-- `heuristics/motion.md`: `motion-blocks`
+- `heuristics/motion.md`: `motion-blocks`, `motion-milestone`
 - `heuristics/navigation.md`: `nav-restore`, `nav-modal`
 - `heuristics/notifications.md`: `notify-inapp`
 - `heuristics/offline.md`: `off-destructive-offline`

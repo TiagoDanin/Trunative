@@ -6,7 +6,7 @@ Both fail the same way: the set was assembled rather than chosen, and the box wa
 
 Sizes, axis ranges, density buckets and asset paths are in `references/icon-and-image-assets.md`. This file is the rules.
 
-Rules in this file, in order: `icon-one-set`, `icon-weight`, `icon-no-emoji`, `icon-vector`, `icon-reserve`, `icon-crop`, `icon-depicts`, `icon-stand-in`, `icon-alt`, `icon-lettered`, `icon-dark`, `icon-avatar`, `icon-app`.
+Rules in this file, in order: `icon-one-set`, `icon-weight`, `icon-no-emoji`, `icon-vector`, `icon-reserve`, `icon-crop`, `icon-depicts`, `icon-art-set`, `icon-character`, `icon-stand-in`, `icon-alt`, `icon-lettered`, `icon-dark`, `icon-avatar`, `icon-app`.
 
 ## `icon-one-set` An icon set is a set, not a collection [pass or fail]
 
@@ -78,6 +78,29 @@ The blurred oval behind the form, the glow under the logo tile, the three gradie
 - Texture is not subject. A pattern, a grain pass or a wash over artwork that already shows something is treatment. The same wash on its own is the defect.
 - Abstract is allowed where the product is abstract, and the test does not care about style: somebody who has not seen the app can say what the picture shows.
 - A drawing has to be good enough to be the thing. A trolley that reads as a tangle of lines, grass that reads as a smear, a jar that reads as a battery: each one is worse than the plain symbol from the icon set or a held photo frame, because it is the largest element on the screen and it looks broken. When the subject cannot be drawn well at that size, draw less of it, a silhouette or the one recognisable part, or use the photograph slot.
+
+## `icon-art-set` Illustrations come from one hand
+
+The glyphs are one set under `icon-one-set`. The larger artwork owes the same, the empty state, the onboarding panel, the success moment, the hero, and it is where generated assets come apart first: each was produced on its own, so each carries its own light, its own line weight and its own idea of the palette, and side by side they read as stock bought from four shops.
+
+- A set exists when a short written brief exists that every piece answers to, and it exists before the first piece does. It says how things are rendered (line, flat fill, dimensional, photographic), which colour roles from `DESIGN.md` may appear and on which background they land, where the light falls, and what is allowed to appear at all, people, objects, a mascot or none of them. It lives in `DESIGN.md` next to the palette, in the sections that file already has.
+- A character gets its own line in that brief: the poses it takes, at least one for each state the screens put it in, resting, pleased, thinking, tired, celebrating, all drawn by the same hand. A character that reacts to an answer or a result does it by changing pose, and a pose invented for one screen is a piece from another set.
+- A new piece is judged next to the pieces already in the app, at the size it will be drawn. Checked only against its own description it can match every word and still not belong.
+- Edges are where a generated piece gives itself away: a pale rim left by the ground it was made on, a dark fringe from a matte, blocks from compression. Look for them on both surfaces (`icon-dark`). Letters and signature-like marks are `icon-lettered`.
+- A piece is made for its slot. Its subject sits in the part of the frame the slot leaves free, clear of the text and the action sharing that frame and inside the insets, and a picture that needs cropping to fit was made for some other slot.
+
+How to produce a coherent set with an image model is in `references/icon-and-image-assets.md`.
+
+## `icon-character` A character reacts to what already happened, speaks in live text, and never works on a decision
+
+A mascot is the one picture on the screen with a face, so it is read before the headline and believed before the figure. That is the reason to have one, and the reason it is held to more than the rest of the art set.
+
+- Its emotion follows the outcome of an act already done. A good result gets a pleased pose. A poor result gets a neutral or encouraging pose, never distress: no tears, no injury, no character hugging its knees over a low score. Practice is where a poor result is the material working (`learn-stakes`).
+- No emotion is aimed at a decision the person has not made yet: buying, staying, coming back, leaving. A character that looks sad beside a cancel button or excited beside a price is selling, which is `sub-honest` and, for children, `sub-children`.
+- Its words are live text in a bubble anchored to it, one sentence at a time, never lettered into the art (`icon-lettered`). The screen reader reads the line together with who is speaking. The character may say "I" where the art brief gives it a voice (`copy-voice`).
+- A price, terms, an error, a permission reason and anything the person has to act on are said by the app, in the app's voice, never put in the character's mouth.
+- Where its form stands for a value, a plant that grows, a statue carved further, a creature that evolves, each stage maps to a stated threshold and the number stays printed beside it (`gamify-level`). The drawing adds to the figure and never replaces it.
+- It moves in one beat on its event and then holds still or leaves (`motion-loop`). It stays clear of controls and of the text it is next to, in the slot the piece was drawn for.
 
 ## `icon-stand-in` A domain with pictures in it gets pictures
 
@@ -155,6 +178,8 @@ Review answers each of these against the code, pointing at the line:
 - Every remote image outside a list takes its dimensions from the layout before the request is made, and nothing below it moves when it lands. `icon-reserve`
 - Each image surface names one aspect ratio, or a fixed short list of them, plus one fill mode, and images crop rather than stretch or letterbox. `icon-crop`
 - Every region larger than a touch target that is not text, a control or data depicts something nameable in the product, and no glow, blob, wash or abstract gradient stands where an image belongs. `icon-depicts`
+- A written brief for the artwork exists in `DESIGN.md`, any character in it has its poses listed per state and appears only in those, every illustration answers to it and sits beside the others as one set, no edge shows a rim, fringe or compression blocks on either surface, and every subject sits in the free part of its slot. `icon-art-set`
+- A character's emotion follows an outcome already reached and is never distress on a poor result, no emotion sits beside a pending decision, its lines are live text read with the speaker, no price, term, error or permission reason is in its mouth, a form standing for a value has stated thresholds with the number beside it, and it moves in one beat clear of controls and text. `icon-character`
 - Everything the screen is about that has an appearance is shown as a photograph or a drawing of its subject, seeded so it stays with its item, rather than as a glyph on a filled rectangle; nothing that stands in for missing bytes ships; and no content artwork carries an added decorative frame. `icon-stand-in`
 - Every image either describes what it shows or is hidden as decoration, and no description is a file name or the word image. `icon-alt`
 - No headline, price, date or call to action is painted into a bitmap: words are text over the artwork with room for translation and a measured ground, server-sent artwork carries its words as fields or as its description, and lettering that is the artwork ships per locale with an accessible name. `icon-lettered`
@@ -171,13 +196,17 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/accessibility.md`: `a11y-name`, `a11y-hidden`
 - `heuristics/buttons.md`: `button-tabs`, `button-label`
 - `heuristics/colors.md`: `color-contrast`, `color-dark-composed`
-- `heuristics/copy.md`: `copy-sample-data`
+- `heuristics/copy.md`: `copy-voice`, `copy-sample-data`
+- `heuristics/gamification.md`: `gamify-level`
 - `heuristics/layout.md`: `layout-shape`
+- `heuristics/learning.md`: `learn-stakes`
 - `heuristics/lists.md`: `list-images`
 - `heuristics/localization.md`: `l10n-no-mirror`, `l10n-strings`, `l10n-expansion`, `l10n-personal`
+- `heuristics/motion.md`: `motion-loop`
 - `heuristics/privacy-ui.md`: `priv-instrument`
 - `heuristics/splashscreen.md`: `splash-contents`
 - `heuristics/states.md`: `state-loading`, `state-error`
+- `heuristics/subscriptions.md`: `sub-honest`, `sub-children`
 - `heuristics/touch.md`: `touch-floor`
 - `platform/network.md`: `net-payload`, `net-metered`
 - `platform/performance.md`: `perf-size`, `perf-decode`

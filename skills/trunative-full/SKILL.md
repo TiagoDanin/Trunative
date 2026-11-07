@@ -59,15 +59,15 @@ Opened on every screen, before writing. Every screen has colour, text, targets, 
 |---|---|---|
 | `heuristics/colors.md` | `color-` | palette roles and tokens, the default palette, ramps, the accent, colour that varies per item, gradients, dark theme, contrast, color as state |
 | `heuristics/typography.md` | `type-` | the platform type scale, roles per screen, weight and its distribution, typeface choice, measure, text scaling, real strings |
-| `heuristics/touch.md` | `touch-` | hit areas and spacing, controls inside controls and pictures of controls, thumb reach, where destructive actions go, press feedback, gestures and system edges, the long press menu, the keyboard as layout |
+| `heuristics/touch.md` | `touch-` | hit areas and spacing, controls inside controls and pictures of controls, thumb reach, where destructive actions go, press feedback, gestures and system edges, what a drag does when it is let go, the long press menu, the keyboard as layout |
 | `heuristics/buttons.md` | `button-` | one primary per screen, the emphasis ladder, button size, labels, button states, the FAB, chips, tabs and segmented controls, an action standing in the tab bar |
 | `heuristics/layout.md` | `layout-` | insets and safe areas, the spacing scale, grouping and density, radius and shape, one column, the width range, centring between unequal groups, fixed chrome, the floating tab bar and overlays, the first screenful, orientation |
 | `heuristics/composition.md` | `comp-` | a composition chosen between alternatives, how far apart candidates have to be, the moment of use deciding the arrangement, an arrangement that could only be this product's, sibling screens that are not one template |
 | `heuristics/states.md` | `state-` | the full state set, loading and skeletons, the three empties, error classes and retry, offline and queued work, stale and partial data, permission, interruption |
-| `heuristics/motion.md` | `motion-` | what earns an animation, the platform's own transitions, springs against durations, choreography, loops, panels that advance on a clock, motion that blocks input, cheap properties, reduced motion |
+| `heuristics/motion.md` | `motion-` | what earns an animation, the platform's own transitions, springs against durations, choreography, loops, panels that advance on a clock, motion that blocks input, milestones told as a sequence, cheap properties, reduced motion |
 | `heuristics/accessibility.md` | `a11y-` | names, roles and values, hidden decoration, focus order, announcements, focus containment, gesture alternatives, alternative input, the system settings, media, how to test it |
 | `heuristics/copy.md` | `copy-` | the word budget, the first word, voice, error wording, jargon, one term per thing, capitalisation, what absence says, sample content and its arithmetic, numbers, figures that describe the product, rationale text |
-| `heuristics/icons-and-imagery.md` | `icon-` | one icon set, icon weight, emoji standing in for an icon, vector and density, reserving space, cropping, artwork that depicts nothing, words painted into pictures and banners, dark variants, avatars, the app icon |
+| `heuristics/icons-and-imagery.md` | `icon-` | one icon set, icon weight, emoji standing in for an icon, vector and density, reserving space, cropping, artwork that depicts nothing, illustrations and a character's poses from one hand, words painted into pictures and banners, dark variants, avatars, the app icon |
 
 ### Extra
 
@@ -81,13 +81,13 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 
 | File | Prefix | Covers |
 |---|---|---|
-| `heuristics/navigation.md` | `nav-` | how deep the hierarchy goes, choosing between screen, tab, modal and sheet, a sheet that stays over a live layer, back and up, where the screen is, a value that scopes the whole screen (address, branch, day, mode), deep links, per-destination stacks, an item whose home is another section, search, state after interruption |
+| `heuristics/navigation.md` | `nav-` | how deep the hierarchy goes, choosing between screen, tab, modal and sheet, a sheet that stays over a live layer, back and up, doors that close behind the person (sign in, onboarding, purchase), where the screen is, a value that scopes the whole screen (address, branch, day, mode), deep links, per-destination stacks, an item whose home is another section, search, state after interruption |
 | `heuristics/lists.md` | `list-` | virtualisation, row density and the row as a target, separators, swipe actions, images, sections, the end of the list, refresh, selection, saving and favourites |
 | `heuristics/forms.md` | `form-` | one column, field count, persistent labels, required marks, choice groups and their limits, input type and keypads the app draws, sliders and ranges, autofill, when to validate, error recovery, what survives backgrounding, submit |
 | `heuristics/chat.md` | `chat-` | the transcript's anchor and where it opens, paging history upward, arrivals while reading, grouping and time, the row, the empty conversation, the composer's ceiling, the state of one message, attachments, presence, announcing an arrival |
 | `heuristics/assistant.md` | `ai-` | generated answers and suggestions: following text as it streams, the wait and its named steps, stop, failure halfway, sources at the claim, generated content marked and never sent without a tap, earlier versions, quotas and cost, mode and attachments in the composer, announcing a stream once |
 | `heuristics/permissions.md` | `perm-` | the inventory, asking for less, scope, the rationale before the prompt, purpose strings, the three answers to a prompt, re-checking, coercion, tracking |
-| `heuristics/onboarding.md` | `onboard-` | the branded frame, how many screens, explaining in place, what to defer, the order of the asks, looking before signing up, account obligations, the first real action, resuming |
+| `heuristics/onboarding.md` | `onboard-` | the branded frame, three to six screens and ten at most, one promise every step answers to, one picture one sentence one action per step, linear or multi-linear flows mapped answer by answer, questions that earn their screen, a reply to every answer, the product's own pace and character, a first run only this product could have, explaining in place, what to defer, the order of the asks, looking before signing up, account obligations, the first real action, samples and eligibility, connecting an account or a device and importing data, resuming |
 | `heuristics/localization.md` | `l10n-` | no hardcoded strings, direction and what never mirrors, text expansion, locale formats, plurals, script coverage, personal data shapes, collation, content in another language and its translation, per-app language, pseudolocalisation |
 | `heuristics/notifications.md` | `notify-` | what earns an interruption, channels and categories, interruption level, quiet delivery, the lock screen, destination, actions, the shade, badges, the in-app equivalent |
 | `heuristics/widgets.md` | `widget-` | the update budget, stating what is stale, fitting a size with no scroll, per-size authoring, the tap as a deep link, signed-out and empty and error, the stranger reading it, staying on the app's own content, labels on every presentation, the Dynamic Island, the final frame, Android promotion |
@@ -106,7 +106,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `heuristics/sharing.md` | `share-` | the system sheet and nothing hand-rolled, the payload and its preview, a link rather than a screenshot, readiness, file access, the outcome, what the app accepts and how it arrives, clipboard and paste, invites |
 | `heuristics/updates.md` | `upd-` | the test for blocking at all, minimum version, the gate screen, prompt shape, flexible install, restart state, migration running once and its path, never wiping, carrying work over, what changed, the store channel |
 | `heuristics/scrolling.md` | `scroll-` | nesting on one axis, the affordance that says there is more, collapsing chrome, anchoring, restoration, return to top, programmatic scrolls, a row of section labels over one long page, overscroll, scrolling with the keyboard up |
-| `heuristics/data-display.md` | `data-` | precision that does not lie, the shape of a table that does not fit, when a chart earns its place, scale and reach, relative against absolute time, units, entering a date, a code shown to be scanned (ticket, pass, payment code), empty against null against zero and values derived from an unknown |
+| `heuristics/data-display.md` | `data-` | precision that does not lie, the shape of a table that does not fit, when a chart earns its place, scale and reach, a figure that changes and what it is compared against, relative against absolute time, units, entering a date, a code shown to be scanned (ticket, pass, payment code), empty against null against zero and values derived from an unknown |
 | `heuristics/sound.md` | `sound-` | the inventory, being silenced by the switch and the ringer, mixing with other audio, system sounds, never sound alone, unasked sound, the off switch |
 | `heuristics/payments.md` | `pay-` | which rail the item legally takes, linking out by storefront, the wallet first, the system sheet, the total with optional charges and holds, where the price comes from, card entry, leaving and returning, pending and idempotency |
 | `heuristics/subscriptions.md` | `sub-` | the paywall and the subscription it sells: required terms, the billed amount first, struck prices and savings, the end of a trial and its reminder, choosing a plan, the way out and the offer after it, real deadlines, children, restore, cancelling |
@@ -115,6 +115,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `heuristics/ads.md` | `ads-` | labelled as advertising, the close control, placement, frequency, reserved space, adjacency to a real action, rewarded and consent flows, reporting, accessibility, the paid-to-remove entitlement, cost, children |
 | `heuristics/game.md` | `game-` | a play surface and its HUD, what shows per game state, the centre of the play area, control zones, pausing on lost attention and held touches, the result of a round and the offers on it, locked levels, when a rewarded offer appears, progress across process death, music and effects, words painted into art |
 | `heuristics/economy.md` | `econ-` | virtual currency, lives, energy, daily caps and unlock costs: the cost on the control, contents and odds, affordability and the smallest pack that covers it, a gate shown at the entry, a disabled buy control, bundles already owned, pack bonuses and value badges, several balances and expiring credits, currency bought with money |
+| `heuristics/gamification.md` | `gamify-` | streaks, points, levels, badges, rankings, quests and random rewards: what counts and whose midnight ends a day, the home counter's done and not yet states, the celebration starting from the value before, the week strip, the next target in the act's unit, celebration sized to the milestone, protected and broken runs, the record behind the counter, points split by source, level bars with both ends, rewards inside a task, the person's own row and the cut-offs, deadline goals that can be declined, badges that say what earned them, outcomes shown before a reveal, copy that praises without threatening |
 | `heuristics/learning.md` | `learn-` | lessons, quizzes, drills and flashcards: teaching before testing, defining terms, feedback after an answer, items that come back, how much a wrong answer weighs, committing a choice, scores before the first answer, a lesson resumed after the process dies |
 
 **Platform and engineering.** Same tier and same pass as the rows above, kept in `platform/` because they are a different kind of rule. Everything in `heuristics/` says what the person experiences. These three say how the code underneath has to behave for that experience to hold: transport, scheduling, the frame budget. They name more APIs than any other file, which makes them the part that ages, so read them for the behaviour they require and treat each API as today's way of getting it. A rule here is opened, scored and blocks exactly like any other.
@@ -525,11 +526,15 @@ Variation is not exploration. Spacing, radius, type size, wording, colour and th
 
 Before any candidate, write one line describing the layout this screen would get if nobody thought about it: the regions, top to bottom, and where the action lands. Be literal about it.
 
+When the task is a flow rather than one screen, a first run above all, the default is the sequence its category ships, and it gets the same line. For a consumer subscription that sequence is well worn: a character welcomes, questions arrive one per screen, a loading screen names the plan being built, a projection and some proof follow, the paywall carries a trial timeline, a streak closes. The flow's candidates then differ in the relations of the flow, not of a screen: the medium the questions are asked through (a form, a conversation, a round of play, the camera, the product's own surface), where the first action happens and what the person makes in it, where the offer sits, and how the end is marked. Two flows that only reorder the same steps, or reskin them, are one candidate.
+
 ```text
 Default: top bar, a row of filter chips, equal cards in one column, a full-width button pinned low.
 ```
 
 When the user supplied an arrangement, a mockup, a sketch, a screen from another app they want this one to follow, that arrangement is the conventional candidate, written off the reference and not from memory. The other two lenses still run, since the user may not have seen the alternatives, but the supplied one is what they asked for: a different winner is a departure `flow/spec.md` puts in front of them beside the reference, and `comp-distinct` is never the reason to leave it.
+
+A reference that is a whole flow, or an app the user names without attaching it ("the way Duolingo does it"), is inventoried before any candidate is written: every step in order, and on each step the character and what it says, the motion, the sound, the proof shown, the offer, the permission asked and the question asked. A named app is looked up, through its store screenshots, a screen recording or a published teardown; where none can be reached, say so to the user rather than writing the flow from memory, because the remembered version is the cleaned-up one, and what gets cleaned up is precisely what made it work. The conventional candidate keeps every item on that inventory. Dropping one is a departure like any other, listed for the user with its reason, whether the item is a celebration, a proof panel, a mascot's line or an offer.
 
 That line is not a candidate yet. It is the thing the other candidates are measured against, and writing it down is what stops it from arriving later under a different name. It may still win in step 5, as the conventional candidate, with a reason. What it may not do is win because nothing else was on the table, or be the first thing written: when the candidates are written one after another, the spatial and the contextual ones come first and the conventional one last, so that the familiar layout is never the text the other two are written under.
 
@@ -946,6 +951,24 @@ Every `put`, `night`, `wm size`, overlay and airplane change above is a setting 
 
 Some defects only exist over time, and a capture of the settled screen shows none of them. Capture the screen while it loads and again once content arrives, and compare where things sit, since `state-loading` fails in the step between the two. Leave the screen open for a minute and look again: a relative time that never changes, a figure that should have refreshed, a banner that should have gone. Time the ordinary interactions, the sheet opening, the tab switching, the list returning, instead of judging them by feel.
 
+Movement has the same blind spot at a smaller scale: a capture shows where everything came to rest and nothing about how it got there. Some rules are only about that path, and for them the evidence is a recording, cut into frames and read in order, since a reader that takes images cannot play a video. Record what each rule names: a cold open through to the first content, for `splash-match` and `state-loading`; a back pressed straight after each event `nav-one-way` lists; a hand-built drag released once fast and once slowly backwards, for `touch-release`; a tap landing during a transition, for `motion-blocks`; and the same flow again with reduced motion on, for `motion-reduced`. In the frames, look for discontinuity: a surface whose colour differs in one frame from the frames either side of it, a position that jumps between two frames without passing through the frames between, an element whose last frame of a transition is not where it then rests. No still capture counts as evidence for these rules.
+
+**Flutter and React Native and SwiftUI and Jetpack Compose and Unity**
+
+```sh
+xcrun simctl io booted recordVideo flow.mov                  # iOS simulator, stopped with Ctrl+C
+adb shell screenrecord --time-limit 60 /sdcard/flow.mp4      # Android, then: adb pull /sdcard/flow.mp4
+ffmpeg -i flow.mov -vf fps=30 frames/%04d.png                # or any tool that writes the frames out
+```
+
+**Mobile web**
+
+Record the page in the mobile browser on the iOS simulator or an Android device, the same way a native build is recorded, and split it into frames.
+
+**Any other stack**
+
+Record the running screen the way this platform records one, and split the recording into frames.
+
 A device the user is working on is theirs. Before changing a setting on it, font scale, display size, rotation lock, theme, locale, animations, language, say which, and put every one back before the hand-off, listing what was changed and restored. A test that leaves the phone at double text size or with rotation locked has broken the next thing the user tries.
 
 How the two are kept apart depends on the harness you are running in:
@@ -1069,7 +1092,7 @@ It builds the patterns large consumer apps use to move those numbers. Most of th
 ### 1. How it runs
 
 1. **Name the number.** One metric per run, said in one line, with the screens it lives on. A pattern is chosen because it moves that metric, never because it is in the list.
-2. **Pick from section 2.** Usually two or three patterns that pull the same metric from different sides: a paywall pattern and a reminder pattern, or a streak and a reward.
+2. **Pick from section 2.** Usually two or three patterns that pull the same metric from different sides: a paywall pattern and a reminder pattern, or a streak and a reward. A first run carrying every onboarding pattern at once reads as the category template, which is the failure `onboard-own` names; each pattern picked is built in the product's own material rather than in the shape the catalogue describes.
 3. **Build it** through `flow/build.md`, and through `flow/spec.md` first when it changes hierarchy, actions, states or navigation, which a new paywall, a cancel flow or a reward screen always does.
 4. **Record the departures.** For every rule id under **Departs from**, write an exception in `STACK.md`, scoped to the screen: the metric as the reason, and who pays the cost. `references/accepted-exceptions.md` says what a good one looks like, and review then scores that rule `n/a` instead of a violation. The nine always in scope and every P0 rule admit no exception, so the pattern is built inside them: a quieter close is still a target that meets `touch-floor` and `color-contrast`.
 5. **Build the shippable conditions with it.** Each entry lists what keeps the app in the stores and out of a regulator's file. They are part of the pattern, not advice about it, and a pattern shipped without them is the version that gets the app removed.
@@ -1139,6 +1162,12 @@ The patterns below the first four read who the person is. These four are what th
 - Shippable: the comparison plan is on the same screen and named in the badge, and every option leads with its billed amount (`sub-discount`, `sub-billed-first`).
 - Departs from: none.
 
+**Pick your trial price.** The person chooses what to pay for the trial from three or four amounts, with the cost of running it named beside the highest.
+- Build: the same trial behind every amount, the highest one marked as what the trial costs the company, and the choice shown again on the receipt.
+- Moves: trial starts, from people who feel they set the price, and revenue from those who pick the higher amounts.
+- Shippable: every amount buys the identical trial, what it renews into is written on the same screen (`sub-trial-end`), and the lowest amount is never hidden below the fold.
+- Departs from: none.
+
 **Lifetime option.** A one time purchase priced near the annual plan, beside the subscriptions.
 - Build: a non consumable product as a third option, labelled as paid once, restorable like the subscription.
 - Moves: conversion of people who refuse subscriptions, and cash up front.
@@ -1154,7 +1183,7 @@ The patterns below the first four read who the person is. These four are what th
 **Trial timeline.** The trial drawn as three dated steps: today, the reminder, the charge.
 - Build: a short vertical timeline above the button with the unlock today, the reminder two days before the end, and the charge with its date and amount, plus a reminder switch beside it that is on.
 - Moves: trial starts from people afraid of forgetting to cancel.
-- Shippable: the dates come from the trial length the store returns, and the reminder is real, scheduled on the server from the store's renewal data and sent through a channel the person allowed (`sub-trial-end`).
+- Shippable: the dates come from the trial length the store returns, the reminder is real, scheduled on the server from the store's renewal data and sent through a channel the person allowed (`sub-trial-end`), and how to cancel is one tap from that screen.
 - Departs from: none.
 
 **Trial or pay now.** The choice framed as two ways in: a free trial, or a short paid period.
@@ -1180,6 +1209,48 @@ The patterns below the first four read who the person is. These four are what th
 - Moves: conversion, from an offer that repeats what the person just said they want.
 - Shippable: every page has the exit that `sub-exit` requires, and the pages are not counted as onboarding progress (`sub-honest`).
 - Departs from: none.
+
+**Long question flow.** More than ten screens of questions before the product, each answer feeding the plan or the offer at the end.
+- Build: one question per screen as `onboard-questions` shapes it, a progress bar that covers them all, and the answers repeated by name on the plan and on the offer page.
+- Moves: trial starts and day zero conversion, from people who have already put the answers in.
+- Shippable: every answer is used where the person can see it, skip is on every screen, and the offer at the end is not counted as a step (`sub-honest`).
+- Departs from: `onboard-screens`.
+
+**Attribution question.** "How did you hear about us?" as one of the first-run questions.
+- Build: one screen of large options naming the real channels (a video app, a friend, a search, the store), and the answer stored against the install.
+- Moves: knowing which channel brings the people who pay.
+- Shippable: skip is on the screen and the answer feeds nothing but analytics, which is what makes it a departure.
+- Departs from: `onboard-questions`.
+
+**Projection chart.** A chart of where the person will be by a date, drawn from their answers, shown just before the plan and the offer.
+- Build: a line from today's value to the goal with the date at the end ("158 lb by 7 April", "B1 by March"), computed from the pace they chose and the product's typical progress for that pace.
+- Moves: conversion on the offer that follows, from a goal that now has a date.
+- Shippable: the curve comes from the product's own outcome data for people with similar answers, and the chart says it is an estimate. A curve drawn to look good is a claim `copy-claims` refuses.
+- Departs from: none.
+
+**Locked personal result.** A value already computed about the person, shown scrambled or blurred behind the offer.
+- Build: the person's own figure (an age estimate from their data, a score, a ranking among their contacts) drawn in place with its shape visible and its digits shuffling or blurred, and an unlock chip on it that opens the paywall.
+- Moves: conversion, from curiosity about a number that exists and is theirs.
+- Shippable: the value is real and computed before it is hidden, the free version of the screen still says what kind of value it is, and the data behind it is declared in the store privacy answers.
+- Departs from: none.
+
+**With versus without.** A chart comparing the result with the app against the result alone, shown between the questions and the plan.
+- Build: two bars or two curves, the person's own goal on the axis, the gap labelled ("2x the progress"), and a line saying where the figure comes from.
+- Moves: perceived value before the offer.
+- Shippable: both sides come from a measurement the product can name, a study or its own retention data, and the source line is on the screen (`copy-claims`). A gap drawn to persuade with nothing behind it is not built.
+- Departs from: none.
+
+**Commitment pledge.** The person commits out loud before the plan starts: a held button, a signature, "I promise", with the date written beside it.
+- Build: a screen restating the goal they chose and the daily amount, a control held for a second to commit, and the date of the promise kept on their profile and shown on their first streak.
+- Moves: day 1 and day 7 retention.
+- Shippable: skipping it is one tap and changes nothing in the product, and nothing later uses the promise to shame them.
+- Departs from: `onboard-screens`, for the step it adds.
+
+**Built for you wait.** A short screen between the questions and the result that lists the steps turning the answers into the plan, each filling as it completes.
+- Build: three or four steps named from the answers given ("Matching lessons to your level"), each tied to work the app really does with them, and the result screen opening on what they produced.
+- Moves: the perceived value of the plan, and conversion on the offer that follows.
+- Shippable: every step it names happens, and the screen is held no longer than that work plus the time to read the steps once.
+- Departs from: `motion-blocks`, when the screen is held for reading.
 
 **Quiet close.** The close control present but not competing with the offer.
 - Build: a small close in the top corner, in the secondary text colour, with the offer occupying the screen.
@@ -1262,6 +1333,12 @@ The patterns below the first four read who the person is. These four are what th
 - Shippable: the system prompt is called unconditionally at that moment, with no question asked before it, plus a feedback entry that is always available elsewhere.
 - Departs from: `fb-review-prompt` for the anticipation moment, which is during a task rather than after it.
 
+**Rating before the paywall.** The system review prompt at the end of the first run, before the prices appear.
+- Build: the prompt raised right after the person finishes the product's first action inside the flow, with the paywall on the next screen.
+- Moves: store rating, from people who have just seen the product work and have not yet seen a price.
+- Shippable: only the system prompt, called with no question before it and never from a button, and only after a real first action rather than after explanation panels.
+- Departs from: `fb-review-prompt`.
+
 **Social proof inside the app.** The store rating, real reviews and friends' activity shown where decisions are made.
 - Build: the live store rating on the paywall, recent real reviews, "N of your contacts use this" with consent.
 - Moves: conversion and trust.
@@ -1280,7 +1357,7 @@ The patterns below the first four read who the person is. These four are what th
 - Build: "Your 41 day streak ends in 2 hours", scheduled before the end of the person's day, with the copy tested in variants.
 - Moves: daily actives and streak survival.
 - Shippable: reminders are something the person turned on, there is a quiet hours window, and each kind of reminder has its own off switch.
-- Departs from: `notify-earns-it`, `notify-level`.
+- Departs from: `notify-earns-it`, `notify-level`, `gamify-voice`.
 
 **Learned send time.** Each person's notification sent at the hour they are most likely to open the app.
 - Build: open times and the source of each open (notification or icon) recorded per person, a model or a simple bandit choosing the hour and the copy, with a default for new users.
@@ -1304,12 +1381,12 @@ The patterns below the first four read who the person is. These four are what th
 - Build: groups of about thirty people with similar activity, points from the product's core action, the top places promoted to the next league and the bottom places relegated, the week's end held on the server, and notifications when someone overtakes the person or the week is about to close.
 - Moves: weekly actives and actions per active user.
 - Shippable: every name in the group is a real person or is labelled as a computer player, and the notifications are opt in.
-- Departs from: `notify-earns-it`.
+- Departs from: `notify-earns-it`, `gamify-rank`.
 
 **Daily reward.** A reward for coming back, growing with consecutive days.
 - Build: a reward calendar with a bigger prize on day 7, every prize shown in advance, and a reminder when the reward is ready.
 - Moves: daily actives.
-- Departs from: `notify-earns-it`.
+- Departs from: `notify-earns-it`, `gamify-earned`.
 
 **Badge as pull.** A count on the app icon for new things to see.
 - Build: the badge counting unseen items the person follows.
@@ -1432,6 +1509,8 @@ These are not growth patterns but misrepresentation or taking money without a cl
 | A reminder switch that cannot remind, a close that opens a chain of offers | Trial timeline, exit offer |
 | Removing ads while some still show, unannounced | Remove ads as a product, with what stays named |
 | The result of a round, a test or a quiz the person finished, held back until they pay | The offer after the result, under `game-result` |
+| A personalising screen naming work that never happens, or first-run questions whose answers are thrown away | Built for you wait, long question flow |
+| A spin wheel or scratch card whose discount was decided before it turned, a close button held back behind a timer, "offer ends when you leave this screen" for an offer that comes back | Exit offer with the discount stated plainly, quiet close, expiring personal offer |
 
 ### 4. Hand-back
 
@@ -2263,6 +2342,7 @@ Three to five destinations, and they are the top level of the app rather than a 
 
 - Every destination is labelled. Icon-only navigation asks the user to guess, and the guess is wrong often enough to matter.
 - The selected destination is obvious without relying on color alone: an indicator, a filled icon variant, a weight change. Selection changes how an item is drawn and never where it sits: the selected icon, label and indicator occupy the same box as the resting ones, so nothing in the bar moves when the selection does.
+- The order is the one the person already knows from other apps: where the product has them, the home destination first, the person's own account or settings last, and the product's main destination between. A bar read in a new order is a bar read by guessing, and the product's identity belongs in what its destinations hold.
 - The set does not change from screen to screen, and it stays on screens pushed inside a tab. Tabs that come and go stop being a map. The one exception is a pushed screen that owns the bottom edge itself: a conversation with its composer, a checkout with its pay bar or any pinned action bar, full-screen media, a camera. There the bar steps aside for that screen and comes back on the way out, because stacking a composer over a tab bar is the third bar `layout-chrome` forbids. A camera that is itself a destination keeps the bar, which then continues the camera's dark surface under the capture controls as one block (`layout-system-bars`).
 - An action in the middle of the bar, a raised plus, a record button, a send or a scan, is the most common way this breaks. It is a primary action standing in a destination's place: it counts under `button-one-primary` on every screen the bar appears over, it has no stack to return to, and on the one screen where it is not wanted it is still the loudest control. It belongs on the screens it acts for. Where the job is big enough to be a place, it becomes a destination whose screen opens on that action.
 - A search button set apart at the trailing end of the bar is the system's own presentation of a search destination on current iOS, not an action, and it is one of the destinations (`search-placement`).
@@ -2281,7 +2361,7 @@ Review answers each of these against the code, pointing at the line:
 - Disabled states explain themselves, no control is shown that nothing on the screen can enable, no option is offered that the data source cannot answer, and every button that starts work becomes unpressable and shows it, without resizing. `button-state`
 - At most one FAB, holding the screen's defining action, absent on iOS, with the list underneath padded to clear it. `button-fab`
 - Chip selection is visible without color, chip rows scroll instead of wrapping, and no chip is doing a tab's job. `button-chips`
-- Three to five labelled destinations, a selected state that is not color alone and moves nothing, no action standing in the bar in a destination's place, one navigation system per screen, and the bar present on every pushed screen except one that owns the bottom edge with a composer, a pay bar, full-screen media or a camera. `button-tabs`
+- Three to five labelled destinations, home first and the person's own account last, a selected state that is not color alone and moves nothing, no action standing in the bar in a destination's place, one navigation system per screen, and the bar present on every pushed screen except one that owns the bottom edge with a composer, a pay bar, full-screen media or a camera. `button-tabs`
 
 ### Reaches
 
@@ -3059,6 +3139,7 @@ A list row, a settings label, a section header and a notification line are all r
 ### `copy-voice` Second person, present tense, active, and nobody is 'the user'
 
 - The reader is you. Not the user, not I or my. A possessive is usually dead weight, since Favourites says what Your favourites says in one word instead of two.
+- One speaker may say I: a character the art brief gives a voice, inside its own bubble (`icon-character`). Everything else on the screen is still the app speaking to you.
 - A control that names a thing is a noun: Notifications, not Notify me. Keep sentences for where the app is genuinely speaking to the reader.
 - Active voice, present tense, and the subject of a failure is the thing that failed. "Messages did not load" beats "We had trouble loading your messages". We and our stand for the company or they come out, and in an error they stand for nobody.
 - Cut please, sorry, oops, uh-oh and the exclamation mark. An alert about money, access or data owns the whole screen while it stands there, so the reader has nothing else to look at and the performance is all that is on offer.
@@ -3074,6 +3155,7 @@ A string whose wording was filled in rather than chosen has a shape, and it is t
 - **Vocabulary that sells instead of saying**: seamless, effortless, unlock, elevate, supercharge, robust, powerful, leverage, empower, journey, delve, revolutionary. It clusters in empty states, paywalls and onboarding, which are precisely the screens where the reader is deciding whether to continue.
 - **Significance the screen has not earned.** A settings row is not a milestone and a first upload is not a journey. Say what happened.
 - **Chat leftovers**: Great question, I hope this helps, Let me know if, Here is what you need to know. They arrive in apps whose strings were drafted in a chat window, and again in any feature that renders model output as interface.
+- **Labels and captions that carry nothing.** A small upper-case label above a headline that restates it in other words, and a line under a button that repeats the mood of the screen. Each earns its place only by carrying a fact the reader lacks: the step it names, the time it takes, that the choice can be changed, that no card is needed.
 - **Not X but Y**, where the negative half names something nobody claimed. "Not just a list, but a workspace" spends a line of a narrow screen arguing with a reader who was not arguing.
 
 ### `copy-error` Name the failure, rule on the retry, end on the fix
@@ -3157,6 +3239,7 @@ What it looks like in a real codebase: the same quantity living as a literal ins
 - A cap the product enforces is stated as the cap, not as the theoretical maximum. Advertising a ceiling that a limit elsewhere prevents anyone from reaching is a false claim, and it is the version that reaches a store reviewer.
 - Store listing text, screenshots and onboarding repeat these figures. When one changes, they are part of the change.
 - Figures about the product's popularity are claims too: a star rating, a count of users or reviews, "N people joined today", a ranking. The rating is the store's current one, read rather than typed; a count is a query over the system that knows it; a ranking names who ranked it and when. A daily count written as a constant reads the same on every day anyone opens the screen, which is how it gets disproved.
+- A quoted review or testimonial is a real one: from a real person, with where it was left and permission to show it. A quote written to fill the layout, with a first name, an initial and five stars, is sample content under `copy-sample-data` and ships nowhere. A wreath or a seal that reads as an award names the award and the year, or is not drawn.
 
 Grep the view layer for digits inside display strings. Each hit is a claim, and each claim has an owner in the code or it is a defect.
 
@@ -3174,8 +3257,8 @@ Review answers each of these against the code, pointing at the string:
 
 - No title wraps past 2 lines, no body runs past 1 sentence without a new fact in it, and no alert answer exceeds 2 words. `copy-budget`
 - 0 destination rows open with a generic verb, and 0 strings in a scannable column repeat their header or lead with a negated term. `copy-first-word`
-- 0 occurrences of "the user", "I", "my", "please", "sorry", "oops" and "!" in user-facing strings, "we" only where the sentence is about the company, and 0 gendered references the sentence does not need. `copy-voice`
-- 0 em dashes and 0 en dashes in the string catalogue, 0 sales vocabulary anywhere in the interface, and 0 chat leftovers. `copy-tells`
+- 0 occurrences of "the user", "please", "sorry", "oops" and "!" in user-facing strings, "I" and "my" only inside a declared character's bubble, "we" only where the sentence is about the company, and 0 gendered references the sentence does not need. `copy-voice`
+- 0 em dashes and 0 en dashes in the string catalogue, 0 sales vocabulary anywhere in the interface, 0 chat leftovers, and no label above a headline or caption under a button that carries no fact. `copy-tells`
 - Every string reporting a failed operation carries all 3 answers, the distinct failure sentences match the distinct moves rather than the 4 classes, and 0 of them lead with a code, blame the reader or spell out a settings path. `copy-error`
 - 0 mechanism words, exception names or HTTP numbers in the string catalogue, sync, cache and queue only where the reader uses the word too, and every acronym either known to the audience or spelled out once. `copy-jargon`
 - 1 term per concept across the catalogue, listed in `STACK.md`, with 0 uses of "click" and 0 confirmations whose verb differs from the control that raised them. `copy-terms`
@@ -3183,7 +3266,7 @@ Review answers each of these against the code, pointing at the string:
 - Field hints show a format, each line standing in for missing content names its cause and the 2 empties with a next move end on the verb of the control that takes it, and 0 waiting lines claim unmeasured progress. `copy-absence`
 - Every string and figure belongs to the product's domain, the screen shows at least one concrete value a reader would recognise, and the figures on it reconcile with each other. `copy-sample-data`
 - Numbers are numerals, destructive strings state the exact count and object, and formatting and plurals come from the locale. `copy-numbers`
-- Every figure that describes what the product delivers is interpolated from the constant the behaviour uses, or lives in one named place the domain also reads, and no advertised ceiling is unreachable because of a limit elsewhere; every rating, count and ranking about the product is read from its source, with the ranker named. `copy-claims`
+- Every figure that describes what the product delivers is interpolated from the constant the behaviour uses, or lives in one named place the domain also reads, and no advertised ceiling is unreachable because of a limit elsewhere; every rating, count and ranking about the product is read from its source, with the ranker named; every quoted review is a real one with its source, and an award wreath names the award and the year. `copy-claims`
 - Every usage description is 1 sentence-case sentence ending in a full stop, the control that opens the system dialog reads Continue or Next, and any data disclosure says why, what and how before the dialog with nothing unrelated bundled into it. `copy-rationale`
 
 Read the strings in the running app, not in the catalogue. Terminology drift only shows up when the screens are walked in the order the user walks them, and a string that is correct in the file can still be the wrong length once the device's text size is applied to it.
@@ -3195,7 +3278,7 @@ Read the strings in the running app, not in the catalogue. Terminology drift onl
 - `heuristics/data-display.md`: `data-empty-null-zero`, `data-precision`
 - `heuristics/feedback.md`: `fb-place`, `fb-confirm-test`
 - `heuristics/forms.md`: `form-error`, `form-label`
-- `heuristics/icons-and-imagery.md`: `icon-stand-in`
+- `heuristics/icons-and-imagery.md`: `icon-character`, `icon-stand-in`
 - `heuristics/lists.md`: `list-end`
 - `heuristics/localization.md`: `l10n-strings`, `l10n-expansion`, `l10n-format`, `l10n-plurals`
 - `heuristics/navigation.md`: `nav-location`
@@ -3217,7 +3300,7 @@ Two failures produce most of the damage. The first is precision the data does no
 
 Neither platform will stop either one. Android ships no chart component and no data table component, in Material or in androidx, and iOS publishes no guidance for a sortable multicolumn table on a phone. Every grid and every chart on a phone is something someone decided to build from nothing.
 
-Rules in this file, in order: `data-precision`, `data-table-shape`, `data-subject-shape`, `data-chart-earns-it`, `data-chart-scale`, `data-chart-reach`, `data-time-relative`, `data-time-instant`, `data-units`, `data-date-entry`, `data-code-scan`, `data-empty-null-zero`.
+Rules in this file, in order: `data-precision`, `data-table-shape`, `data-subject-shape`, `data-chart-earns-it`, `data-chart-scale`, `data-chart-reach`, `data-change`, `data-time-relative`, `data-time-instant`, `data-units`, `data-date-entry`, `data-code-scan`, `data-empty-null-zero`.
 
 ### `data-precision` Never show more digits than the value carries
 
@@ -3277,6 +3360,16 @@ Interaction is a way to get more, never the only way to get the essential. Put t
 - A canvas has no children to find, which is `a11y-name`. What a chart adds is where the tree comes from: on iOS the chart descriptor types, which also drive Audio Graphs, and on Android real semantics on the drawing rather than one label over the whole picture. The summarising sentence `icon-alt` asks of a chart stays and the mark or group labels sit under it: the sentence says what the chart is making of the data, the labels carry the data, and neither one replaces the other.
 - Decide per chart whether every mark is a stop or whether groups of marks are, then write each label with the value and the context that makes it mean something, such as its date or its category. Actual values, not "rapidly" or "almost", and no ambiguous abbreviation: "June 6" and "60 minutes" rather than "6/6" and "60m". Naming a control is `a11y-name`; this is naming the data inside it.
 - Once the marks carry those labels, hide the visible axis and tick labels from assistive technology so the same numbers are not read twice.
+
+### `data-change` A figure moves from the value last seen, and every comparison names what it compares against
+
+A number on a stats screen is read against something: what it was, a goal, other people, an object the reader can picture. Left unnamed, that something is invented by the reader, and an animation from zero invents it for them.
+
+- A figure animates only from the value the person last saw to the new one, and appears still when nothing changed. Counting up from zero or a placeholder on every visit tells the person the value is new each time (`motion-loop`). The first visit after an event is the case that moves, under `motion-milestone`.
+- A change figure names its base, since last week, since you joined, versus your goal, and carries its sign as a glyph or a word as well as a colour (`color-not-alone`). "+12%" in green is a direction with nothing to be measured from.
+- A comparison with other people names the group and the period it was computed over: "top 5% of runners in your city this year", never "top 5%" alone. The figure is read from the data at display time (`copy-claims`).
+- A figure translated into something familiar, a height in buses, a distance in laps of a track, carries its conversion in one line, the same way `gamify-points` asks it of points.
+- Changing the period or the range keeps the axis and the encoding, moves the marks from their old values to their new ones, and writes the selected period in the header above the chart. An axis that has to grow relabels its ticks visibly as it does, so a bar that got shorter is not read as a value that fell.
 
 ### `data-time-relative` Relative time ages while it is on screen, and it has a written crossover
 
@@ -3382,6 +3475,7 @@ Review answers each of these against the code, pointing at the line:
 - Every chart shows a trend, a comparison or a part to whole; a single value in a range is a labelled number or a gauge; and any unfamiliar chart shape ships with the sentence that explains it. `data-chart-earns-it`
 - Units appear once, ticks follow a recognisable sequence, the axis lower bound is a stated decision, series are labelled on the plot and separable without hue, and the chart still reads at the largest text step. `data-chart-scale`
 - The headline figure is in text without interaction, the scrub target is the plot area at the touch floor, and the marks carry accessibility labels with values and context in a tree that was actually built. `data-chart-reach`
+- Figures animate only from the last value seen and sit still when unchanged, every change names its base and carries a sign beyond colour, every comparison with others names its group and period, a familiar-object translation shows its conversion, and a period change keeps the encoding, moves the marks, names the period in the header and relabels a growing axis visibly. `data-change`
 - Relative strings come whole from the platform formatter, the crossover to absolute and the floor are named constants, on-screen labels are recomputed, and no span is measured against a constant year. `data-time-relative`
 - Instants are stored with a zone where the zone is a fact, calendar dates are never zone converted, the clock setting is read on Android, and no formatted string is parsed or asserted against. `data-time-instant`
 - One measurement system per screen, converted at the display edge without gaining precision, and no figure reaches the screen without its unit on it or over its column. `data-units`
@@ -3395,13 +3489,15 @@ Run `data-precision`, `data-time-relative` and `data-empty-null-zero` against re
 
 - `heuristics/accessibility.md`: `a11y-name`
 - `heuristics/colors.md`: `color-not-alone`
-- `heuristics/copy.md`: `copy-numbers`
+- `heuristics/copy.md`: `copy-numbers`, `copy-claims`
 - `heuristics/forms.md`: `form-input`
+- `heuristics/gamification.md`: `gamify-points`
 - `heuristics/icons-and-imagery.md`: `icon-depicts`, `icon-alt`
 - `heuristics/layout.md`: `layout-overlays`
 - `heuristics/lists.md`: `list-row`
 - `heuristics/localization.md`: `l10n-format`, `l10n-direction`
 - `heuristics/media.md`: `media-awake`
+- `heuristics/motion.md`: `motion-loop`, `motion-milestone`
 - `heuristics/offline.md`: `off-sync-scope`
 - `heuristics/scrolling.md`: `scroll-affordance`
 - `heuristics/sharing.md`: `share-copy`
@@ -3527,7 +3623,7 @@ The ladder runs from nothing at all up to a dialog that stops everything, and th
 
 One structural fact decides half of this. Android ships a transient actionable message as a component, with a host that positions it and decides what becomes of the next one. Apple ships none: it has alerts, action sheets and inline status, and nothing that slides in and leaves. Anything transient on iOS is a component somebody in this codebase has to build and maintain, which is a cost worth knowing before the design assumes one.
 
-Rules in this file, in order: `fb-ladder`, `fb-silent-success`, `fb-confirm-test`, `fb-undo`, `fb-place`, `fb-duration`, `fb-reach`, `fb-queue`, `fb-survives`, `fb-blocking-shape`, `fb-unprompted`, `fb-review-prompt`.
+Rules in this file, in order: `fb-ladder`, `fb-silent-success`, `fb-completion`, `fb-confirm-test`, `fb-undo`, `fb-place`, `fb-duration`, `fb-reach`, `fb-queue`, `fb-survives`, `fb-blocking-shape`, `fb-unprompted`, `fb-review-prompt`.
 
 ### `fb-ladder` Four rungs, and the first one is nothing
 
@@ -3546,7 +3642,17 @@ People expect what they did to work, so the outcome worth reporting is failure. 
 
 Confirm explicitly only what the screen cannot show: money moved, something went to another person, a file left the device, an item was removed from a list the user is no longer looking at. Anything irreversible or financial takes the confirmation `state-queued` already specifies, which no transient rung can be.
 
-A completion screen, the full-screen moment after a booking, a transfer, a sign-up or the end of a lesson, is that confirmation at its largest, and it earns the screen only by what it says. It states what is now true and what happens next, with a time where there is one: arrives Thursday, leaves the account tomorrow, starts at nine. It offers the action that follows from it, and it costs one tap to leave. A celebration drawn on top of that sentence is fine, one drawn instead of it is not, and none of it holds the person still (`motion-blocks`).
+A completion screen, the full-screen moment after a booking, a transfer, a sign-up or the end of a lesson, is that confirmation at its largest, and what it has to hold is `fb-completion`.
+
+### `fb-completion` A completion screen says what is now true, offers one way on, and stays a completion
+
+The completion screen earns the whole screen only by what it says, and it is the screen most often spent on something else: an offer that grows out of it, an award laid over it, a second reward behind it.
+
+- It states what is now true and what happens next, with a time where there is one: arrives Thursday, leaves the account tomorrow, starts at nine. A celebration drawn on top of that sentence is fine, one drawn instead of it is not, and none of it holds the person still (`motion-blocks`). How a milestone moves is `motion-milestone`.
+- It offers the action that follows from it, one, and it costs one tap to leave. It never turns by itself into a sale, an upgrade or a second product: an offer opens only when the person taps for it. On a play surface the same holds through `game-result`.
+- Everything the same act earned is told on this screen: a badge, a level, a bonus are lines or beats inside it, never a message laid over it and never a chain of screens each with its own Continue. Several rewards of one kind show the first and summarise the rest with a count, with a control that reveals them all at once.
+- A completion that carries a reference, an amount, an order number, a date, a code, waits for a tap to leave. One that moves on by itself lands on a screen holding the same facts.
+- A check or a done mark appears only once the act has succeeded, and where the server decides that, once the server has said so (`state-queued`). A looping demonstration of the success beside the button that will cause it shows the person a result they have not had.
 
 ### `fb-confirm-test` Uncommon and irreversible, both at once
 
@@ -3641,7 +3747,8 @@ Use the system prompt and nothing else. The system rate limits it, at most 3 per
 Review answers each of these against the code, pointing at the line:
 
 - Every message takes the quietest rung that works, no actionable Android message is a `Toast`, no transient message offers more than 1 action, and the only dialog standing in front of the first screen is the one `onboard-ask-order` allows. A flow raising more than one blocking dialog is reported as a problem with the flow rather than counted as a violation. `fb-ladder`
-- No success message duplicates a result the screen already shows, the ones that remain are for outcomes the screen cannot show, and a completion screen states what is now true and what happens next, offers the next action and leaves in one tap. `fb-silent-success`
+- No success message duplicates a result the screen already shows, and the ones that remain are for outcomes the screen cannot show. `fb-silent-success`
+- A completion screen states what is now true and what happens next, offers one action and leaves in one tap, never becomes an offer by itself, tells every reward of the same act inside itself with batches summarised, waits for a tap when it carries a reference, and shows no success mark before the act succeeded. `fb-completion`
 - Every alert that stops the user is both rare and irreversible, counting effects on other people and on running systems as irreversible, and everything else acts and offers undo. `fb-confirm-test`
 - Undo either holds the work for a window written down in `STACK.md` or commits into a place the user can restore from, the message offering it never outlives that window, and it is reachable without a system gesture. `fb-undo`
 - Each message sits at the smallest scope that contains its cause, nothing that fits beside a control is raised as a dialog, and a message that has to name its cause is inline rather than transient. `fb-place`
@@ -3661,9 +3768,10 @@ Review answers each of these against the code, pointing at the line:
 - `heuristics/colors.md`: `color-not-alone`
 - `heuristics/composition.md`: `comp-context`
 - `heuristics/forms.md`: `form-error`
+- `heuristics/game.md`: `game-result`
 - `heuristics/layout.md`: `layout-overlays`
 - `heuristics/localization.md`: `l10n-strings`
-- `heuristics/motion.md`: `motion-blocks`
+- `heuristics/motion.md`: `motion-blocks`, `motion-milestone`
 - `heuristics/navigation.md`: `nav-restore`, `nav-modal`
 - `heuristics/notifications.md`: `notify-inapp`
 - `heuristics/offline.md`: `off-destructive-offline`
@@ -3729,6 +3837,8 @@ A group of options with a rule attached, pick one, pick up to three, pick at lea
 - Below a minimum, the commit control answers with what is still missing and moves the person to it (`button-state`), group by group when there are several. A label that counts down what is left gives the same answer before the tap instead of after it.
 - An option that costs or saves something carries the difference on the option itself, and the total the choices produce is on the screen where the person commits (`pay-total`).
 - An option that cannot be chosen right now keeps its place, drawn as unavailable with the reason in words. One that disappears reflows the group under a finger that was already moving.
+- Options a pick brings in, related items suggested after the first follow, go after the option just picked or in a section of their own below it, and the screen reader hears that they arrived. Inserted above or between options the finger is heading for, they move the target the way a removal does.
+- Where the group opens with nothing picked and picking is optional, the commit control reads as a skip at zero and as continue from the first pick, so the empty answer is one tap rather than a disabled button.
 
 ### `form-input` Configure the field before the finger arrives
 
@@ -3738,6 +3848,7 @@ Each field declares what it holds, and the rest follows from that declaration. T
 - Capitalise names and street lines. Turn capitalisation and autocorrect off for email, usernames, codes and anything the dictionary will not know. Autocorrect on an email field silently substitutes a value the user believes they typed.
 - Mask and format as they type, so spaces in a card number and separators in a phone number are the field's job rather than a rejection afterwards.
 - Where the value set is closed, use a picker, a date picker or a segmented control. A closed set typed by hand is an error being manufactured for later.
+- A field asking the person to name something they are creating, a savings goal, a list, a group, offers three or four one-tap suggestions above the keyboard or under the field, each filling the field and staying editable. The keyboard becomes optional rather than the only way past the step.
 - A keypad the app draws itself, usual on a screen built around one amount, takes on everything the system keyboard did for free: paste, a hardware keyboard, the locale's decimal separator (`l10n-format`), the screen reader reading each key and the value as it grows, and a delete that repeats while held. The value it builds sits above it, with the balance or limit it is checked against on the same screen.
 - Focus a field on open only when the screen exists for that one field, such as search or a code. Anywhere else the keyboard covers the form before it has been read.
 - On mobile web the field's own text size is a layout decision. Safari on iOS zooms the page into any field it is about to focus whose text is under 16px, and it does not zoom back out, so the user finishes the form on a page wider than the screen with the submit button off to one side. Set 16px or larger on the field itself. The viewport is the wrong lever for this: Safari has ignored `user-scalable`, `minimum-scale` and `maximum-scale` on a web page since iOS 10, precisely so that a page cannot take zoom away from the user, and where those values do still apply, which is a web view embedded in an app, what they buy is a page nobody can enlarge.
@@ -3814,8 +3925,8 @@ Review answers each of these against the code, pointing at the line:
 - The visible fields were counted, none asks for the same value twice, six or more questions are grouped or stepped, what is known is prefilled, and every default carries the reason it is one. `form-count`
 - Every field has a label that stays visible, bound to it in code and positioned per platform, no placeholder is doing a label's job, and helper text stays under 100 characters. `form-label`
 - Required or optional is marked on the minority only, as a word, in the label. `form-required`
-- Every constrained group states its limit in words, a multi-select group shows a live count the screen reader hears, single choice is a radio group, reaching a maximum or missing a minimum is explained rather than silent, priced options show their difference with the total on the commit screen, and an unavailable option keeps its place with a reason. `form-choice`
-- Capitalisation, autocorrect and any mask are set per field, closed value sets use a picker rather than free text, nothing takes focus on open except a single-field screen, on mobile web no field's text sits under 16px, and a keypad the app draws itself accepts paste and a hardware keyboard, uses the locale's separator and is read key by key. `form-input`
+- Every constrained group states its limit in words, a multi-select group shows a live count the screen reader hears, single choice is a radio group, reaching a maximum or missing a minimum is explained rather than silent, priced options show their difference with the total on the commit screen, an unavailable option keeps its place with a reason, options a pick brings in arrive after it and are announced, and an optional empty group commits through a skip rather than a disabled button. `form-choice`
+- Capitalisation, autocorrect and any mask are set per field, closed value sets use a picker rather than free text, a field naming something new offers one-tap suggestions, nothing takes focus on open except a single-field screen, on mobile web no field's text sits under 16px, and a keypad the app draws itself accepts paste and a hardware keyboard, uses the locale's separator and is read key by key. `form-input`
 - A slider sets only an approximate value or sits beside a field, its value is text outside the finger that updates during the drag, the step matches the data, range thumbs keep a gap and each meets the touch floor, each thumb is adjustable with a name and value, and both ends are labelled. `form-slider`
 - Every field declares its autofill content type, credential fields are grouped and committed on submit, the one time code is a single field, and paste is blocked nowhere. `form-autofill`
 - Nothing validates per keystroke or on focus, blur or a 500 to 1000ms pause triggers it, and accepted formats are normalised rather than rejected. `form-validate`
@@ -4027,6 +4138,229 @@ Three of these are settled only on a running game. Hold a direction, pull down t
 - `heuristics/subscriptions.md`: `sub-exit`, `sub-billed-first`
 - `heuristics/touch.md`: `touch-floor`, `touch-reach`, `touch-gestures`, `touch-feedback`
 
+# heuristics/gamification.md
+
+## Gamification
+
+Counts, runs and goals the app keeps about the person's own use: a run of days, points, a level, a badge, a weekly ranking, a goal with a deadline. Each one is a promise the app makes back to the person: do the thing and the number grows. Every rule below is about keeping that promise legible, from the moment an act counts to the day a run breaks. The run of days, the streak, comes first because it is the mechanic most apps add first and the one that goes wrong in the most visible way.
+
+The motion of a milestone, its order, its skip and its reduced form, is `motion-milestone`, and the screen that closes a task is `fb-completion`. Pressure patterns built on these mechanics (loss framed reminders, paid repair, friend streaks, leagues tuned to churn, expiring offers) are catalogued in `flow/dark-ux.md` and depart from the rules here on purpose, with an exception recorded. Currency, lives and anything bought is `heuristics/economy.md`.
+
+Rules in this file, in order: `gamify-earned`, `gamify-day`, `gamify-today`, `gamify-before`, `gamify-strip`, `gamify-next`, `gamify-scale`, `gamify-protect`, `gamify-record`, `gamify-points`, `gamify-level`, `gamify-in-task`, `gamify-rank`, `gamify-quest`, `gamify-badge`, `gamify-chance`, `gamify-voice`.
+
+### `gamify-earned` A day counts for the act the product exists for, and its screen follows that act [P1]
+
+A run that grows when the app is opened measures the reminder, not the habit, and people learn the cheapest act that keeps the number alive.
+
+- The day counts when the person completes the core act: a lesson finished, a workout logged, a page read, a plant watered. Opening the app, tapping a notification or watching an ad never counts.
+- The celebration plays immediately after the act that earned it, on the first completion of the day. Later completions that day update the counter without the screen.
+- What counts and by when is stated once, at the start of the first run, in one line: "One lesson a day, before midnight, keeps it going."
+- A count is celebrated only where growing it is good for the person. Where the tracked quantity is one they want less of, drinks, spending, screen time, the run and the celebration count the days of less.
+
+### `gamify-day` The day is the person's day, and the count survives every device [P1]
+
+A run is progress the person built over weeks. Losing it to a time zone, a reinstall or a phone left offline is the P0 case `state-interrupt` names for progress, with the person watching it happen.
+
+- A day ends at midnight in the time zone where the act happened, and a trip across zones never breaks a run. Calendar day or rolling twenty four hours is decided once and held everywhere (`data-time-relative`).
+- The count lives on the account, so a reinstall, a second device or a restored backup shows the same run.
+- An act completed offline counts for the day it was done, even when it syncs after midnight (`state-queued`). The screen counts it at once and never waits for the server to celebrate.
+
+### `gamify-today` The counter says whether today is done
+
+The counter on the home screen answers one question before any other: does the person still owe something today?
+
+- The mark has distinct states: done today, not yet today, protected today. They differ in shape or fill as well as colour (`color-not-alone`), for example a filled flame and an outlined one.
+- The counter's accessible name reads the state as words: "12 day streak, today not done yet" (`a11y-name`).
+- The counter is a control that opens the record (`gamify-record`), never decoration.
+
+### `gamify-before` The celebration starts from the state before the act
+
+A number that is already 5 when the screen appears reports a fact. A number that is 4, unlit, and then becomes 5 shows the person that they changed it.
+
+- The first frame shows yesterday's count and today's mark unlit. The mark lights, then the figure moves to the new value, following the order in `motion-milestone`.
+- A protected day being used shows the protection first, then the run continuing past it, so a frozen mark thawing into today's mark tells the person what happened without a sentence.
+- The figure is set in tabular figures with room for the next width, so 99 becoming 100 does not shift the line under it, and only the digits that change move.
+- One success haptic fires when the figure changes (`touch-feedback`), and the new count is announced once as a sentence (`a11y-announce`).
+
+**SwiftUI**
+
+`.contentTransition(.numericText(value:))` on the text, the change inside `withAnimation`, and `.monospacedDigit()` on the font.
+
+**Jetpack Compose**
+
+`AnimatedContent` keyed on each digit with a vertical slide, and `fontFeatureSettings = "tnum"` on the style.
+
+**Flutter**
+
+One `AnimatedSwitcher` per digit, keyed by the digit, with a `SlideTransition`, and `FontFeature.tabularFigures()` on the style.
+
+**React Native**
+
+One clipped column per digit moved with Reanimated on `translateY`, and `fontVariant: ['tabular-nums']` on the text.
+
+**Mobile web**
+
+One clipped column per digit moved with `transform`, and `font-variant-numeric: tabular-nums`.
+
+**Unity**
+
+One TextMeshPro text per digit moved on its own, inside an `<mspace>` tag so every digit keeps the same width.
+
+**Any other stack**
+
+Each digit animated on its own, on tabular figures, so unchanged digits hold still.
+
+### `gamify-strip` The run is shown as days, with today among them
+
+A figure alone says how long. The days around it say what it is made of and what comes next.
+
+- Beside the figure, a strip of the current week: days done, today, and the days still ahead, which stay visible and empty so the next one is a place the person can see.
+- Today's mark arrives in sequence after the earlier ones, and the figure rises with it (`motion-milestone`).
+- Consecutive done days are joined into one band, so a run reads as a run. A gap breaks the band where it happened.
+- A protected day has its own mark, distinct from done and from missed, and is never drawn as a day done.
+- The strip is one accessible element with a summary, "Monday to Thursday done, today done, two days ahead", rather than seven unlabelled marks (`a11y-collection`).
+
+### `gamify-next` The next goal is in reach, counted in days, and taking it on is a choice
+
+The screen after the count is where the person decides about tomorrow. A goal months away gives them nothing to decide.
+
+- One line after the count names the nearest target in days: "3 more days to a full week."
+- Targets sit close together early and spread out later: three days, a week, two weeks, a month, then round numbers.
+- A commitment the person makes is offered as a choice among near goals, and declining it costs nothing. Reaching it is said on the day it is reached.
+- The action that follows is one: continue, or the next act. A second offer on the same screen is `game-result`.
+
+### `gamify-scale` The size of the celebration follows the size of what was reached
+
+A run of 150 days and a run of 3 days played with the same screen teaches the person that neither one matters. The same holds for every count in this file: the hundredth lesson and the third one do not share a celebration.
+
+- An ordinary day, an ordinary lesson, an ordinary level of points gets the short sequence, or no screen at all where the counter on the next screen already shows the change. The first time, a full week, a goal met, a new level and round numbers get the long one: the ground changes colour, a character takes a pose kept for milestones, the figure gets the whole screen.
+- A milestone may offer sharing, an ordinary day does not. What is shared is a picture of the milestone in the app's art with the figure on it (`share-payload`), and never personal data the person did not see on screen.
+- The long sequence keeps every obligation of `motion-milestone`: the action takes a tap from the first frame, and a tap elsewhere ends it.
+
+### `gamify-protect` A protected day is said as protected, and a broken run keeps what was earned
+
+A run ends sooner or later for everyone who keeps one. What the app shows that day decides whether the person starts a new one.
+
+- When a protection is used, the screen says so on the next open: the day it covered and how many protections remain.
+- When a run breaks, it is said once, plainly, with the length it reached. The count starts again from the next act, never from a scolding screen.
+- The longest run and the total of days done stay on the record, so a break never erases everything (`gamify-record`).
+- An offer to restore a broken run states its cost and its deadline, and declining it leaves the record untouched (`econ-cost-shown`).
+
+### `gamify-record` The counter opens a record of every day counted
+
+The run is the person's own history, and the counter is the door to it.
+
+- The record shows the current run, the longest run and the total of days done, then a month calendar with each counted day marked, today outlined, protected days in their own mark, and earlier months a swipe away.
+- A run in the calendar is drawn as the same joined band the strip uses (`gamify-strip`), so the two screens read as one object.
+- When the celebration hands over to the record, the strip's marks travel into their days on the calendar (`motion-milestone`).
+
+### `gamify-points` Points come from the act, and the total shows where they came from
+
+A points figure that grows by rules the person cannot see is a number the app made up. They stop reading it, and then it moves nothing.
+
+- Points are earned by the core act and by how it went, never by opening, watching or sharing (`gamify-earned`).
+- The summary after a task splits the total by source, each with its own figure: the act, accuracy, speed, a bonus. A multiplier or a bonus arrives as its own visible beat that changes the figure in front of the person, never as a total that is larger than its parts.
+- A figure too large to picture is given one comparison in a unit the person already knows, with the working in one line: "9,000 flights of stairs, about three times the height of Everest at three metres a flight."
+
+### `gamify-level` A level shows where it started, both ends, and the distance in the act's own unit
+
+A bar with no ends is decoration, and a distance in points the person cannot convert is a distance they cannot plan.
+
+- The bar fills from the value before the act to the value after it (`gamify-before`), with the current level at one end and the next at the other, labelled.
+- The distance to the next level is said in the core act's unit, three lessons, two workouts, as well as in points where points exist.
+- Crossing a level is a milestone (`gamify-scale`), and what the new level changes, if anything, is said on it. A level that unlocks nothing is a number and is not presented as a reward.
+
+### `gamify-in-task` Inside a task, the reward rides on what is already on screen
+
+A run of right answers, a set finished, a combo reached: the person is in the middle of something, and the next item is what they want.
+
+- Feedback during a task lives in the element that persists through it, the progress bar, the counter, the score, which changes, flashes once or carries a short label, and the next item arrives on time.
+- Nothing clears the screen, holds the next item or asks for a tap in the middle of a task. The full-screen beat is kept for the end of the segment, where `fb-completion` and `motion-milestone` take it.
+- An award earned in the middle of a task arrives as a non-blocking notice that names the condition met, "ten workouts before 8 am", and leaves without a tap (`fb-ladder`), and the completion screen lists it again.
+
+### `gamify-rank` A ranking keeps the person's own row in view and names its cut-offs
+
+A league or a leaderboard is read for one row, the person's, and for one question, which side of the line they are on.
+
+- The person's own row is always visible, pinned where the list would scroll it away.
+- A promotion or relegation line is labelled with its rank number and the time left in the period, beside the line.
+- A change of position is shown as rows moving to their new places, the person's row last, so the change reads as a change.
+- Another person's gain is never an alert, a flash or a notification aimed at this person. A ranking among strangers is something the person joins, and leaving it keeps every other count intact.
+
+### `gamify-quest` A goal with a deadline states what remains and when, and saying no is as easy as yes
+
+A weekly quest, a weekend challenge, a monthly target: the deadline is the mechanic, so it is stated, and the person decides.
+
+- The goal states what remains in the core act's unit and the deadline as a day and time in the person's zone: "3 lessons left, ends Sunday at midnight."
+- Accepting and declining sit side by side with the same weight. A single button whose label is the acceptance ("I'm in") is a choice with one answer.
+- A goal missed is said once, plainly, and nothing earned toward it is taken away.
+
+### `gamify-badge` A badge names what was done, sits in a record, and says what it does
+
+A badge is a sentence about the person. A badge that cannot be read back later, or does not say what earned it, is a sticker.
+
+- Each badge states the condition met, in the act's terms, on the screen that awards it and in the record where it stays.
+- Badges live in a record the person can open, earned ones dated, unearned ones with their condition visible, and a collection shows collected out of total.
+- A badge that comes in tiers shows its tiers in one row: the one just earned marked new, the ones before it kept, the next locked with what it takes.
+- A badge that unlocks something, a theme, a tool, says what and offers it in one tap. One that unlocks nothing is not presented as if it did.
+- A share or rarity figure on a badge ("held by 4% of players") is read from the data at display time (`copy-claims`).
+
+### `gamify-chance` A random reward shows what it could be before it resolves
+
+A chest, a box, a spin: the reveal is the fun, and hiding the possible outcomes turns it into a slot machine.
+
+- The possible outcomes, tiers or contents are visible before the reveal, with their odds where they differ, and the reveal says which one came.
+- A free random reward is never followed by a paid re-roll, a paid upgrade of the tier, or an offer to open another. Anything paid with a random outcome is `econ-contents`.
+- A draw or raffle shows the number of entries or the odds, and the draw date, beside the control that enters it.
+
+### `gamify-voice` The count praises the act and never threatens the person
+
+The person did something. The copy around the number says what, in their terms.
+
+- The line under the figure describes the act: "5 days of practice", "You watered it every day this week."
+- No copy warns of loss, guilts, or uses a sad character, on the celebration, the home counter or a confirmation to stop. A reminder about an unfinished day is one the person turned on (`notify-earns-it`).
+- Before the first counted day there is no "0 day streak" (`learn-no-score-yet`). Zero exists only as the first frame of day one's sequence.
+
+### Check
+
+Review answers each of these against the code, pointing at the line:
+
+- The run counts only the core act, never an open, a notification tap or an ad; the celebration plays straight after the first completion of the day and not on later ones; and the rule of the day is stated once in one line. `gamify-earned`
+- Days end at local midnight of where the act happened, the run is stored on the account, and an act done offline before midnight counts for that day after a late sync. `gamify-day`
+- The home counter distinguishes done, not yet and protected by shape as well as colour, says the state in its accessible name, and opens the record. `gamify-today`
+- The sequence opens on yesterday's count and an unlit mark, a used protection shows before the run continues, the figure is tabular and only changed digits move, one haptic fires, and the new count is announced once. `gamify-before`
+- A week strip shows done, today and the days ahead, joins consecutive days into one band, marks protected days apart from done ones, and reads as one element with a summary. `gamify-strip`
+- One line names the nearest target in days, early targets sit close, a commitment is optional, and one action follows. `gamify-next`
+- Ordinary days get the short sequence, milestones the long one, and sharing appears only on milestones with the art and the figure as the payload. `gamify-scale`
+- A used protection is reported with the day and what remains, a break is said once with the length reached, the longest run and the total survive, and a restore offer shows cost and deadline. `gamify-protect`
+- The counter opens a record with current run, longest run, total, and a month calendar using the strip's band and marks. `gamify-record`
+- Points come only from the act and how it went, the summary splits the total by source with bonuses as their own visible beat, and a figure too large to picture has one comparison with its working. `gamify-points`
+- The level bar fills from the previous value, both ends are labelled, the distance is said in the act's unit, and a new level says what it changes or is not presented as a reward. `gamify-level`
+- During a task, rewards change the persistent element only, nothing clears the screen, delays the next item or asks for a tap, and a mid-task award is a non-blocking notice repeated on the completion screen. `gamify-in-task`
+- The person's row is always visible, cut-off lines carry their rank and the time left, position changes move the rows, no other person's gain alerts this person, and leaving the ranking keeps the other counts. `gamify-rank`
+- A deadline goal states what remains in the act's unit and the deadline in the person's zone, offers decline beside accept at equal weight, and a miss takes nothing earned away. `gamify-quest`
+- Every badge states its condition where it is awarded and in a record, the record shows unearned conditions and collected out of total, a tiered badge shows every tier with the next one locked, a badge that unlocks something offers it, and rarity figures are read at display time. `gamify-badge`
+- The possible outcomes and their odds show before a reveal, a free random reward is never followed by a paid re-roll, upgrade or another box, and a draw shows entries or odds and the draw date beside its entry control. `gamify-chance`
+- The copy around the figure describes the act, nothing on the run's screens warns, guilts or saddens, and no zero count is shown before the first day. `gamify-voice`
+
+Four of these are settled only on a device. `gamify-in-task`: reach a combo or a mid-task award and confirm the next item arrives with no pause and no tap. The other three: `gamify-day`: complete the act offline at 23:55, reconnect after midnight, and confirm the day counted; then move the device clock across a time zone and confirm the run holds. `gamify-before` and `gamify-strip`: play the sequence frame by frame in a screen recording and confirm it opens on the previous count with today unlit, that the figure rises with each mark rather than beside it, and that a screen reader reads the strip as one summary.
+
+### Reaches
+
+- `heuristics/accessibility.md`: `a11y-name`, `a11y-announce`, `a11y-collection`
+- `heuristics/colors.md`: `color-not-alone`
+- `heuristics/copy.md`: `copy-claims`
+- `heuristics/data-display.md`: `data-time-relative`
+- `heuristics/economy.md`: `econ-cost-shown`, `econ-contents`
+- `heuristics/feedback.md`: `fb-completion`, `fb-ladder`
+- `heuristics/game.md`: `game-result`
+- `heuristics/learning.md`: `learn-no-score-yet`
+- `heuristics/motion.md`: `motion-milestone`
+- `heuristics/notifications.md`: `notify-earns-it`
+- `heuristics/sharing.md`: `share-payload`
+- `heuristics/states.md`: `state-interrupt`, `state-queued`
+- `heuristics/touch.md`: `touch-feedback`
+
 # heuristics/icons-and-imagery.md
 
 ## Icons and imagery
@@ -4037,7 +4371,7 @@ Both fail the same way: the set was assembled rather than chosen, and the box wa
 
 Sizes, axis ranges, density buckets and asset paths are in `references/icon-and-image-assets.md`. This file is the rules.
 
-Rules in this file, in order: `icon-one-set`, `icon-weight`, `icon-no-emoji`, `icon-vector`, `icon-reserve`, `icon-crop`, `icon-depicts`, `icon-stand-in`, `icon-alt`, `icon-lettered`, `icon-dark`, `icon-avatar`, `icon-app`.
+Rules in this file, in order: `icon-one-set`, `icon-weight`, `icon-no-emoji`, `icon-vector`, `icon-reserve`, `icon-crop`, `icon-depicts`, `icon-art-set`, `icon-character`, `icon-stand-in`, `icon-alt`, `icon-lettered`, `icon-dark`, `icon-avatar`, `icon-app`.
 
 ### `icon-one-set` An icon set is a set, not a collection [pass or fail]
 
@@ -4109,6 +4443,29 @@ The blurred oval behind the form, the glow under the logo tile, the three gradie
 - Texture is not subject. A pattern, a grain pass or a wash over artwork that already shows something is treatment. The same wash on its own is the defect.
 - Abstract is allowed where the product is abstract, and the test does not care about style: somebody who has not seen the app can say what the picture shows.
 - A drawing has to be good enough to be the thing. A trolley that reads as a tangle of lines, grass that reads as a smear, a jar that reads as a battery: each one is worse than the plain symbol from the icon set or a held photo frame, because it is the largest element on the screen and it looks broken. When the subject cannot be drawn well at that size, draw less of it, a silhouette or the one recognisable part, or use the photograph slot.
+
+### `icon-art-set` Illustrations come from one hand
+
+The glyphs are one set under `icon-one-set`. The larger artwork owes the same, the empty state, the onboarding panel, the success moment, the hero, and it is where generated assets come apart first: each was produced on its own, so each carries its own light, its own line weight and its own idea of the palette, and side by side they read as stock bought from four shops.
+
+- A set exists when a short written brief exists that every piece answers to, and it exists before the first piece does. It says how things are rendered (line, flat fill, dimensional, photographic), which colour roles from `DESIGN.md` may appear and on which background they land, where the light falls, and what is allowed to appear at all, people, objects, a mascot or none of them. It lives in `DESIGN.md` next to the palette, in the sections that file already has.
+- A character gets its own line in that brief: the poses it takes, at least one for each state the screens put it in, resting, pleased, thinking, tired, celebrating, all drawn by the same hand. A character that reacts to an answer or a result does it by changing pose, and a pose invented for one screen is a piece from another set.
+- A new piece is judged next to the pieces already in the app, at the size it will be drawn. Checked only against its own description it can match every word and still not belong.
+- Edges are where a generated piece gives itself away: a pale rim left by the ground it was made on, a dark fringe from a matte, blocks from compression. Look for them on both surfaces (`icon-dark`). Letters and signature-like marks are `icon-lettered`.
+- A piece is made for its slot. Its subject sits in the part of the frame the slot leaves free, clear of the text and the action sharing that frame and inside the insets, and a picture that needs cropping to fit was made for some other slot.
+
+How to produce a coherent set with an image model is in `references/icon-and-image-assets.md`.
+
+### `icon-character` A character reacts to what already happened, speaks in live text, and never works on a decision
+
+A mascot is the one picture on the screen with a face, so it is read before the headline and believed before the figure. That is the reason to have one, and the reason it is held to more than the rest of the art set.
+
+- Its emotion follows the outcome of an act already done. A good result gets a pleased pose. A poor result gets a neutral or encouraging pose, never distress: no tears, no injury, no character hugging its knees over a low score. Practice is where a poor result is the material working (`learn-stakes`).
+- No emotion is aimed at a decision the person has not made yet: buying, staying, coming back, leaving. A character that looks sad beside a cancel button or excited beside a price is selling, which is `sub-honest` and, for children, `sub-children`.
+- Its words are live text in a bubble anchored to it, one sentence at a time, never lettered into the art (`icon-lettered`). The screen reader reads the line together with who is speaking. The character may say "I" where the art brief gives it a voice (`copy-voice`).
+- A price, terms, an error, a permission reason and anything the person has to act on are said by the app, in the app's voice, never put in the character's mouth.
+- Where its form stands for a value, a plant that grows, a statue carved further, a creature that evolves, each stage maps to a stated threshold and the number stays printed beside it (`gamify-level`). The drawing adds to the figure and never replaces it.
+- It moves in one beat on its event and then holds still or leaves (`motion-loop`). It stays clear of controls and of the text it is next to, in the slot the piece was drawn for.
 
 ### `icon-stand-in` A domain with pictures in it gets pictures
 
@@ -4212,6 +4569,8 @@ Review answers each of these against the code, pointing at the line:
 - Every remote image outside a list takes its dimensions from the layout before the request is made, and nothing below it moves when it lands. `icon-reserve`
 - Each image surface names one aspect ratio, or a fixed short list of them, plus one fill mode, and images crop rather than stretch or letterbox. `icon-crop`
 - Every region larger than a touch target that is not text, a control or data depicts something nameable in the product, and no glow, blob, wash or abstract gradient stands where an image belongs. `icon-depicts`
+- A written brief for the artwork exists in `DESIGN.md`, any character in it has its poses listed per state and appears only in those, every illustration answers to it and sits beside the others as one set, no edge shows a rim, fringe or compression blocks on either surface, and every subject sits in the free part of its slot. `icon-art-set`
+- A character's emotion follows an outcome already reached and is never distress on a poor result, no emotion sits beside a pending decision, its lines are live text read with the speaker, no price, term, error or permission reason is in its mouth, a form standing for a value has stated thresholds with the number beside it, and it moves in one beat clear of controls and text. `icon-character`
 - Everything the screen is about that has an appearance is shown as a photograph or a drawing of its subject, seeded so it stays with its item, rather than as a glyph on a filled rectangle; nothing that stands in for missing bytes ships; and no content artwork carries an added decorative frame. `icon-stand-in`
 - Every image either describes what it shows or is hidden as decoration, and no description is a file name or the word image. `icon-alt`
 - No headline, price, date or call to action is painted into a bitmap: words are text over the artwork with room for translation and a measured ground, server-sent artwork carries its words as fields or as its description, and lettering that is the artwork ships per locale with an accessible name. `icon-lettered`
@@ -4226,13 +4585,17 @@ Check `icon-dark`, `icon-avatar` and `icon-app` on a rendered screen in dark app
 - `heuristics/accessibility.md`: `a11y-name`, `a11y-hidden`
 - `heuristics/buttons.md`: `button-tabs`, `button-label`
 - `heuristics/colors.md`: `color-contrast`, `color-dark-composed`
-- `heuristics/copy.md`: `copy-sample-data`
+- `heuristics/copy.md`: `copy-voice`, `copy-sample-data`
+- `heuristics/gamification.md`: `gamify-level`
 - `heuristics/layout.md`: `layout-shape`
+- `heuristics/learning.md`: `learn-stakes`
 - `heuristics/lists.md`: `list-images`
 - `heuristics/localization.md`: `l10n-no-mirror`, `l10n-strings`, `l10n-expansion`, `l10n-personal`
+- `heuristics/motion.md`: `motion-loop`
 - `heuristics/privacy-ui.md`: `priv-instrument`
 - `heuristics/splashscreen.md`: `splash-contents`
 - `heuristics/states.md`: `state-loading`, `state-error`
+- `heuristics/subscriptions.md`: `sub-honest`, `sub-children`
 - `heuristics/touch.md`: `touch-floor`
 - `platform/network.md`: `net-payload`, `net-metered`
 - `platform/performance.md`: `perf-size`, `perf-decode`
@@ -4345,6 +4708,35 @@ A screen where a card, a photograph, a chip, a field and a button are all rounde
 - A square edge is a choice available to every surface. Photographs, thumbnails, tables and anything that reads as printed are frequently better with the edge the medium gives them, and a hairline rule does work that a rounded card cannot.
 - The radius of a nested surface is smaller than the one containing it, by the padding between them, or the two curves fight along the same corner.
 - Elevation is part of the same decision. Shadow, outline and fill are three ways to lift a surface, and a screen that reaches for all three at once has not decided how depth works.
+- The curve itself differs by platform. iOS draws its rounded rectangles, the screen's own corners included, with a continuous curve that eases into the straight edge, while the default circular arc meets the edge at a visible joint, and beside the system's shapes the circular one reads as drawn by somebody else. Android's corners are circular, so this is a decision for the iOS build only.
+
+**SwiftUI**
+
+`RoundedRectangle(cornerRadius:style: .continuous)` and `.clipShape(.rect(cornerRadius:style: .continuous))`, with the style passed explicitly. In UIKit, `layer.cornerCurve = .continuous` beside `cornerRadius`.
+
+**Jetpack Compose**
+
+`RoundedCornerShape` is the Android curve and is right as it is.
+
+**Flutter**
+
+`RoundedSuperellipseBorder` and `ClipRSuperellipse` for the rounded surfaces of the iOS build, which is the shape the Cupertino widgets already draw. `RoundedRectangleBorder` stays on Android.
+
+**React Native**
+
+`borderCurve: 'continuous'` beside `borderRadius`. It applies on iOS and is ignored on Android, so it needs no platform branch.
+
+**Mobile web**
+
+`border-radius` is circular and mobile Safari offers no continuous curve, so the circular corner is accepted as it is rather than imitated with a mask on every surface.
+
+**Unity**
+
+The curve lives in the sprite: rounded surfaces are nine-sliced from artwork drawn with the continuous corner for the iOS build, so the corner keeps its shape at any size.
+
+**Any other stack**
+
+The framework's continuous or superellipse rounded shape on the iOS build where it has one, and the circular corner where it does not.
 
 ### `layout-column` One column, one scrolling axis
 
@@ -4433,7 +4825,7 @@ Review answers each of these against the code, pointing at the line:
 - The wireframe draws both system bars as real bars and records each as solid or transparent, with its colour role and icon brightness, in a comment beside it rather than as visible text, a solid band takes the colour of the surface it touches, no band carries a colour nothing else on the screen uses, no strip of another colour sits between a bar and the app's own surface, and icons are legible against what sits under them, scrim included. `layout-system-bars`
 - Every gap is a multiple of 4, and of 8 above 16, the text column starts at the same margin on every screen outside full-bleed content and the platform list containers, and the screen uses about five distinct vertical gaps rather than a new one per component. `layout-grid`
 - Grouping comes from space before containers, no container is nested inside another that already groups the same content, and the row height and section gap are the numbers this kind of screen uses everywhere else. `layout-grouping`
-- Radius comes from the shape language rather than per component, the screen holds at most three radius values, a nested surface curves less than the one around it, and depth arrives through one of shadow, outline or fill rather than all three. `layout-shape`
+- Radius comes from the shape language rather than per component, the screen holds at most three radius values, a nested surface curves less than the one around it, and depth arrives through one of shadow, outline or fill rather than all three, and on iOS rounded surfaces use the continuous curve where the stack can draw it. `layout-shape`
 - One column, no same-axis nesting outside what `scroll-nest` permits, and nothing side by side that would leave either half under about 140 wide apart from short fixed-format fields. `layout-column`
 - No content container carries a fixed width, and the screen was rendered at its own width and again at 320dp with nothing cut at an edge and nothing overflowing sideways. `layout-width`
 - Bars sit in the platform's bar slot, a floating tab bar with its search button and accessory comes from the system tab view rather than a hand-built pill, hand-placed chrome derives its padding from the measured bar plus the inset instead of a typed number, no more than two persistent bars stand besides the system ones, and on a rendered screen no line of content sits under a pinned bar, at the top edge or at the bottom one. `layout-chrome`
@@ -5261,13 +5653,13 @@ A phone shows one screen at a time, so every screen replaces the last one outrig
 
 Generated screens fail this in a recognisable way: motion appears everywhere except the three places it was needed, an entrance animation on content that never changed, a pulse on a badge, a fade-in on the first screenful, and no fallback at all for a person who turned movement off.
 
-Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. Token values and per-stack API names are in `references/motion-tokens.md`.
+Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. What a drag does when it is let go is `touch-release`. Token values and per-stack API names are in `references/motion-tokens.md`.
 
-Rules in this file, in order: `motion-job`, `motion-answered`, `motion-platform`, `motion-model`, `motion-duration`, `motion-choreo`, `motion-loop`, `motion-autoplay`, `motion-timed`, `motion-blocks`, `motion-cheap`, `motion-reduced`.
+Rules in this file, in order: `motion-job`, `motion-answered`, `motion-platform`, `motion-model`, `motion-duration`, `motion-choreo`, `motion-loop`, `motion-autoplay`, `motion-timed`, `motion-blocks`, `motion-milestone`, `motion-cheap`, `motion-reduced`.
 
 ### `motion-job` Every animation answers a question, and there are three questions
 
-Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed. Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
+Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed, and where it completed something the person was counting toward, a run of days, a goal, a first, what it completed (`motion-milestone`). Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
 
 The frequent interactions are already animated, and the two platforms want different things done about it. On iOS, do not add motion to a switch, a row selection or a tab change: the system tuned those and a hand-written replacement trades something tuned for something invented. On Android those same components move from the theme's motion scheme, so a build that wants them calmer or livelier changes the scheme rather than animating the component where it is used.
 
@@ -5325,7 +5717,7 @@ An animation that repeats without end has no question to answer: the tap already
 - Auto-updating information gets the same control at any duration, because a figure that rewrites itself under the eye has no safe length.
 - Nothing flashes more than 3 times in any 1 second.
 - Every animation ends when its reason ends. One still running after its cause is gone is a bug with an animation on it.
-- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing.
+- A parallax or collapsing header tracks the finger and never plays by itself. What is banned outright is an element pulsing to attract attention and an entrance animation on the first screenful (`layout-fold`). Content the user opened the app for is already the reason they are looking; fading it in delays it and says nothing. A milestone the person has just reached is an event rather than a first screenful, and it moves under `motion-milestone`. A character reacting to an answer or an event moves once, in one beat, and then holds still; the same character bobbing beside the question it asked is the loop this rule removes.
 
 ### `motion-autoplay` Video and animated images start because the user started them
 
@@ -5352,6 +5744,18 @@ A run of full-screen panels that moves on by itself, segments filling along the 
 Nothing waits for an animation to finish. A second tap during a transition does not queue a second transition, the back gesture interrupts whatever is playing, and no input is gated on a completion callback. This matters more the more often the animation runs: a sequence that charms once is an obstacle by the fiftieth launch.
 
 Anything the user cannot skip and did not ask for is the failure case: a splash sequence played out before the content is reachable, a success animation held for a beat after the work is done, a modal that cannot be dismissed until its entrance completes.
+
+### `motion-milestone` A milestone is told as a sequence, and the person can leave it at any frame
+
+A day added to a run, a goal met, a first lesson finished: this is the one moment where motion may run longer than a transition, because it reports something the person did and will not see happen again today. It earns that length by telling the change in order, and it keeps it only by never holding anyone.
+
+- It plays on the event and nowhere else. Opening the app, coming back to the screen or scrolling past an old achievement shows the result still.
+- One subject per beat, in the order the change happened: what was reached, the evidence, the number, then what to do next. The figure moves in step with the marks that make it, so a count of days rises by one as each day is checked and the motion explains the number. A counter spinning by itself beside marks that all appear at once is two animations about one fact.
+- The action that follows has its place reserved and takes a tap from the first frame, and a tap anywhere else jumps the sequence to its final state. Nothing waits for it to finish (`motion-blocks`).
+- A figure or badge that turns, pulses or glints again beside the text after its beat is over is a loop next to something being read (`motion-loop`). The sequence settles and stays still.
+- The marks end where they live. When the sequence hands over to the screen that keeps the record, a calendar, a progress page, the subject and the marks travel into their places there (`motion-choreo`) instead of vanishing and being drawn again.
+- The full sequence plays the first time a kind of milestone is reached. Later ones of the same kind keep the order and finish inside the ceiling `motion-duration` sets for anything an interaction waits on.
+- With reduced motion set (`motion-reduced`), the final state arrives at once with the number and every mark in place, and the success haptic still fires (`touch-feedback`). What is now true is written on the screen either way (`fb-silent-success`).
 
 ### `motion-cheap` Hand-written animation moves transform and opacity, not layout
 
@@ -5391,19 +5795,21 @@ Review answers each of these against the code, pointing at the line:
 - Autoplay is gated on the platform setting, anything that autoplays has a visible stop, and a looping asset stops with its screen. `motion-autoplay`
 - Timed panels pause on a hold and on any interruption and resume on the same panel, the segments show position and total with a visible close on every panel, nothing advances under the screen reader or reduced motion, a panel's time follows its content and a panel holding a control waits, the end leads somewhere stated, and nothing that must be read sits on a timed panel. `motion-timed`
 - No input, dismissal or back gesture is blocked by an animation, and a repeated tap does not queue a second one. `motion-blocks`
+- A milestone sequence plays only on its event, leads with one subject per beat, moves the figure in step with the marks that make it, accepts its action and a skip from the first frame, settles to stillness once its beat is over, carries the marks into the screen that keeps them, shortens on later occurrences of the same kind, and under reduced motion shows the final state at once with the haptic and the sentence. `motion-milestone`
 - Layout properties are animated only by the framework's own layout animations, hand-written animation stays on transform and opacity, and the React Native animations declare the native driver. `motion-cheap`
 - The reduced-motion flag is read on every platform the app ships to, iOS substitutes rather than deletes, and the Android screen still reads with nothing animating. `motion-reduced`
 
-Four of these are not answered from the file. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.
+Five of these are not answered from the file. `motion-milestone` is answered by tapping the action on the sequence's first frame, tapping elsewhere during it, reaching the same kind of milestone a second time, and reaching it once more with reduced motion on. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.
 
 ### Reaches
 
 - `heuristics/accessibility.md`: `a11y-media`, `a11y-gesture`
 - `heuristics/colors.md`: `color-roles`
+- `heuristics/feedback.md`: `fb-silent-success`
 - `heuristics/layout.md`: `layout-fold`
 - `heuristics/navigation.md`: `nav-container`
 - `heuristics/states.md`: `state-loading`, `state-offline`, `state-interrupt`
-- `heuristics/touch.md`: `touch-feedback`, `touch-gestures`
+- `heuristics/touch.md`: `touch-feedback`, `touch-gestures`, `touch-release`
 - `platform/performance.md`: `perf-frame`
 
 # heuristics/navigation.md
@@ -5416,7 +5822,7 @@ Then the session breaks. Someone walks away mid task, the system reclaims the pr
 
 `STACK.md` records which navigator this codebase uses and what its destinations are. This file is about the structure those choices produce. The tab bar as a control is `button-tabs`; the back gesture, the predictive animation and the system edge zones are `touch-gestures`. Container and restoration APIs per stack sit in `references/navigation-containers.md`, for one lookup rather than a read through.
 
-Rules in this file, in order: `nav-depth`, `nav-container`, `nav-modal`, `nav-sheet`, `nav-back`, `nav-back-control`, `nav-location`, `nav-scope`, `nav-deeplink`, `nav-tab-stack`, `nav-cross-tab`, `nav-drawer`, `nav-search`, `nav-restore`.
+Rules in this file, in order: `nav-depth`, `nav-container`, `nav-modal`, `nav-sheet`, `nav-back`, `nav-one-way`, `nav-back-control`, `nav-location`, `nav-scope`, `nav-deeplink`, `nav-tab-stack`, `nav-cross-tab`, `nav-drawer`, `nav-search`, `nav-restore`.
 
 ### `nav-depth` Three levels, and the job within two taps
 
@@ -5499,6 +5905,44 @@ On Android back is a system event that reaches every screen, sheet, cover and di
 - Intercepting it is allowed; ending in nothing is not. An interception resolves into a dismissal or a question, never into a screen that consumes the event and stays where it is.
 - From a top-level destination that is not the start destination, back unwinds to the start destination first, and only leaves the app from there. Dropping someone out of the app from the third tab ends the session by accident. That unwinding is the stack emptying, not back being repurposed.
 - Where an interception guards work that was typed and not saved, what happens to that work is `form-persist`.
+- Whatever the screen laid over itself counts as the top: a reorder mode with its handles showing, a filter row the person pulled open, a multi-select bar replacing the title. The first back returns the screen to the way it was entered, and only a back from that plain state leaves it, the same order `nav-sheet` gives an expanded sheet.
+
+### `nav-one-way` A door that closed stays closed behind the person [P1]
+
+The stack is a record of places. A few events end the world some of those places described: an account now exists, an order went through, a subscription is active, the introduction was dismissed by either of its buttons, the person signed out. Write down the stack as it stands right after each of these. Anything on it that only made sense before the event is a screen back can reach and should not.
+
+- What comes after the event is installed as the new base of the stack rather than added on top of the old one. From there back follows `nav-back` as it would from the start destination, so on Android the next back closes the app instead of reopening a form whose answer is already recorded.
+- A gate raised in the middle of a task is the other case, and the place is what has to survive it. Someone who tapped a heart and was asked to create an account wanted the heart: once the account exists the gate leaves, the item is saved, and they are where they tapped. A locked tool that raised an offer reopens as the tool once the purchase clears. Sending either person to the home screen afterwards keeps the stack clean by throwing away the reason they came.
+- Which side a cold open shows is read from stored state before anything draws (`splash-hold`, `splash-entry`). A launch that paints the account form and then swaps it for the home screen has told a signed in person, for one frame, that they were signed out.
+- After signing out, nothing that showed the account's data is reachable by back.
+
+**SwiftUI**
+
+The door is a state the root view switches on, `if session == nil { SignInView() } else { MainView() }`, never a destination appended to a `NavigationStack` path. Past it, the path is emptied with `path = NavigationPath()` rather than popped one level.
+
+**Jetpack Compose**
+
+`navController.navigate(Home) { popUpTo(Auth) { inclusive = true } }`, naming the start of the finished flow so the whole of it leaves the back stack, not only its last screen.
+
+**Flutter**
+
+With go_router, `context.go` rather than `context.push`, and a `redirect` that reads the session so no route on the far side of the door can be reached. With `Navigator`, `pushAndRemoveUntil(route, (_) => false)`.
+
+**React Native**
+
+In Expo Router, `router.replace` past the door, `Stack.Protected` with a `guard` read from the session for the screens that only exist on one side, and `router.dismissTo` to finish a modal flow onto a named screen. In React Navigation, the screens on each side rendered conditionally from the session, or `navigation.reset` to the new stack.
+
+**Mobile web**
+
+`location.replace` or the router's `replace` option, so the history entry for the screen before the door is overwritten rather than kept one step back.
+
+**Unity**
+
+`SceneManager.LoadScene` with `LoadSceneMode.Single` past the door, and the Android back handler reading the current state rather than a list of scenes the app has visited.
+
+**Any other stack**
+
+The router's replace or reset past the door, never a push.
 
 ### `nav-back-control` A custom back control keeps the gesture it replaced
 
@@ -5577,7 +6021,8 @@ Review answers each of these against the code, pointing at the line:
 - Nothing that is a place in the app is presented modally: a surface a deep link resolves to, or one that appears in the destination list, belongs in a pushed screen or a destination. `nav-container`
 - Every modal names both exits, turns interactive dismissal off only where work would be lost and asks there, no modal opens over another, and a modal whose action navigates closes before the navigation runs. `nav-modal`
 - A sheet that stays over a live layer is the non-modal component, the layer under it takes touches below the tallest height, it rests at a few heights with a useful smallest one that is a floor rather than an exit, its height survives restoration, the layer under it frames content in the uncovered part, the drag hands off between resizing and scrolling, and back collapses it before leaving. `nav-sheet`
-- Back pops the surface on top, is not bound to a sideways or forward move, resolves every interception, and does not exit the app from a destination that is not the start destination. `nav-back`
+- Back pops the surface on top, is not bound to a sideways or forward move, resolves every interception, leaves a mode the screen entered before it leaves the screen, and does not exit the app from a destination that is not the start destination. `nav-back`
+- After each event that ends a state (account created, purchase cleared, introduction dismissed, sign out), the stack holds no screen that only made sense before it, a gate raised mid task returns the person to that task completed, and a cold open draws the correct side first with no frame of the other. `nav-one-way`
 - No screen hides or replaces the system back control without restoring the interactive pop gesture alongside it. `nav-back-control`
 - Every route builder sets a title, and a back control with more than one origin names where it returns to. `nav-location`
 - Every value that scopes the screen is shown at its top as the control that changes it, a change re-scopes everything and names what cannot carry over before it happens, a value the app picked says so, a date scope reaches today in one tap and names the day in words, and the value survives the process. `nav-scope`
@@ -5588,7 +6033,7 @@ Review answers each of these against the code, pointing at the line:
 - A collection people come to search rather than browse either carries a search field on its own screen or is covered by an app-wide search destination that keeps its query. `nav-search`
 - The destination, its stack, scroll, selection, filters and the open sheet come back after the process is killed, and the restore cutoff is a set number rather than forever. `nav-restore`
 
-`nav-deeplink` and `nav-restore` are answered by killing the process and launching from a link, not by reading the router. A graph that looks correct in the file is exactly the one that loses the stack on a cold link. `nav-sheet` is answered by touching the layer under the sheet at each resting height and by dragging from inside the sheet's own scroll, because a modal sheet styled to look persistent passes every static check.
+`nav-deeplink` and `nav-restore` are answered by killing the process and launching from a link, not by reading the router. A graph that looks correct in the file is exactly the one that loses the stack on a cold link. `nav-sheet` is answered by touching the layer under the sheet at each resting height and by dragging from inside the sheet's own scroll, because a modal sheet styled to look persistent passes every static check. `nav-one-way` is answered by pressing back, the gesture and the system button both, straight after each door, and by opening the app cold while signed in: a router file that replaces correctly can still be undone by a redirect or a deep link that pushes.
 
 ### Reaches
 
@@ -5602,6 +6047,7 @@ Review answers each of these against the code, pointing at the line:
 - `heuristics/scrolling.md`: `scroll-nest`, `scroll-restore`
 - `heuristics/search.md`: `search-surface`
 - `heuristics/sense.md`: `sense-accuracy`
+- `heuristics/splashscreen.md`: `splash-hold`, `splash-entry`
 - `heuristics/states.md`: `state-error`, `state-interrupt`
 - `heuristics/touch.md`: `touch-gestures`, `touch-reach`
 
@@ -5900,7 +6346,7 @@ So the first run is designed as a sequence and measured as one: what the system 
 
 The shape of a permission request is `perm-rationale`. The screen a new account lands on is `state-empty`. The surface the system draws before any of this runs is `heuristics/splashscreen.md`.
 
-Rules in this file, in order: `onboard-splash`, `onboard-screens`, `onboard-in-place`, `onboard-defer`, `onboard-ask-order`, `onboard-look-first`, `onboard-account`, `onboard-first-action`, `onboard-resume`.
+Rules in this file, in order: `onboard-splash`, `onboard-screens`, `onboard-promise`, `onboard-step`, `onboard-branch`, `onboard-questions`, `onboard-reply`, `onboard-tone`, `onboard-own`, `onboard-in-place`, `onboard-defer`, `onboard-ask-order`, `onboard-look-first`, `onboard-account`, `onboard-first-action`, `onboard-connect`, `onboard-resume`.
 
 ### `onboard-splash` A branded moment goes inside the app, never in front of it
 
@@ -5909,19 +6355,98 @@ If the product genuinely needs a branded frame, it belongs at the head of the fi
 - It is short enough that skipping it would not be a feature, and nothing the user came for is waiting behind it. A branded sequence played out before the content is reachable is the failure case in `motion-blocks`.
 - It runs on the first run and not on later launches. A brand gate paid once is a decision; paid five times a day it is the slowest part of the product.
 
-### `onboard-screens` Three panels of explanation is the ceiling, and skip is on every one
+### `onboard-screens` Three to six screens before the product, ten at most, and no more than three of them explaining
 
-Count the full-screen panels between launching and the first real screen. Three is the ceiling this file sets, no platform states a number, and zero is a legitimate answer for an app whose home screen explains itself.
+Count every full-screen step between launching and the first real screen: the panels that explain, the questions, and the screen that closes the flow. Three to six is the range this file sets, ten is the most it allows, no platform states a number, and zero is a legitimate answer for an app whose home screen explains itself. Inside that count the panels that only explain stop at three, and the rest of the room belongs to questions that pass `onboard-questions` and to the product's first action. A purchase offer and a system permission dialog are not steps and are not counted (`sub-honest`, `onboard-ask-order`).
 
-- Each panel shows the product actually doing the thing. A drawing and a slogan is what a generated first run reaches for by default, which is why the three-dot pager of stock illustrations is the single most recognisable first-run shape there is. If a panel would work unchanged in a competitor's app, it is not carrying anything.
+- Each panel shows the product doing the thing it is for. Real fragments of the interface count, a statement with its total, a lesson card with its first word, a map with the route drawn, and so does a character the product itself uses. Artwork and a slogan alone do not: if a panel would work unchanged in a competitor's app, it is not carrying anything. The artwork answers to `icon-art-set`.
+- Cover the words and the picture still says what the product does: three photos feeding one film strip, a bill splitting into two shares, a route drawn across a map. A panel that needs its caption to be understood is describing a feature where it could be showing an outcome.
+- Where a mechanic can be tried in one tap on sample content, the panel lets the person try it instead of describing it, and that step counts as the product's first action rather than as an explaining panel.
+- A proof panel, a rating, quotes from users, a count of members, is one of the explaining panels, and every figure on it is read from its source (`copy-claims`). An award or a user count nobody can trace is the panel the reader trusts least.
+- The frame holds still while the content changes. The headline starts at the same height on every step, the primary button keeps its place, size and style, and the progress keeps its place, so moving forward replaces one region instead of redrawing the screen. The button's label changes where the step commits to something ("Build my plan", "Start the first lesson"), not merely for variety.
 - Skip is visible on every panel, meets `touch-floor`, and lands on the app rather than on a sign-in screen.
 - Skipping is permanent. The flow does not come back on the next launch, and it stays reachable from settings or help for whoever wants it later.
 - A first run of more than one step says where the user is in it, through a pager or a progress indicator that cannot be mistaken for decoration or for something to tap. Someone who can see two steps left finishes them; someone counting an unmarked sequence quits. Where the steps are fields, `form-steps` owns the rest.
 - The panels are content, so they reflow at the largest text setting rather than clipping the button off the bottom: `type-scaling`.
 
-**Default.** Three panels at most, and none where the first screen explains itself.
-**Exception.** A first run that is setup and not explanation: pairing a device, importing an account, choosing what a feed is built from. Those steps are the product's first real action and they take as many screens as the task has steps, under `form-steps` and `onboard-resume`. The ceiling counts panels that only explain.
-**Reason required.** What each step beyond the third collects or connects, and that the app cannot do its job without it.
+**Default.** Three to six steps with no more than three of them explaining, or none at all where the first screen explains itself.
+**Exception.** Seven to ten steps, where every step past the sixth is a question or the product's first action. Separately, a first run that is setup rather than explanation, pairing a device or importing an account, takes as many screens as the task has steps, under `form-steps` and `onboard-resume`, and those steps sit outside the count.
+**Reason required.** For each step past the sixth, what its answer or its action changes in what the person gets. Past ten, no reason passes this rule.
+
+### `onboard-promise` One promise opens the first run, and every step answers to it
+
+A first run read as a row of unrelated screens has no reason to be finished. People keep going through a sequence when they can see where it leads, and what it leads to is the one thing they installed the app for.
+
+- The first screen names that outcome in the person's terms, as a result rather than a feature list: "Hold a ten minute conversation by June", "Run your first 5 km", "Know where every euro went this month". A figure goes in where the product can stand behind it, under `copy-claims`.
+- Every later step can be tied back to that sentence in one line. A question says what its answer changes for the outcome, the reply says what it changed, the plan names the answers it was built from, and the offer repeats the outcome with those answers in it ("Your 5 km on 14 June, three runs a week"). A step that cannot be tied back is the one to cut.
+- Where the product's own action takes one tap or one gesture, logging a glass of water, playing a chord, answering one exercise, the first screen is that action and the promise is its headline ("Log your first glass"). The welcome arrives after it, as the reply to what the person just did, because a mechanic tried is believed in a way a mechanic described is not.
+- The order follows the promise: what the person will get, what the app needs to know to get them there, what it built from that, and the first step of it. Explanation placed after the questions, or a question placed after the plan, breaks the line the person was following.
+- One world carries the whole flow. The product's own object is the picture (the course path, the running route, the budget's envelopes), and where there is a character it is the only one and it speaks on every step. Props pulled from several metaphors at once, a vehicle on one screen, a key on the next, a tree and a trophy after that, read as a collage and make each screen look like a different app.
+
+### `onboard-step` Each step is one picture, one sentence and one action
+
+A first-run step is seen once, for a few seconds, by someone who has not decided to stay. It works when it can be taken in at a glance, and it fails by the same measure as a poster: too many things competing for the eye.
+
+- One picture takes about half the screen, above the headline. It is the product's own object drawn large or composed, such as two or three fragments of the real interface with real values, overlapping and slightly turned, or the character in the pose for this step (`icon-art-set`). An icon centred in a circle, a diagram of boxes, or a card of text is not that picture (`icon-depicts`).
+- The headline is the largest type on the screen, at most two lines and about eight words, and it says the outcome of this step rather than its topic. At most one supporting line sits under it (`copy-budget`).
+- One action, in the same place on every step (`onboard-screens`). Everything else on the screen, a second card, a caption, a counter, carries a fact the person needs for this step or it is removed.
+- A question step keeps the same anatomy: the character or a smaller picture on top, the question as the headline with its one line saying what the answer changes, the options below as large rows or tiles.
+- Consecutive pictures differ in composition, not only in content. Each one is about its own step's answer: a week of seven days for a pace, a score bar for a pass mark, a fan of three cards for a level. The same card with one more row filled in is the same picture again, and four of them in a row read as one screen that did not move. The answers come together as one finished object once, on the step that shows the plan, where the assembly is the news.
+- The ground is the same on every step: the product's lightest surface, or one brand colour used flat. One accent marks what can be pressed and what is selected. A dark or textured ground behind running text, chosen to set a mood, costs contrast on every line laid over it (`color-contrast`).
+
+### `onboard-branch` A first run branches wherever people arrive needing different things
+
+A first run is linear when every person needs the same next step, which is true of a camera app or a notes app. It is multi-linear when who arrives differs in ways the product can act on: what they already know, how soon they need the result, whether they already have an account, whether the product serves them at all. A single line through such a product is built for the average arrival, and the beginner, the expert and the person in a hurry each find a step that was not for them, which is the moment they decide the app is not for them either.
+
+- Draw the flow as a map before building it: every step, every answer on it, and where each answer goes. A step with an answer whose arrow nobody drew is the step that dead-ends in production. The map goes in the brief's Navigation section as a list of edges.
+- A wrong answer on a tried mechanic has its own path, never the right answer's path with a red line added. The person gets the explanation and a second, easier try, so they still leave the step with a win; a second miss sets the starting level for them and removes the level question.
+- An answer that settles a later question removes that question. A person who failed the easy exercise is not then asked their level; someone who said they start next week is not asked how many weeks they have.
+- The answers change where the flow ends, not only the text along the way. A beginner lands on lesson one, someone advanced lands on a placement test or the hardest unit, someone in a hurry lands on the shortest route to the deadline. Each ending says the person's case back in their words ("Exam this month, already past the basics: start with a full mock test"), which is what convinces them the app was built for their case.
+- The way in for someone who already has an account sits on the first step, and it skips the flow entirely (`onboard-account`).
+- A case the product does not serve is detected by a question and answered there with something useful, not discovered after the flow (`onboard-first-action`).
+- Every path stays inside `onboard-screens`: the longest branch is the one counted, and the progress indicator shows the length of the branch the person is on rather than the longest one.
+
+### `onboard-questions` A question in the first run earns its screen by changing what comes next
+
+A first-run question is a step paid for with a decision, on a device where leaving is a home swipe. It is worth that only when the answer changes something the person will see. The mechanics of the choice, its limit and its running count, are `form-choice`, and back moving one step is `form-steps`. This rule owns whether the question is there at all.
+
+- Every answer is used where the person can see it, before the flow ends or on the first real screen: the plan it shaped, the content it filtered, the name the next headline greets with. An answer kept only for analytics, or not kept at all, makes the question a test of patience, and the question goes.
+- The answer comes back on the next screen. Showing the chosen goal on the plan, or the name in the heading, is what tells the person that answering did something.
+- Each question carries one line under it saying what the answer changes ("So the plan fits the weeks you have", "So the lessons use your own currency"). A question with no such line to write is the one that only feeds analytics.
+- Where an answer changes how something looks or sounds, a tone of voice, a text size, a theme, a pace, the question's own screen shows a sample that changes with it, so the choice is made by seeing the result rather than by guessing at a label.
+- One question per screen. The options are large targets carrying a picture or icon, a title, and at most one line under it, so a choice is recognised at a glance rather than parsed.
+- A question about the person's level shows a sample of the content at each level, a sentence to read, a sum to solve, a bar to play, and asks which one they could do. A label such as "Beginner" or "Advanced" asks people to grade themselves against a scale they have never seen, and most pick the middle.
+- Every question can be passed: a skip, a "not sure" option, or a sensible answer already selected. Where an answer can be changed later, a line beside the button says so and names where.
+- A question that needs the keyboard is the exception. Typing belongs in the first run where it is the product's own action, the first note or the first message, or where it is the name the next screen greets with.
+- A sensitive answer, health, money, religion, sexuality, is asked under one line saying where it is kept and who can see it, on that question's own screen rather than on a privacy panel several steps earlier.
+- Questions count toward `onboard-screens`, and the progress the flow shows covers them.
+
+### `onboard-reply` Every answer gets a reply before the next question
+
+A questionnaire that only ticks a box is a form, and a form is what people abandon. The first run is the one conversation the product has with someone it has not met yet, so each answer is met with something that shows it was heard, before the flow moves on.
+
+- Where the answer is a quantity, a time, a frequency, a goal, the reply converts it into one large figure in the product's unit or in the person's life ("That's 30 lessons a month", "About 2 litres a day"), with how it was worked out in one line under it, under `copy-claims`.
+- The reply uses the answer, in a line on the same screen or at the top of the next: "Saving for a trip, so your first goal gets a date", "Two runs a week puts your first 5 km about six weeks away". A generic "Great choice!" uses nothing, and after the second time it reads as a machine.
+- Where the product has a character, the character delivers the reply, in the pose the brief gives it for that answer (`icon-art-set`): it speaks the question, reacts to the choice and holds still until the next one. Its motion is the acknowledgement `motion-job` names, and the reaction is one beat, not a loop.
+- A reply may tell the person how many others gave the same answer, and only from the product's own counts, under `copy-claims`. A share of people that nobody measured is the fabricated proof `flow/dark-ux.md` refuses to build.
+- The reply never delays the next step. It arrives with the selection, and the button is live while it plays (`motion-blocks`).
+
+### `onboard-tone` The first run is the product's promise in miniature, at the product's own pace
+
+The first run is the only part of the app every user sees, so it is read as a sample of the rest. A first run whose pace, voice and motion contradict what the product is for teaches the wrong thing about it before the product has said a word.
+
+- Read the pace off `PRODUCT.md`. A habit, a game, a companion or a calm product carries its character, its motion and its celebrations into the first run, because delight is part of what it sells; a utility a person opens to get one job done keeps to the fewest steps and the plainest voice, because speed is.
+- What the product will do on day ten appears in the first run in miniature: the streak it keeps appears as day one of a streak, the character that will cheer later cheers now, the sound that will mark a lesson marks the first one.
+- A first run stripped to clean panels for a product whose whole appeal is its character has removed the thing being sold. That is a departure from the product, recorded as one, never a simplification.
+
+### `onboard-own` A first run only this product could have
+
+The category's first run is easy to copy, which is exactly why copying it says nothing about this product. A flow that welcomes, asks, loads, projects, proves and sells works unchanged for a language course, a calorie counter and a budgeting app, and a person who has installed three of them has already seen it three times.
+
+- The swap test: replace this product's nouns with a neighbouring product's. If every step still works, the flow is the category's, not the product's. At least the first action, and the way the questions are asked, come from what `PRODUCT.md` says the product does.
+- Ask through the product's own medium where it has one. A music product asks by playing and lets a skip or a replay answer; a camera product asks by framing; a game asks with a first round; a messaging product asks inside a conversation. A form is the fallback for a product with no medium of its own, not the starting point.
+- Whatever the flow borrows from the category, a proof screen, a projection, a pledge, is made of the product's own material: the proof is something the product made for somebody, the projection is in the product's unit, the pledge is the product's own gesture.
+- Recorded in the explore record of `flow/explore.md`: the category sequence as the default line, and the steps of the chosen flow that pass the swap test.
 
 ### `onboard-in-place` A tour is what gets built when the interface does not explain itself
 
@@ -5939,14 +6464,14 @@ Sort the setup into two lists: what the app cannot start without, and what can b
 - Ship a working default instead of asking, which is `set-default-first`.
 - No rating prompt and no purchase ask before the user has seen the product work. Where a purchase ask is placed in the flow anyway, it is not one of the steps a progress bar counts, and closing it lands in the product (`sub-honest`).
 - The first run does not wait on a download. Content packs, models and offline data arrive in the background while the app is already usable.
-- Terms and licensing are not one of the three panels. Where consent is legally required it is one line with a link at the point it applies, not a wall to scroll to the bottom of.
+- Terms and licensing are not a step of the flow. Where consent is legally required it is one line with a link at the point it applies, not a wall to scroll to the bottom of.
 
 ### `onboard-ask-order` A permission dialog during the first run is the exception, and it costs a screen
 
 Both platforms want the ask attached to the feature, and the system gives the app roughly one chance per permission. What the explanation says is `perm-rationale` and `perm-purpose-string`. What this rule owns is when it happens, and what the one screen allowed in front of a first-run dialog is shaped like.
 
 - Count the system dialogs raised between the app icon and the first real screen. The answer is zero, unless the resource is required for the app to function, in which case it is one, with its explanation in front of it.
-- The notification prompt is not that dialog. It attaches to the moment the user makes something worth being told about, which is after the first real screen by definition: `perm-notify-ask`.
+- The notification prompt is not that dialog. It attaches to the moment the user makes something worth being told about (`perm-notify-ask`), which is usually after the first real screen. The one first-run moment that qualifies is a step where the person sets a reminder themselves, choosing its time or its days: the system prompt follows that choice directly, and no other step of the flow asks for notifications.
 - The one explanation screen this rule puts in front of a first-run dialog has a single button, worded under `copy-rationale`, and no exit that skips the alert. A decline control sitting there is a rehearsal for dismissing the system alert behind it.
 - A refusal reaches the reduced app that `state-permission` defines, not a wall and not a retry: `perm-no-coercion`.
 
@@ -5957,7 +6482,10 @@ The account screen is the most expensive screen in the app: it arrives before an
 - An account is required only where the core job needs an identity: syncing, paying, posting, or anything involving another person. Reading, browsing, searching and trying are not on that list, and a store requires access without a login where they are the app.
 - The ask attaches to the moment: sign in at the save, at the checkout, at the post. In a shop the account comes after the purchase, not before the catalogue.
 - Whatever was made before signing in is still there afterwards. Losing the first note to the sign-up is the last thing that app ever gets to do.
-- The sign-in screen says in one sentence why the account exists and what it gets them. "Sign in to continue" is not that sentence.
+- Something earned before the account, a credit, a reward, a first result, is marked as not yet kept, and the account step names it as what the account keeps: "Create an account to keep your 20 credits." It is there, unchanged, once the account exists.
+- The sign-in screen says in one sentence why the account exists and what it gets them. "Sign in to continue" is not that sentence. A field is asked for by what it delivers: an email requested as where to send the notes, an account as the way to keep the plan just built.
+- Where the first screen offers sign-in, the way in without an account sits beside it, as visible and as easy to reach.
+- Verifying an email address never stands between the person and the first use. It is asked at the action that needs a verified address.
 
 ### `onboard-account` Offering account creation signs the app up for the rest of it
 
@@ -5974,8 +6502,24 @@ The account screen is the most expensive screen in the app: it arrives before an
 Run it on a device from a clean install and count the taps between the icon and something real. That count is a design decision somebody makes on purpose or inherits by accident, and every screen this file argues about is one line of it.
 
 - Real means the product's action, not the app's: a note written, a track played, a receipt scanned. Finishing the tour is not an action.
-- Where the law puts a gate in front of that, identity or age verification, the gate is named as one and designed as one. It is not onboarding to be trimmed, and it is the one thing `onboard-defer` cannot defer.
+- The first action can be a step of the flow itself. Asking for the first note, the first photo or the first answered exercise as the last step, before any account or offer, is the strongest ending a first run has, because the person leaves it having already used the product.
+- When the action needs something the person may not have to hand, a document, a photo, a ticket, a sample sits beside the real input, so having nothing yet does not end the flow.
+- The person leaves owning something marked as theirs: chosen, named or dated by them, such as the pet they named, the plan titled with their own goal and date, or the first entry under their name. What is theirs is what they come back to.
+- The closing screen shows what now exists: the thing they made, the plan their answers built, the first mark on the record. Where questions came before it, each part of what it shows names the answer it came from. A screen that only announces readiness, a heading and a button over artwork, has nothing to close on, and it counts as one of the panels that explain.
+- Where the product may not serve this person at all, an address outside coverage, an unsupported device or region, that is checked first, and a no lands on something useful, a waitlist with what happens next, rather than at the end of a flow they finished for nothing.
+- Where the law puts a gate in front of that, identity or age verification, the gate is named as one and designed as one: it says how long it takes and that it can be finished later from the same step. It is not onboarding to be trimmed, and it is the one thing `onboard-defer` cannot defer.
 - A first run that completes into a blank home screen has failed with a perfect completion rate. That landing screen is the first-use empty from `state-empty`.
+- Something created during setup, an account pot, a project, a group, opens on its own page when it is made, with its next setup steps listed there, rather than leaving the person on a home screen to find it.
+
+### `onboard-connect` Connecting, pairing and importing each show the physical step, the progress on the object, and what now works
+
+A step that links an account, pairs a device or brings in the person's data depends on something outside the app: a ring on a charger, a sign-in in another app, a library on the phone. It has states of its own, in the first run or whenever the person adds one later, and a spinner over a button covers none of them.
+
+- Before: the instruction shows the physical action itself, the device on its charger, the button to hold, the screen of the other app. Where the hardware comes in versions that look different, each version is shown, or the step asks which one the person has before showing any.
+- An exit for the person who does not have it yet sits on the same screen, "No device yet?", and leads somewhere useful: buying it, a sample, or continuing without (`onboard-first-action`).
+- During: the progress sits on the object being connected, its icon or picture, rather than on a generic loader. An import shows the person's own items or their count arriving as they arrive, at any duration, since watching their data come in is the proof it is the right data (`state-loading`).
+- Success names what the connection now makes possible, in one sentence, with the action that uses it: "Your calendar is connected. Plan this week." A screen that only says connected leaves the person to guess what changed (`fb-completion`).
+- Failure names the specific fix in the place the person has to make it: the toggle in the other app, the device to bring closer, the permission to grant (`state-error`). A retry that repeats the same failure is not a fix.
 
 ### `onboard-resume` A killed process resumes the step, never the flow
 
@@ -5991,26 +6535,37 @@ The system reclaims backgrounded apps without asking, and a setup flow is exactl
 Review answers each of these against the code, pointing at the line:
 
 - Any branded frame sits after launching, is brief, blocks nothing, and does not run on later launches. `onboard-splash`
-- Three or fewer explanation panels, each showing the real product, with skip on every one, skip permanent, progress shown wherever there is more than one step, and the flow findable afterwards. `onboard-screens`
+- Six steps or fewer, or up to ten where every step past the sixth is a question or the first action with its reason written; no more than three panels that only explain; each panel showing the real product, readable with its words covered, a mechanic that can be tried offered as a try rather than a description, and any proof panel sourced; headline, button and progress in the same place on every step; skip on every one, skip permanent, progress shown wherever there is more than one step, and the flow findable afterwards. `onboard-screens`
+- The first screen names the outcome the person installed for, every later step ties back to it in one line (questions by what they change, the plan by the answers it used, the offer by repeating the outcome with them), the order runs promise, questions, plan, first step, a one-tap product action opens the flow as its first screen, and one world and at most one character carry the whole flow. `onboard-promise`
+- Every step has one picture taking about half the screen that is the product's object or the character rather than an icon in a shape or a text card, a headline of two lines at most as the largest type, at most one supporting line, one action in the same place, consecutive pictures that differ in composition and each show their own step's answer, the assembled object appearing once on the plan step, the same ground on every step, and nothing else that does not carry a fact for that step. `onboard-step`
+- The brief maps every first-run answer to its destination; a wrong answer on a tried mechanic has its own path with a second, easier try; answers that settle a later question remove it; the ending differs by answers and says the person's case back; an account path sits on the first step; an unserved case is answered where it is detected; and the longest branch stays inside `onboard-screens` with progress measured on the branch taken. `onboard-branch`
+- Every first-run question has an answer used visibly before the flow ends or on the first real screen, a line under it saying what the answer changes, a level asked through samples of the content rather than labels, one question per screen, each one passable, a live sample wherever the answer changes how something looks or sounds, sensitive answers asked under a line on where they are kept, and the keyboard used only for the product's own action or the name. `onboard-questions`
+- Every first-run answer is met by a reply that uses it, a quantity answered is converted into one large figure with its working in a line, delivered by the character where there is one in a single reaction beat, any count of others who answered alike comes from the product's own data, and the next step is never held for the reply. `onboard-reply`
+- The first run's pace, voice and motion match what `PRODUCT.md` says the product is: a habit, game, companion or calm product carries its character and its first celebration into the flow, a utility keeps to the fewest steps, and anything the product does daily appears in it as day one. `onboard-tone`
+- Swapping the product's nouns for a neighbouring product's breaks at least the first action and the way questions are asked, which come from the product's own medium where it has one, any borrowed proof, projection or pledge is made of the product's material, and the explore record names the category sequence as the default. `onboard-own`
 - Teaching happens at the control it applies to, one tip at a time, dismissible, never blocking, and nothing explains the phone. `onboard-in-place`
 - Every setup step left in the flow is one the app cannot start without; the rest have defaults, and no rating, purchase, download or licensing wall sits in the path. `onboard-defer`
-- Zero system permission dialogs before the first real screen, or exactly one for a resource the app cannot function without, behind a single-button explanation screen, with a refusal reaching the reduced app. `onboard-ask-order`
-- The app can be used before an account exists, the sign-in attaches to the feature that needs it, work made beforehand survives it, and the screen says why. `onboard-look-first`
+- Zero system permission dialogs before the first real screen, or exactly one for a resource the app cannot function without, behind a single-button explanation screen, with a refusal reaching the reduced app; a notification prompt appears in the first run only directly after the person chose a reminder's time or days. `onboard-ask-order`
+- The app can be used before an account exists, the sign-in attaches to the feature that needs it, work made beforehand survives it, anything earned beforehand is marked as not yet kept and named as what the account keeps, the screen says why and asks for each field by what it delivers, a first screen offering sign-in also offers the way in without an account at equal reach, and no email verification sits before the first use. `onboard-look-first`
 - Account deletion and social disconnection are both reachable in the app, any social login has an equivalent beside it or falls under a named exemption, credentials go through the platform's own UI, a new device restores the session, and only required data is collected at creation. `onboard-account`
-- The first run ends on the product's own action rather than a blank screen, with any legal gate named as one. `onboard-first-action`
+- The first run ends on the product's own action rather than a blank screen, the person leaves with something chosen, named or dated by them, the closing screen shows what now exists rather than only announcing readiness and ties each part to the answer it came from, a sample sits beside any input the person may not have, eligibility is checked first with a useful answer to no, any legal gate is named as one, and an item created during setup opens on its own page with its next steps. `onboard-first-action`
+- A connect, pair or import step shows the physical action and every hardware variant or asks which one first, offers an exit for someone without it, shows progress on the object and the person's own items arriving, names on success what now works with the action that uses it, and names the specific fix on failure. `onboard-connect`
 - The step is persisted as it completes and the done flag is read before the first draw, so a process kill resumes the step and a second launch shows nothing. `onboard-resume`
 
-`onboard-splash`, `onboard-first-action` and `onboard-resume` are answered from a clean install on a device, in both appearances, with the process killed mid flow the way the system would kill it. None of them can be settled by reading the router, because a flow that is correct in the file is exactly the one that starts over from panel one.
+`onboard-step` is answered from the rendered steps side by side, at the size of a phone, because density and weight do not show in code. `onboard-splash`, `onboard-first-action` and `onboard-resume` are answered from a clean install on a device, in both appearances, with the process killed mid flow the way the system would kill it. `onboard-connect` is answered by running the connection three ways on the device: succeeding, failing with the other side switched off, and without the hardware at all. None of them can be settled by reading the router, because a flow that is correct in the file is exactly the one that starts over from panel one.
 
 ### Reaches
 
-- `heuristics/copy.md`: `copy-rationale`
-- `heuristics/forms.md`: `form-steps`, `form-autofill`, `form-persist`
-- `heuristics/motion.md`: `motion-blocks`
+- `heuristics/colors.md`: `color-contrast`
+- `heuristics/copy.md`: `copy-claims`, `copy-budget`, `copy-rationale`
+- `heuristics/feedback.md`: `fb-completion`
+- `heuristics/forms.md`: `form-steps`, `form-choice`, `form-autofill`, `form-persist`
+- `heuristics/icons-and-imagery.md`: `icon-art-set`, `icon-depicts`
+- `heuristics/motion.md`: `motion-blocks`, `motion-job`
 - `heuristics/navigation.md`: `nav-restore`, `nav-deeplink`
 - `heuristics/permissions.md`: `perm-rationale`, `perm-purpose-string`, `perm-notify-ask`, `perm-no-coercion`
 - `heuristics/settings.md`: `set-default-first`
-- `heuristics/states.md`: `state-empty`, `state-permission`, `state-interrupt`
+- `heuristics/states.md`: `state-empty`, `state-permission`, `state-loading`, `state-error`, `state-interrupt`
 - `heuristics/subscriptions.md`: `sub-honest`
 - `heuristics/touch.md`: `touch-floor`
 - `heuristics/typography.md`: `type-scaling`
@@ -6064,6 +6619,7 @@ The app's job is what comes before the sheet and what happens after it. The shee
 State the full amount to be billed for anything on offer, of any type. On a phone the surprise arrives late, because the screen is short and the fee lands at the bottom.
 
 - Shipping, tax and every fee are visible on the screen where the user commits, not one step later. An estimate on the screen before it is not that total.
+- The largest amount on that screen is the amount the button charges. A subtotal before fees, or a figure a discount just rolled down to, set as the headline while the charge sits lower in smaller type, is the total hidden in plain sight.
 - An optional charge, a tip, a donation, insurance, starts at none on the checkout exactly as it does in the cart (`shop-upsell`), and the total changes in view when one is picked.
 - A hold or deposit placed on the card is stated before the method is chosen: the amount, when it is taken and when it is released. The person who later finds a larger pending amount on the statement reads it as an overcharge.
 - Currency, grouping and decimals come from the locale, which is `l10n-format`, and figures in a column align under `type-strings`.
@@ -6120,7 +6676,7 @@ Review answers each of these against the code, pointing at the line:
 - Any link to an external purchase page is conditional on the storefront at runtime, and the enabled storefronts are recorded. `pay-steering`
 - The wallet button is the primary payment option where credentials exist, drawn by the platform API, no smaller than the alternatives and visible without scrolling, with all purchase options settled before the sheet. `pay-wallet-first`
 - No screen imitates, wraps or precedes the system purchase sheet with a lookalike. `pay-sheet`
-- The full billed amount, including shipping, tax and fees, is on the screen where the user commits, formatted for the locale, every optional charge starts at none, and any hold is stated with its amount and release before the method is chosen. `pay-total`
+- The full billed amount, including shipping, tax and fees, is on the screen where the user commits and is its largest amount, formatted for the locale, every optional charge starts at none, and any hold is stated with its amount and release before the method is chosen. `pay-total`
 - Every displayed price, and everything derived from one, comes from the store's product object, with a loading and a failure state instead of a placeholder amount, no invented reference price and no price held in remote configuration. No currency symbol appears in the view layer. `pay-price-source`
 - Card fields use autofill and the right keyboards, sit in one column, and survive a declined payment with the input intact. `pay-card`
 - A payment that leaves the app holds its pending order across the trip, routes the return to the outcome, and reconciles on next launch when the user does not return. `pay-handoff`
@@ -6914,6 +7470,7 @@ Title, then the value it is currently set to, on the row itself. In one column t
 
 - **On or off:** a switch on the row. A checkbox is for the negative case, restricting or blocking something, where a switch would have to be labelled with a "don't" and read backwards.
 - **One of several:** a subscreen or a sheet with the options as rows. A menu that drops open under the finger is covered by that same finger, and it hides how many options exist until it is opened.
+- An option whose effect the label cannot carry, a voice, a tone of reply, a sound, a theme, previews that effect when it is selected: a sample line in that voice, the sound played once, the theme applied to a sample of the screen. Choosing among names for something the person cannot hear or see is guessing.
 - Sliders and free text fields are the exceptions, each one costing a fine gesture or a keyboard, and each shows its current value as text next to it.
 - A row that leaves the app for a web page says so before it is tapped. A settings screen assembled out of links is a website wearing a title bar.
 
@@ -6974,7 +7531,7 @@ Review answers each of these against the code, pointing at the line:
 - No app-wide row duplicates a system setting, no language preference is stored outside the platform API, every row the app cannot fulfil itself is a deep link resolved before it is drawn and aimed at the app's own page, including one in-app place to change the notification answer, and any appearance row offers three values with Match system as the default and applies the stored one before the first frame. `set-system-owned`
 - No screen holds more than ten rows, groups carry headings, order runs by frequency, any Advanced section hides at least three rows behind one line of subtext, and a feature that can be switched off entirely has one main switch above dependent rows that stay visible and disabled. `set-shape`
 - Every row shows its current value, and no subscreen has to be opened to find out what the app is set to. `set-status`
-- On and off is a switch, one of several is a subscreen or sheet rather than a dropdown, and every slider or text field shows its value. `set-controls`
+- On and off is a switch, one of several is a subscreen or sheet rather than a dropdown, every slider or text field shows its value, and an option whose effect the label cannot carry previews it on selection. `set-controls`
 - The screen is instant or saved, stated by what it shows, with no instant control on a screen that has a commit action. `set-effect`
 - Every control writes to the preference store, every key is read somewhere outside the settings screen, every read declares a default, and the values survive killing the process. `set-wired`
 - Every preference is marked device-local or account-level, the screen says which, an account-level row waits for its stored value instead of offering a guess, and the collision rule for two devices is written down. `set-sync`
@@ -7559,6 +8116,7 @@ A free trial turns into a charge with no action from the person. Knowing when is
 
 - The options are a single-choice group: one selected at a time, the selection legible without colour (`color-not-alone`), and each option read as a radio with its name, billed amount, period and selected state (`a11y-name`).
 - Preselecting an option is allowed. The button commits to the option visibly selected, and that option's billed amount is on the screen.
+- Every option is visible at once, and selecting is a tap. A carousel that pages one plan into the centre, or a collapsed row that hides the rest, changes what the button buys by a swipe or a scroll, and leaves the plan the saving is measured against off the screen (`sub-discount`).
 - The button names what happens, starting a trial or paying now, with the amount where it is not the wallet button (`button-label`). Continue on a button that starts a charge describes nothing.
 - A plan reached through a "view all plans" link answers to every rule in this file on the screen it opens.
 - Someone already subscribed who reaches the paywall sees their plan, its renewal date and the way to change it, never a purchase of what they already have.
@@ -7581,6 +8139,7 @@ Play lists a trial whose dismiss button is missing or hard to see as a violation
 - What is bought is described before the price is asked for, and people may look at the product first (`onboard-look-first`).
 - A paywall placed inside onboarding is not a step of its progress, and closing it lands in the product (`onboard-first-action`).
 - Ratings, user counts and rankings shown beside the offer are claims under `copy-claims`.
+- A result the purchase might produce, drawn in the product's own live components, counters climbing on the person's post, their score improving, a chart of their data, is labelled as an estimate on the same frame and says where the figure comes from. Drawn without the label it reads as something that already happened.
 - The terms are legible at the size of everything else, not the smallest grey on the screen.
 
 ### `sub-children` In an app declared for children, buying sits behind a parental gate [P1]
@@ -7609,9 +8168,9 @@ Review answers each of these against the code, pointing at the line:
 - On every option the billed amount and period are the largest price, equivalents and savings are smaller and share one unit across options, and no trial price stands in for a plan price. `sub-billed-first`
 - Every struck reference is a store or actually charged price, no reference is computed from the sale price, and every saving names its comparison plan and is derived from store prices, rounded down. `sub-discount`
 - The trial end date, the amount billed then and its period sit beside the button at body size, the date comes from the store's trial length, any reminder control is wired to a reachable channel and scheduled on the server, and a trial switch updates the label and the billing line. `sub-trial-end`
-- The plans are a single-choice group read as radios with name, billed amount, period and state, the button commits to the visibly selected option, its label names a trial or a charge, and an existing subscriber sees their plan rather than a purchase. `sub-plan-choice`
+- The plans are a single-choice group read as radios with name, billed amount, period and state, all visible at once and selected by a tap rather than a swipe, the button commits to the visibly selected option, its label names a trial or a charge, and an existing subscriber sees their plan rather than a purchase. `sub-plan-choice`
 - An exit is present from the first frame, meets the touch floor, reaches 3:1 against the rendered background, survives every supported orientation, does not share its corner with restore, help or sign in, and leads to at most one further offer whose close leaves, with a cancelled system sheet treated as a no rather than an error. `sub-exit`
-- Every deadline is server owned and survives reinstall, the offer is described before the price, an onboarding paywall is outside the progress and closes into the product, and the terms are body size. `sub-honest`
+- Every deadline is server owned and survives reinstall, the offer is described before the price, an onboarding paywall is outside the progress and closes into the product, a simulated result is labelled as an estimate with its source, and the terms are body size. `sub-honest`
 - Where the app declares a child audience, every purchase sits behind a parental gate and currency prices are distinguishable from money. `sub-children`
 - A labelled restore control exists, is reachable from the paywall away from the exit, and reports its result. `sub-restore`
 - A link to the system cancellation page is reachable from the account area rather than buried. `sub-cancel`
@@ -7646,7 +8205,7 @@ It is blunt: the contact patch is an oval of 16 to 20mm for a fingertip and more
 
 Add the fourth condition that belongs to the device rather than the hand: the grip changes constantly, often within a single task, so nothing can assume the phone is being held the way it was a moment ago.
 
-Rules in this file, in order: `touch-floor`, `touch-spacing`, `touch-nested`, `touch-reach`, `touch-destructive`, `touch-feedback`, `touch-affordance`, `touch-gestures`, `touch-long-press`, `touch-keyboard`.
+Rules in this file, in order: `touch-floor`, `touch-spacing`, `touch-nested`, `touch-reach`, `touch-destructive`, `touch-feedback`, `touch-affordance`, `touch-gestures`, `touch-release`, `touch-long-press`, `touch-keyboard`.
 
 ### `touch-floor` The target is the hit area, never the drawing [P1]
 
@@ -7783,6 +8342,46 @@ A gesture that starts at a screen edge is competing with the OS and will lose. O
 
 Content runs underneath the system bars on current Android targets, so a control pinned to the bottom edge without inset handling ends up beneath the gesture strip: visible, and not tappable. The inset geometry itself is `layout-insets`.
 
+### `touch-release` Whatever the finger moved keeps the finger's speed when it lets go
+
+A sheet pulled down, a card swiped aside, a panel dragged open, a thumb thrown along a track: the release is where the person hands the object back to the app, and the app either carries on the movement the hand started or replaces it with one of its own. The replacement is what reads as fake, and it reads that way in the first second of use.
+
+- Where it goes is decided by where it would land. At the moment of release the object has a position and a velocity, and the resting point those two imply is what picks between the outcomes, open or shut, kept or dismissed, this page or the next. A rule that reads position alone gets wrong the gesture people move on to once they trust the app, the quick one that barely travelled.
+- How it gets there continues the hand. The settle is a spring from the app's one named set (`motion-model`) that starts at the speed the finger had, so a hard throw arrives fast and a gentle push drifts in. A curve of fixed duration after the release starts every object from rest, and that restart is visible.
+- Nothing in flight is out of reach. A finger landing on a moving object stops it under the finger, and the drag that follows begins from that spot, not from wherever the object was heading.
+- During the drag, the grabbed point stays under the finger: the object neither snaps its centre to the touch nor lags behind it.
+- At an edge it gives a little rather than nothing. Dragged past its range it moves less than the finger does and returns when released, which says "this is the end" without saying "this is broken".
+
+The platform's own draggable components, sheets, scroll views, pagers and the back gesture, already behave this way. The rule is for the ones built by hand, and building one to replace a platform component owes the reason `motion-platform` asks for.
+
+**SwiftUI**
+
+`DragGesture` reports `velocity` and `predictedEndTranslation` on its value, and the decision reads the predicted end. The settle is `withAnimation(.interpolatingSpring(duration:bounce:initialVelocity:))` seeded from that velocity, or in UIKit a `UIViewPropertyAnimator` built on `UISpringTimingParameters(dampingRatio:initialVelocity:)`, which stays interruptible.
+
+**Jetpack Compose**
+
+`AnchoredDraggableState`, which picks the anchor from position and velocity together. A hand-built drag tracks velocity with `VelocityTracker` and settles through `Animatable.animateTo(target, animationSpec, initialVelocity = velocity)`, and a new drag calls `snapTo` from the current value.
+
+**Flutter**
+
+`DragEndDetails.velocity.pixelsPerSecond` on release, and the settle is `AnimationController.animateWith(SpringSimulation(spring, controller.value, target, velocity))`, with the controller stopped where it stands on the next `onPanDown`.
+
+**React Native**
+
+A `Gesture.Pan()` from Gesture Handler with the release velocity read in `onEnd` (`e.velocityY`), passed to Reanimated as `withSpring(target, { velocity: e.velocityY })`, or `withDecay({ velocity })` where the object coasts, all inside the worklet so the release never waits on the JS thread.
+
+**Mobile web**
+
+The browser keeps no velocity for a pointer drag, so it is measured from the last few `pointermove` samples, and the settle is a spring written once and reused. Where the content scrolls rather than drags, CSS scroll snapping on the container hands the flick to the browser's own momentum instead.
+
+**Unity**
+
+`ScrollRect` with `inertia` on and `MovementType.Elastic` covers scrolled content. A hand-built drag implements `IEndDragHandler` and takes the velocity from the last frames' `PointerEventData.delta` over `Time.unscaledDeltaTime`.
+
+**Any other stack**
+
+The framework's velocity reading on drag end, handed as the initial velocity of a spring, never a tween of fixed duration.
+
 ### `touch-long-press` A long press opens the platform's menu, and nothing lives only there
 
 Holding a finger on a message, a row or a photo is where both platforms put the occasional actions on the thing under it: reply, copy, share, react, move, delete. It suits actions that belong to one item and are wanted now and then, and it is the wrong home for anything someone needs, because nothing on the screen says it exists.
@@ -7842,10 +8441,11 @@ Review answers each of these against the code, pointing at the line:
 - Pressed state is visible under a covering finger, feedback lands within about 100ms outside the occluded area, and nothing depends on hover. `touch-feedback`
 - Every element carrying a control's marks (shadow, button shape, chevron, underline, interactive colour) responds to a tap, and every element that responds carries one of them or sits in a position the platform already makes interactive. `touch-affordance`
 - No custom gesture starts in a system edge zone without an explicit exclusion, the system's back gesture keeps its own predictive animation, standard gestures keep their standard meaning, and every gesture has a visible equivalent on screen. `touch-gestures`
+- Every drag built by hand picks its outcome from the resting point that position and velocity imply, settles on a named spring that starts at the release speed, stops under a finger that lands on it mid flight, keeps the grabbed point under the finger, and gives at the ends of its range. `touch-release`
 - A long press opens the platform's menu anchored to a lifted or previewed item, ordered by use with destructive actions last and apart, every action is reachable another way and as a named action, nothing irreversible fires on the press, and the menu leaves on a tap outside and on back. `touch-long-press`
 - With the keyboard open, the focused field is visible and the primary action is reachable. `touch-keyboard`
 
-Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not.
+Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk.
 
 ### Reaches
 
@@ -7853,6 +8453,7 @@ Hit areas are measured, not estimated: read the bounds in the inspector or the l
 - `heuristics/feedback.md`: `fb-confirm-test`
 - `heuristics/forms.md`: `form-input`
 - `heuristics/layout.md`: `layout-insets`, `layout-overlays`
+- `heuristics/motion.md`: `motion-model`, `motion-platform`
 - `heuristics/navigation.md`: `nav-back`
 
 # heuristics/tracking.md
@@ -8050,6 +8651,7 @@ Inter turns up on its own for the same reason violet does: it is the most common
 - Shipping the system face is a legitimate decision. SF Pro and Roboto are tuned for their own rendering stack, carry every weight, cover the scripts the product ships in, and load for free. Picking one deliberately is an answer; arriving at Inter by default is not.
 - A brand face gets themed into the scale, taking display and headline where the strings are short, while the system face keeps body, labels and controls. Its weight in those roles is the weight the face was drawn to be seen at, which can be heavier than the scale's 400 (`type-weight`). Applying a face component by component throws away the size setting and what the screen reader expects, in one move.
 - Two families is the ceiling, and the second earns its place by doing something the first cannot.
+- Stress inside a line is carried by the face already set there, through its bolder cut, its italic or a step on the scale. Switching family for a single word changes who is speaking for that word, gives the screen a style no role in the scale owns and no other text can match, and spends the second family on ornament.
 - A custom face ships only when it scales with the user's setting, carries every weight the roles call for, covers the languages, and has been subset and paid for out of the launch budget. One usable weight leaves size doing all the structural work by itself.
 
 What each platform and stack can reach without shipping a file, and what the Google Fonts route costs on each, is in `references/fonts.json`.
@@ -8128,7 +8730,7 @@ Review answers each of these against the code, pointing at the line:
 - The screen works from about four named roles and carries no more than five distinct sizes, and a role that repeats across screens is identical every time. `type-roles`
 - The screen's subject and the start of its content separate at a glance rather than sitting a step apart, the ramp reaches its display end instead of staying in the middle, and a ramp kept compressed names what carries the hierarchy in its place. `type-hierarchy`
 - Nothing below 400, no weight hardcoded outside a theme style, and every weight step jumps a grade. Weight is distributed across the screen, with most text on the regular cut and the heavy cut spent on a few elements, and something on the screen does carry it. `type-weight`
-- The typeface choice can be stated as a reason, a brand face stays in the display roles, and any custom face scales. `type-face`
+- The typeface choice can be stated as a reason, a brand face stays in the display roles, stress inside a line stays in the family set on that line, and any custom face scales. `type-face`
 - Body copy runs 40 to 60 characters per line. `type-measure`
 - The shared chrome and then the screen were rendered at the largest accessibility step, and nothing clips, overlaps or truncates into ambiguity. Every text row has a stacked or wrapping form, and no text is scaled back down to fit its box or held in a box of fixed width and height, except a recorded display figure with no control inside its scaled region. Text inside fixed-size artwork carries an accessible label, the artwork can be viewed larger, and the chrome around it scales. `type-scaling`
 - The longest localized string fits, numeric columns are tabular, every truncation point was chosen deliberately, and a truncated identifier can be read in full and copied one tap away. `type-strings`
@@ -9781,6 +10383,26 @@ Every stack has a generator that takes one master image and writes every density
 **Rasterisers drop what the design tool shows.** Blend modes, filters and effects are commonly ignored when an SVG is converted to PNG, so the raster differs from the artboard. Open the generated file and look at it. When judging a transparent foreground, composite it over the real background colour first: white artwork on the viewer's white backdrop reads as an empty file, and the natural conclusion, that the conversion lost the shape, is wrong.
 
 **Generators overwrite what they still produce and orphan the rest.** Switching an adaptive background from image to colour leaves the old background bitmap in every density bucket; dropping a platform leaves its whole directory. Nothing reports it, the files ship inside the binary, and the stale artwork resurfaces later. After changing artwork or configuration, delete the generated directories and regenerate, rather than generating over the top, then scan the output for the old palette to prove nothing survived.
+
+### Generating artwork with an image model
+
+For illustrations and spot art made with whatever image model the environment offers. The rule this serves is `icon-art-set`.
+
+**The brief is the start of every request.** The artwork brief `icon-art-set` asks for is copied word for word to the front of each request, and only the description of the piece follows it. Two requests that describe the same look in different words get two looks back.
+
+**Tell the model what it is painting on.** Give the background colour of the slot the piece will occupy, or ask for an alpha channel when the tool can produce one. Left to choose, the model invents a ground, and the invented ground survives as a rim on the real one.
+
+**Exclude lettering even when nothing in the subject reads.** Signs, screens, book spines and packaging in a picture attract invented script, and so do empty corners.
+
+**Compute the size before asking for it.** The pixels needed are the drawn size in points times 3, the highest scale a phone uses, and the master should exceed that. Ask for the largest output the tool offers and only ever reduce: reduction keeps an edge clean, and enlargement never does.
+
+**Choose against the app, not the batch.** Ask for several variations of a piece at once and pick the one that sits best beside the artwork already shipped, which is not always the best picture of the batch on its own.
+
+**Neighbours come from one image.** Pieces that will sit side by side, a grid of category tiles, a row of achievement badges, are requested together laid out on one canvas and cut apart afterwards. Separate requests drift apart in light and palette however closely the briefs match.
+
+**Describe the slot in the request.** Give its aspect ratio and the region where text or an action will sit, so the subject is composed into the free part rather than cropped into it afterwards.
+
+**Inspect before shipping.** Place the piece on both surfaces at its drawn size and again magnified several times, and follow its edge all the way round. Trim it to its content with the padding the rest of the set uses, export through the variants above, and hold its weight to `perf-size`.
 
 ### Loading APIs
 

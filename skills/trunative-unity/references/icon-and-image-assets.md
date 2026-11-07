@@ -96,6 +96,26 @@ Every stack has a generator that takes one master image and writes every density
 
 **Generators overwrite what they still produce and orphan the rest.** Switching an adaptive background from image to colour leaves the old background bitmap in every density bucket; dropping a platform leaves its whole directory. Nothing reports it, the files ship inside the binary, and the stale artwork resurfaces later. After changing artwork or configuration, delete the generated directories and regenerate, rather than generating over the top, then scan the output for the old palette to prove nothing survived.
 
+## Generating artwork with an image model
+
+For illustrations and spot art made with whatever image model the environment offers. The rule this serves is `icon-art-set`.
+
+**The brief is the start of every request.** The artwork brief `icon-art-set` asks for is copied word for word to the front of each request, and only the description of the piece follows it. Two requests that describe the same look in different words get two looks back.
+
+**Tell the model what it is painting on.** Give the background colour of the slot the piece will occupy, or ask for an alpha channel when the tool can produce one. Left to choose, the model invents a ground, and the invented ground survives as a rim on the real one.
+
+**Exclude lettering even when nothing in the subject reads.** Signs, screens, book spines and packaging in a picture attract invented script, and so do empty corners.
+
+**Compute the size before asking for it.** The pixels needed are the drawn size in points times 3, the highest scale a phone uses, and the master should exceed that. Ask for the largest output the tool offers and only ever reduce: reduction keeps an edge clean, and enlargement never does.
+
+**Choose against the app, not the batch.** Ask for several variations of a piece at once and pick the one that sits best beside the artwork already shipped, which is not always the best picture of the batch on its own.
+
+**Neighbours come from one image.** Pieces that will sit side by side, a grid of category tiles, a row of achievement badges, are requested together laid out on one canvas and cut apart afterwards. Separate requests drift apart in light and palette however closely the briefs match.
+
+**Describe the slot in the request.** Give its aspect ratio and the region where text or an action will sit, so the subject is composed into the free part rather than cropped into it afterwards.
+
+**Inspect before shipping.** Place the piece on both surfaces at its drawn size and again magnified several times, and follow its edge all the way round. Trim it to its content with the padding the rest of the set uses, export through the variants above, and hold its weight to `perf-size`.
+
 ## Loading APIs
 
 Android decodes at the size drawn: `BitmapFactory.Options.inJustDecodeBounds` reads `outWidth` and `outHeight` without allocating, then `inSampleSize` decodes down. In practice a library does this: Glide, Coil (`AsyncImage`), Picasso or Fresco. Compose loads bundled assets with `painterResource`, which handles PNG, JPEG, WEBP, vector drawables and animated vector drawables. SwiftUI has `AsyncImage` for network images and `Image(decorative:)` for an unlabelled one.

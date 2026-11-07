@@ -6,7 +6,7 @@ It is blunt: the contact patch is an oval of 16 to 20mm for a fingertip and more
 
 Add the fourth condition that belongs to the device rather than the hand: the grip changes constantly, often within a single task, so nothing can assume the phone is being held the way it was a moment ago.
 
-Rules in this file, in order: `touch-floor`, `touch-spacing`, `touch-nested`, `touch-reach`, `touch-destructive`, `touch-feedback`, `touch-affordance`, `touch-gestures`, `touch-long-press`, `touch-keyboard`.
+Rules in this file, in order: `touch-floor`, `touch-spacing`, `touch-nested`, `touch-reach`, `touch-destructive`, `touch-feedback`, `touch-affordance`, `touch-gestures`, `touch-release`, `touch-long-press`, `touch-keyboard`.
 
 ## `touch-floor` The target is the hit area, never the drawing [P1]
 
@@ -91,6 +91,20 @@ A gesture that starts at a screen edge is competing with the OS and will lose. O
 
 Content runs underneath the system bars on current Android targets, so a control pinned to the bottom edge without inset handling ends up beneath the gesture strip: visible, and not tappable. The inset geometry itself is `layout-insets`.
 
+## `touch-release` Whatever the finger moved keeps the finger's speed when it lets go
+
+A sheet pulled down, a card swiped aside, a panel dragged open, a thumb thrown along a track: the release is where the person hands the object back to the app, and the app either carries on the movement the hand started or replaces it with one of its own. The replacement is what reads as fake, and it reads that way in the first second of use.
+
+- Where it goes is decided by where it would land. At the moment of release the object has a position and a velocity, and the resting point those two imply is what picks between the outcomes, open or shut, kept or dismissed, this page or the next. A rule that reads position alone gets wrong the gesture people move on to once they trust the app, the quick one that barely travelled.
+- How it gets there continues the hand. The settle is a spring from the app's one named set (`motion-model`) that starts at the speed the finger had, so a hard throw arrives fast and a gentle push drifts in. A curve of fixed duration after the release starts every object from rest, and that restart is visible.
+- Nothing in flight is out of reach. A finger landing on a moving object stops it under the finger, and the drag that follows begins from that spot, not from wherever the object was heading.
+- During the drag, the grabbed point stays under the finger: the object neither snaps its centre to the touch nor lags behind it.
+- At an edge it gives a little rather than nothing. Dragged past its range it moves less than the finger does and returns when released, which says "this is the end" without saying "this is broken".
+
+The platform's own draggable components, sheets, scroll views, pagers and the back gesture, already behave this way. The rule is for the ones built by hand, and building one to replace a platform component owes the reason `motion-platform` asks for.
+
+The browser keeps no velocity for a pointer drag, so it is measured from the last few `pointermove` samples, and the settle is a spring written once and reused. Where the content scrolls rather than drags, CSS scroll snapping on the container hands the flick to the browser's own momentum instead.
+
 ## `touch-long-press` A long press opens the platform's menu, and nothing lives only there
 
 Holding a finger on a message, a row or a photo is where both platforms put the occasional actions on the thing under it: reply, copy, share, react, move, delete. It suits actions that belong to one item and are wanted now and then, and it is the wrong home for anything someone needs, because nothing on the screen says it exists.
@@ -124,10 +138,11 @@ Review answers each of these against the code, pointing at the line:
 - Pressed state is visible under a covering finger, feedback lands within about 100ms outside the occluded area, and nothing depends on hover. `touch-feedback`
 - Every element carrying a control's marks (shadow, button shape, chevron, underline, interactive colour) responds to a tap, and every element that responds carries one of them or sits in a position the platform already makes interactive. `touch-affordance`
 - No custom gesture starts in a system edge zone without an explicit exclusion, the system's back gesture keeps its own predictive animation, standard gestures keep their standard meaning, and every gesture has a visible equivalent on screen. `touch-gestures`
+- Every drag built by hand picks its outcome from the resting point that position and velocity imply, settles on a named spring that starts at the release speed, stops under a finger that lands on it mid flight, keeps the grabbed point under the finger, and gives at the ends of its range. `touch-release`
 - A long press opens the platform's menu anchored to a lifted or previewed item, ordered by use with destructive actions last and apart, every action is reachable another way and as a named action, nothing irreversible fires on the press, and the menu leaves on a tap outside and on back. `touch-long-press`
 - With the keyboard open, the focused field is visible and the primary action is reachable. `touch-keyboard`
 
-Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not.
+Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk.
 
 ## Reaches
 
@@ -137,4 +152,5 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/feedback.md`: `fb-confirm-test`
 - `heuristics/forms.md`: `form-input`
 - `heuristics/layout.md`: `layout-insets`, `layout-overlays`
+- `heuristics/motion.md`: `motion-model`, `motion-platform`
 - `heuristics/navigation.md`: `nav-back`
