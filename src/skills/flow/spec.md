@@ -32,6 +32,8 @@ The distinction is the whole economy of this step. A brief demanded for every co
 
 One file per screen, at `.trunative/screens/<name>.md`. It is the fourth brief: `PRODUCT.md` is the product, `DESIGN.md` is the identity, `STACK.md` is the codebase, and this is one screen.
 
+A reference the person points at while the task runs, a link to another app, a board, a screenshot, is opened and read before the brief is written, and the hand-off says what was taken from each and what was left. Drawing from what such apps usually do is a different act from reading the two the person named, and the person can tell which one happened.
+
 ### Frontmatter
 
 ```yaml
@@ -103,12 +105,12 @@ Scope is a fact about the screen as it is now, not as it was on the day of the b
 
 In this order, and nothing else:
 
-1. **Purpose.** One sentence, the job the screen does for the goal in `user_goal`, from `PRODUCT.md`. Then one line on what this product does here that its neighbours in the category do not, which is where `comp-distinct` starts.
+1. **Purpose.** One sentence, the job the screen does for the goal in `user_goal`, from `PRODUCT.md`. Then the screen that does this job today, or `none`: a job that already has a screen makes this brief a state of that screen, a change to it or its replacement, and says which, because two screens left with one job is a structure nobody chose. Then one line on what this product does here that its neighbours in the category do not, which is where `comp-distinct` starts.
 2. **Hierarchy.** What wins the screen, in one line, before anything is listed: the one thing a reader lands on, and what every other region is subordinate to. Then the order, numbered, top to bottom. Written without that line it comes out as an inventory of the request's own clauses, which is what this step produces whenever nobody composes anything: each clause becomes a region, the regions stack in the order the clauses were written, and the screen is a transcript of what was asked for rather than an answer to it.
 3. **Components.** What is on the screen, named as the thing it is.
 4. **Primary action.** The action and where the thumb reaches it.
 5. **Interactions.** One line per gesture, as target then result.
-6. **Navigation.** Where this screen leads and how it is reached, when either changed.
+6. **Navigation.** Where this screen leads and how it is reached, when either changed. When the person gives a sequence of screens, every one is named in the Navigation line of its neighbours the turn the order is given, the ones not drawn yet included, so a screen that was listed and not reached is still on disk after the context that held the list is gone.
 7. **States.** A subsection per state that needs more than its frontmatter line.
 
 ### The ceiling
@@ -117,6 +119,10 @@ Two tests, and the brief fails on either:
 
 - If every line of this screen's code were deleted, could the intent and the structure be rebuilt from this file?
 - Does the file contain a number with a unit? Padding, radius, font size, width, a hex colour and a shadow belong in `DESIGN.md`. A brief that starts carrying them is a layout format wearing a brief's name.
+
+### A rule about a kind of screen
+
+What the person says about a kind of screen, "a timed screen has no controls", "a form never scrolls", "a confirmation never offers a second action", holds for every screen of that kind and not for the one on the table. It is written into `PRODUCT.md` the turn it is said, and each brief of that kind reads it, with the line it constrains (`primary_action: none` and the reason, a state, an interaction) written to match. A rule kept only in the conversation is a rule the person says again for each screen, and a screen that breaks it a second time shows the first was never recorded.
 
 ## 2. A screen that already exists
 
@@ -142,13 +148,14 @@ Run `flow/explore.md` now. It names the default, writes three candidates through
 
 The shapes in `references/wireframe-frame.md` and the relations in `references/design-grammars.md` are prompts for that step, never templates: when neither holds the composition this screen needs, the candidate is invented and named.
 
-Write `.trunative/screens/<name>.wireframe.html` from the brief. The frame, the greyscale palette, the placeholder conventions and the shape vocabulary are in `references/wireframe-frame.md`, which holds the canvas and the drawing conventions to copy, so two screens come out in the same drawing. The canvas is copied. The composition inside it is never copied, from that file or from another screen.
+Write `.trunative/screens/<name>.wireframe.html` from the brief. The frame, the greyscale palette, the placeholder conventions and the shape vocabulary are in `references/wireframe-frame.md`, which holds the canvas and the drawing conventions to copy, so two screens come out in the same drawing. The canvas is copied. The composition inside it is never copied, from that file or from another screen. A component that two screens both show is the other case: it is drawn once, from the first screen's drawing, and reused unchanged apart from scale, because a second drawing of the same thing reads as a different thing.
 
 - A wireframe keeps open what has not been decided. It says what dominates, what sits beside what, where the action is and what scrolls, and it stops there: no component styling, no final radius, no production height on a button. The question it answers is "what is the composition", never "what will the component look like". A frame that reads as the finished app with the colour removed has settled a dozen things nobody was asked about, and it draws an approval of all of them.
 - Proportions are approximate and are allowed to be uneven. A block can be much larger than its neighbours, sit off the column, overlap a ground, or take a form no stock component has. Drawing only what a component library already contains is how every screen becomes the same one.
 - Greyscale, outlines, placeholders, a cross for an image, one system typeface, hierarchy by size.
 - Never a brand colour, a gradient, a shadow, a real photograph, an icon set, or any token from `DESIGN.md`. The wireframe settles structure, and a wireframe carrying identity collects an approval nobody asked for.
 - HTML even when the project ships Flutter, Compose or SwiftUI. Writing the wireframe in the project's stack is writing the screen twice, which is the cost this step exists to avoid.
+- A wireframe draws one screen. Where it leads is the brief's Navigation line and, at most, a label beside the frame. The next screen drawn inside it is a second screen riding on the first one's approval, unless the task asked for the hand-over itself.
 - The default state always. One more frame per state whose composition is genuinely different, which in practice is the empty one. Never all six: six frames cost more than the screen.
 - A screen that rotates, or whose job is watched from a distance on a phone set down sideways, gets a landscape frame beside the portrait one. Its composition is its own decision, not the portrait one stretched, and a screen that only ever got a portrait frame has a landscape layout nobody chose.
 - The file opens with the explore record, the lines `flow/explore.md` hands back, inside an `<!-- explore ... -->` comment. It is what lets anyone, and `npx trunative spec`, see that the composition was chosen between candidates.
@@ -167,7 +174,7 @@ Open the PNG with the Read tool and read it as a picture. That pass is the cheap
 Open the PNG however this harness shows an image, and read it as a picture. That pass is the cheap half of this step: the collisions `flow/review.md` can only catch on a device show up here for the price of one HTML file. When the harness cannot show you an image at all, say so in the hand-off and leave the judgement to the user rather than claiming the frame was checked.
 </If>
 
-What the wireframe settles: the first screenful (`layout-fold`), content colliding with fixed chrome (`layout-chrome`), grouping and density (`layout-grouping`), reach for the primary action (`touch-reach`), and whether the real words fit (`copy-budget`).
+What the wireframe settles: the first screenful (`layout-fold`), content colliding with fixed chrome (`layout-chrome`), grouping and density (`layout-grouping`), reach for the primary action (`touch-reach`), whether the real words fit (`copy-budget`), and whether they are words the person would say (`copy-jargon`).
 
 What it does not settle, and does not try: contrast, the dark appearance, text at the accessibility steps, measured hit areas, the screen reader, motion. Those are the nine always in scope, they are answered on a device in `flow/review.md`, and they are why the gate below approves structure rather than a finished screen.
 
@@ -228,6 +235,8 @@ Write the outcome into the explore record at the top of the wireframe, as one mo
 Gate         approved by the user, 2026-10-18
 Gate         skipped, the request fixed hierarchy, actions and navigation
 ```
+
+The turn a candidate is chosen, the choice goes into the brief and the explore record, before the next screen starts. A wireframe edited to the winner while the brief still describes the candidates that lost leaves the decision in the scaffolding, which nothing reads later.
 
 An `approved` line is what makes a structure approved on disk rather than in a session nobody can read back: `flow/build.md` reads it before changing the screen, and the gate trigger above about contradicting an approved structure applies to every screen that carries one. A `skipped` line approves nothing, and only the user writes, or asks for, an `approved` one.
 
