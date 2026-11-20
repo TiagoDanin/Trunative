@@ -49,6 +49,18 @@ Distinctive never outranks usable. A relation that breaks `touch-reach`, `nav-ba
 
 Nor does it outrank the user. An arrangement the user supplied, as a mockup or as a screen to follow, answers these questions by having been chosen by the person who owns the product, and leaving it to score better here replaces their decision with the grader's.
 
+## <Rule id="comp-own-thing" severity="p2" description="Personality is more than the palette" />
+
+A flow that holds the same structure as the category and differs only in its colours and its type is the category's flow in a different coat, and a person who has used three of them sees it at once. This is the failure `comp-distinct` names, seen from the other end: the grey-block test passes trivially when nothing was ever there to remove, and colour is the cheapest thing to add afterwards.
+
+Cover the palette and the typeface. What is left that is only this product's? At least one of these has to be:
+
+- a named character who speaks and reacts, rather than a mark that sits in a corner (`onboard-guide`);
+- an object from the product itself, used as the control, the progress or the container, so the product's own thing is what the person touches;
+- a motion that belongs to the product's own action, one the person causes and that would make no sense in another product (`motion-job`).
+
+A flow whose only personality is the palette fails, however good the palette is. The rule asks for a property of the flow and not for a decoration, so a mascot placed on an unchanged template does not meet it: the character has to be the one speaking, the object the one being used, the motion the one answering the person's action.
+
 ## <Rule id="comp-repeat" severity="p3" description="Screens of one product are related, not identical" />
 
 A product's screens should be recognisable as siblings: the same grid, the same type roles, the same way of grouping. They should not be one template with the content swapped. When the list, the detail, the profile and the summary are all a bar over equal cards, the arrangement has stopped saying what kind of screen this is, and the person reads the title to find out where they are.
@@ -65,6 +77,7 @@ Before choosing, look at what the project already approved. An arrangement that 
 <Verify rule="comp-distance">The candidates on record differ from each other on at least three of the nine relations, and none differs only in spacing, radius, type size, wording, colour or component size.</Verify>
 <Verify rule="comp-context">The dominant element, the position of the primary action and the density follow from the brief's context block, and the arrangement would have to change if that block said something else.</Verify>
 <Verify rule="comp-distinct">Reduced to grey blocks the arrangement still says what the product does, through one deliberate relation, while navigation, back and system gestures stay conventional, or the arrangement is the one the user supplied.</Verify>
+<Verify rule="comp-own-thing">With the palette and typeface covered, the flow still has a named character that speaks and reacts, an object from the product used as a control, or a motion tied to the product's own action.</Verify>
 <Verify rule="comp-repeat">The arrangement differs from the project's other approved screens wherever the job differs, and where it repeats, the shared job is named.</Verify>
 
 </Check>

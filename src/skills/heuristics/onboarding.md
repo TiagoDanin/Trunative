@@ -68,7 +68,8 @@ A first run is linear when every person needs the same next step, which is true 
 
 A first-run question is a step paid for with a decision, on a device where leaving is a home swipe. It is worth that only when the answer changes something the person will see. The mechanics of the choice, its limit and its running count, are `form-choice`, and back moving one step is `form-steps`. This rule owns whether the question is there at all.
 
-- Every answer is used where the person can see it, before the flow ends or on the first real screen: the plan it shaped, the content it filtered, the name the next headline greets with. An answer kept only for analytics, or not kept at all, makes the question a test of patience, and the question goes.
+- Every answer is used where the person can see it, before the flow ends or on the first real screen: the plan it shaped, the content it filtered, the name the next headline greets with. An answer kept only for analytics, or not kept at all, makes the question a test of patience, and the question goes. A question whose answer changes nothing visible is personalization in name only, and it is dropped.
+- A question can be answered from the screen that asks it, with nothing hidden or remembered (`learn-answerable`).
 - The answer comes back on the next screen. Showing the chosen goal on the plan, or the name in the heading, is what tells the person that answering did something.
 - Each question carries one line under it saying what the answer changes ("So the plan fits the weeks you have", "So the lessons use your own currency"). A question with no such line to write is the one that only feeds analytics.
 - Where an answer changes how something looks or sounds, a tone of voice, a text size, a theme, a pace, the question's own screen shows a sample that changes with it, so the choice is made by seeing the result rather than by guessing at a label.
@@ -88,6 +89,51 @@ A questionnaire that only ticks a box is a form, and a form is what people aband
 - Where the product has a character, the character delivers the reply, in the pose the brief gives it for that answer (`icon-art-set`): it speaks the question, reacts to the choice and holds still until the next one. Its motion is the acknowledgement `motion-job` names, and the reaction is one beat, not a loop.
 - A reply may tell the person how many others gave the same answer, and only from the product's own counts, under `copy-claims`. A share of people that nobody measured is the fabricated proof `flow/dark-ux.md` refuses to build.
 - The reply never delays the next step. It arrives with the selection, and the button is live while it plays (`motion-blocks`).
+
+## <Rule id="onboard-guide" description="A game or a learning product opens with a named guide who speaks" />
+
+A row of slides explains a product, and a someone talking to the person makes it a place. For a game or a learning product, where the person is going to be taught or entertained for weeks, the first run is the first meeting with whoever does that.
+
+- The guide has a name, a face and a voice from the first screen, and it is the one the product uses afterwards (`icon-character`, `onboard-promise`).
+- It speaks in short lines, one idea each (`copy-plain`), in the first person only inside its own bubble (`copy-voice`).
+- It reacts to what the person does: a tap, a right answer, a miss, a pause. A guide that says the same line whatever happened is a caption with a face.
+- It is not required where the product is a utility. There the plainest voice and the fewest steps are the character (`onboard-tone`).
+
+## <Rule id="onboard-play-first" description="The product plays before anything is asked, and the first win comes in seconds" />
+
+A person who has been asked six things and shown three panels has done work for a product they have not tried. Playing is the strongest explanation a product has.
+
+- The first thing on the first screen is the product doing its job, playable or usable, and the questions come after, once the person has something to answer about (`onboard-promise`).
+- The first win arrives in seconds, not after a setup: one correct answer, one finished item, one thing made (`onboard-first-action`). The first step is easy enough that a win is the likely outcome.
+- Nothing the product asks stands in front of that first win, no account, no level, no commitment, no permission (`onboard-defer`, `onboard-look-first`).
+
+## <Rule id="onboard-commit" description="A commitment step exists only if the product can honour it" />
+
+A daily goal, a reminder time, a streak target, a schedule: each is a promise the person makes to the product, and the product makes one back.
+
+- The step appears only when the product acts on it: the reminder is sent at that time, the goal drives what is shown each day, the schedule changes what is offered (`onboard-questions`).
+- What the product will do with the answer is said on the step, in one line, in the person's terms.
+- The reminder time is the one first-run moment where the system prompt for notifications follows directly (`onboard-ask-order`).
+- A commitment the product cannot keep, or keeps only silently, is dropped. A person who set a goal and sees nothing happen about it learns that the app does not listen.
+
+## <Rule id="onboard-reward" description="A reward in the first run is real, granted once, and carried into the product" />
+
+A first-run reward is the first thing the product gives, and everything after it is judged by whether it was true.
+
+- It is real: it exists in the product afterwards, as a balance, an item, a level, with the same value shown there (`copy-claims`).
+- It is granted once. Repeating the flow, signing in again or reinstalling does not grant it again.
+- It is carried into the product: the first screen after the flow shows it, in its place, and the person can use it (`onboard-first-action`).
+- Skipping the flow grants nothing, and says nothing about what was missed. A reward that is lost by skipping is a toll and not a gift, and one that is granted anyway makes the flow's questions meaningless.
+- Before an account exists, it is marked as not yet kept (`onboard-look-first`).
+
+## <Rule id="onboard-forgive" description="The first mistake is forgiven, and the product says so" />
+
+A person who fails in the first minute and is made to feel it will not come back to fail a second time.
+
+- The first wrong answer, missed target or refused input in a first run costs nothing real: no life, no streak, no score, no lock (`learn-stakes`).
+- The product says it costs nothing, in the same line that says what happened and what to do next (`learn-both-ends`).
+- The second attempt is easier than the first (`onboard-branch`).
+- After the first run, what a mistake costs is what the product's rules say, and that is said before it starts (`learn-stakes`).
 
 ## <Rule id="onboard-tone" description="The first run is the product's promise in miniature, at the product's own pace" />
 
@@ -166,6 +212,7 @@ Run it on a device from a clean install and count the taps between the icon and 
 - The closing screen shows what now exists: the thing they made, the plan their answers built, the first mark on the record. Where questions came before it, each part of what it shows names the answer it came from. A screen that only announces readiness, a heading and a button over artwork, has nothing to close on, and it counts as one of the panels that explain.
 - Where the product may not serve this person at all, an address outside coverage, an unsupported device or region, that is checked first, and a no lands on something useful, a waitlist with what happens next, rather than at the end of a flow they finished for nothing.
 - Where the law puts a gate in front of that, identity or age verification, the gate is named as one and designed as one: it says how long it takes and that it can be finished later from the same step. It is not onboarding to be trimmed, and it is the one thing `onboard-defer` cannot defer.
+- The flow ends on the product itself: the home screen, with the next action pointed at. Never on a "done" screen between the last step and the product.
 - A first run that completes into a blank home screen has failed with a perfect completion rate. That landing screen is the first-use empty from `state-empty`.
 - Something created during setup, an account pot, a project, a group, opens on its own page when it is made, with its next setup steps listed there, rather than leaving the person on a home screen to find it.
 
@@ -195,8 +242,13 @@ The system reclaims backgrounded apps without asking, and a setup flow is exactl
 <Verify rule="onboard-promise">The first screen names the outcome the person installed for, every later step ties back to it in one line (questions by what they change, the plan by the answers it used, the offer by repeating the outcome with them), the order runs promise, questions, plan, first step, a one-tap product action opens the flow as its first screen, and one world and at most one character carry the whole flow.</Verify>
 <Verify rule="onboard-step">Every step has one picture taking about half the screen that is the product's object or the character rather than an icon in a shape or a text card, a headline of two lines at most as the largest type, at most one supporting line, one action in the same place, consecutive pictures that differ in composition and each show their own step's answer, the assembled object appearing once on the plan step, the same ground on every step, and nothing else that does not carry a fact for that step.</Verify>
 <Verify rule="onboard-branch">The brief maps every first-run answer to its destination; a wrong answer on a tried mechanic has its own path with a second, easier try; answers that settle a later question remove it; the ending differs by answers and says the person's case back; an account path sits on the first step; an unserved case is answered where it is detected; and the longest branch stays inside `onboard-screens` with progress measured on the branch taken.</Verify>
-<Verify rule="onboard-questions">Every first-run question has an answer used visibly before the flow ends or on the first real screen, a line under it saying what the answer changes, a level asked through samples of the content rather than labels, one question per screen, each one passable, a live sample wherever the answer changes how something looks or sounds, sensitive answers asked under a line on where they are kept, and the keyboard used only for the product's own action or the name.</Verify>
+<Verify rule="onboard-questions">Every first-run question has an answer used visibly before the flow ends or on the first real screen, a line under it saying what the answer changes, a level asked through samples of the content rather than labels, a question answerable from its own screen, no question whose answer changes nothing visible, one question per screen, each one passable, a live sample wherever the answer changes how something looks or sounds, sensitive answers asked under a line on where they are kept, and the keyboard used only for the product's own action or the name.</Verify>
 <Verify rule="onboard-reply">Every first-run answer is met by a reply that uses it, a quantity answered is converted into one large figure with its working in a line, delivered by the character where there is one in a single reaction beat, any count of others who answered alike comes from the product's own data, and the next step is never held for the reply.</Verify>
+<Verify rule="onboard-guide">A game or learning product opens with a named guide with a face and a voice, speaking in short single-idea lines and reacting to what the person does, and a utility needs none.</Verify>
+<Verify rule="onboard-play-first">The first screen is the product doing its job before anything is asked, the first win arrives in seconds, and no account, level, commitment or permission stands in front of it.</Verify>
+<Verify rule="onboard-commit">A goal, reminder or schedule step exists only where the product acts on the answer, says what it will do with it in one line, and is absent where it cannot.</Verify>
+<Verify rule="onboard-reward">A first-run reward exists in the product with the same value, is granted once, is shown on the first screen after the flow, is not granted or announced as missed by skipping, and is marked not yet kept before an account.</Verify>
+<Verify rule="onboard-forgive">The first mistake in a first run costs nothing real and says so, with what happened and what to do next, and the second attempt is easier.</Verify>
 <Verify rule="onboard-tone">The first run's pace, voice and motion match what `PRODUCT.md` says the product is: a habit, game, companion or calm product carries its character and its first celebration into the flow, a utility keeps to the fewest steps, and anything the product does daily appears in it as day one.</Verify>
 <Verify rule="onboard-own">Swapping the product's nouns for a neighbouring product's breaks at least the first action and the way questions are asked, which come from the product's own medium where it has one, any borrowed proof, projection or pledge is made of the product's material, and the explore record names the category sequence as the default.</Verify>
 <Verify rule="onboard-in-place">Teaching happens at the control it applies to, one tip at a time, dismissible, never blocking, and nothing explains the phone.</Verify>
@@ -204,7 +256,7 @@ The system reclaims backgrounded apps without asking, and a setup flow is exactl
 <Verify rule="onboard-ask-order">Zero system permission dialogs before the first real screen, or exactly one for a resource the app cannot function without, behind a single-button explanation screen, with a refusal reaching the reduced app; a notification prompt appears in the first run only directly after the person chose a reminder's time or days.</Verify>
 <Verify rule="onboard-look-first">The app can be used before an account exists, the sign-in attaches to the feature that needs it, work made beforehand survives it, anything earned beforehand is marked as not yet kept and named as what the account keeps, the screen says why and asks for each field by what it delivers, a first screen offering sign-in also offers the way in without an account at equal reach, and no email verification sits before the first use.</Verify>
 <Verify rule="onboard-account">Account deletion and social disconnection are both reachable in the app, any social login has an equivalent beside it or falls under a named exemption, credentials go through the platform's own UI, a new device restores the session, and only required data is collected at creation.</Verify>
-<Verify rule="onboard-first-action">The first run ends on the product's own action rather than a blank screen, the person leaves with something chosen, named or dated by them, the closing screen shows what now exists rather than only announcing readiness and ties each part to the answer it came from, a sample sits beside any input the person may not have, eligibility is checked first with a useful answer to no, any legal gate is named as one, and an item created during setup opens on its own page with its next steps.</Verify>
+<Verify rule="onboard-first-action">The first run ends on the product's own action, on the home screen with the next action pointed at and never on a done screen, rather than a blank screen, the person leaves with something chosen, named or dated by them, the closing screen shows what now exists rather than only announcing readiness and ties each part to the answer it came from, a sample sits beside any input the person may not have, eligibility is checked first with a useful answer to no, any legal gate is named as one, and an item created during setup opens on its own page with its next steps.</Verify>
 <Verify rule="onboard-connect">A connect, pair or import step shows the physical action and every hardware variant or asks which one first, offers an exit for someone without it, shows progress on the object and the person's own items arriving, names on success what now works with the action that uses it, and names the specific fix on failure.</Verify>
 <Verify rule="onboard-resume">The step is persisted as it completes and the done flag is read before the first draw, so a process kill resumes the step and a second launch shows nothing.</Verify>
 

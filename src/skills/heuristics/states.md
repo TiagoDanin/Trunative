@@ -12,6 +12,8 @@ For any screen that loads, sends or stores anything, write the line it shows in 
 
 A screen that cannot enter a state answers it as not applicable and says which: no network call means no offline and no stale, a single indivisible payload means no partial, no protected capability means no permission state. A screen driving a camera, microphone, location, motion sensor or radio owes the five further states in `sense-states` on top of these. Every state the screen can reach is owed its line, and "not applicable" is a claim a reviewer can check, while a blank is not.
 
+The six are the states of the screen. An interaction that can end two ways, an answer right or wrong, a request accepted or refused, owes a state for each ending on top of them, and the wrong one says why and what happens next (`learn-both-ends`). A question asked on a screen is answerable from that screen (`learn-answerable`).
+
 Half of the six are conditions the device imposes rather than paths the user chooses, which is why they never show up while writing the happy path and always show up in a hand. A state discovered afterwards arrives as a branch bolted onto a layout built for one case, and it shows.
 
 ## <Rule id="state-loading" description="A placeholder in the shape of the content, never a spinner over it" />

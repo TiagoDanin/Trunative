@@ -238,6 +238,22 @@ test('a brief needs a wireframe carrying the explore record, every pair over the
 	assert.equal(await checks(BRIEF, WIREFRAME.replace(/^Lost .*\n/m, '')), 1)
 })
 
+test('a Research line is optional, and when present names a source or says none', async () => {
+	const withResearch = (line: string): string => WIREFRAME.replace(/^(Context .*)\n/m, `$1\n${line}\n`)
+	for (const line of [
+		'Research     the category leads with one figure; primary: the operator engineering post; secondary: a teardown page',
+		'Research     none, no web tool',
+	]) {
+		assert.equal(await checks(BRIEF, withResearch(line)), 0, line)
+	}
+	for (const line of [
+		'Research     the category leads with one figure, widely agreed',
+		'Research     primary: none, secondary: none',
+	]) {
+		assert.equal(await checks(BRIEF, withResearch(line)), 1, line)
+	}
+})
+
 /** A project from the passing brief, changed by setup, checked by run, then removed. */
 async function inProject<T>(
 	setup: (cwd: string) => Promise<void>,

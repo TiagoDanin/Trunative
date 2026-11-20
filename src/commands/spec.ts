@@ -582,7 +582,8 @@ export async function uncovered(cwd: string, briefs: string[]): Promise<string[]
 /**
  * The explore record at the top of a wireframe: the lines `flow/explore.md`
  * hands back, inside an `<!-- explore ... -->` comment. Only what can be
- * counted is checked, three candidates and every pair over the floor, since
+ * counted is checked, three candidates and every pair over the floor, plus a
+ * Research line, when there is one, naming a source or `none`, since
  * whether the winner is right is the gate's question and not this checker's.
  */
 function checkExplore(drawing: string, wireframe: string): Finding[] {
@@ -613,6 +614,12 @@ function checkExplore(drawing: string, wireframe: string): Finding[] {
 	const candidates = value('Candidates')
 	if (candidates && (candidates.match(/\b[A-C]\b/g) ?? []).length < 3) {
 		add('the explore record names fewer than three candidates', at)
+	}
+
+	// Optional: a record without Research passes. When present it names a source or says `none`.
+	const research = value('Research')
+	if (research && !/^none\b/i.test(research) && !/\b(primary|secondary)\s*:\s*(?!none\b)\S/i.test(research)) {
+		add('the Research line names no source, give primary: or secondary: with the source, or start with none and the reason', at)
 	}
 
 	const distance = value('Distance')

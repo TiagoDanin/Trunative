@@ -33,7 +33,7 @@ A list row, a settings label, a section header and a notification line are all r
 - A control that names a thing is a noun: Notifications, not Notify me. Keep sentences for where the app is genuinely speaking to the reader.
 - Active voice, present tense, and the subject of a failure is the thing that failed. "Messages did not load" beats "We had trouble loading your messages". We and our stand for the company or they come out, and in an error they stand for nobody.
 - Cut please, sorry, oops, uh-oh and the exclamation mark. An alert about money, access or data owns the whole screen while it stands there, so the reader has nothing else to look at and the performance is all that is on offer.
-- No idioms and no colloquialisms. An idiom is the first thing to break in translation and the last thing to land for anyone reading a second language.
+- No idioms and no colloquialisms. An idiom is the first thing to break in translation and the last thing to land for anyone reading a second language, and slang from the product's own field is one for everybody who has not used the field (`copy-plain`).
 - Humour is weighed rather than banned, and it costs more than it looks: it travels badly between cultures and lands on a stranger reading one line off a locked screen. Keep it out of errors, permission asks, money and destructive confirmations entirely.
 - No gendered reference the sentence does not need. Write the plural or the role, because a language that inflects for gender has to resolve one the source string invented for no reason. A disability never stands in for a fault or a weakness.
 
@@ -68,12 +68,48 @@ All of this is greppable in the string catalogue, which is why it is a rule rath
 - Vocabulary carried in from the code that nobody wants on a screen: blacklist, whitelist, kill, sanity check, master and slave, dummy. Every one has a plain replacement that is also shorter.
 - An acronym stays only where the audience in `PRODUCT.md` already uses it. Anything else is spelled out at its first appearance on that surface, because the phone offers nowhere to look it up.
 
+## <Rule id="copy-term-first" description="A word from the product's field is explained in the message that first uses it" />
+
+`copy-jargon` removes the codebase's words and `learn-define` covers the vocabulary of a lesson. This rule covers the third group: the words of the field the product works in (a lens's aperture, a loan's principal, a recipe's fold), which the people who built the app stopped hearing as specialist long ago and a newcomer has never heard at all.
+
+- Read each message as someone who has never used the field. A domain word in it needs its meaning in the same message, in a clause or a few words after it, and not on another screen, behind a tap or in a glossary.
+- The explanation comes first or in the same breath. A message that uses the word and explains it two messages later has lost the reader at the word.
+- Once explained, the word is used the same way everywhere (`copy-terms`). A first run is the place most owed, since everything in it is read by someone who has not yet learned anything.
+- Where the audience in `PRODUCT.md` is the field's own practitioners, the word needs no explanation, and the brief or `STACK.md` says so.
+
+## <Rule id="copy-plain" description="One idea per message, two short sentences at most, and the verb first when it asks" />
+
+Under `copy-budget` a string is short. This rule is about what fits in it: a message that carries two ideas is read for one and the other is lost.
+
+- One idea per message. A second idea is a second message, shown after the reader has acted on the first.
+- At most two short sentences, and the second one carries a fact the first did not.
+- A message that asks the reader to do something starts with the verb: "Pick two topics", not "Now it is time for you to pick two topics". What happens after the action goes after it.
+- No idiom, pun or joke that needs the field or the language to be understood (`copy-voice`). A line that works only if the reader already knows the field's slang is a line for the people who did not need it.
+
+## <Rule id="copy-on-screen" description="A line about what is on the screen names what is on the screen" />
+
+A message that refers to something shown ("Tap the highlighted card", "Your plan is below") is a pointer, and a pointer that does not match what is drawn sends the reader looking for something that is not there.
+
+- Name the object the way the screen shows it: its label, its shape, its place. "The round button at the bottom" is read against a screen with a round button at the bottom.
+- The line describes the state the screen is in at that moment. Text written for the screen before it, or for the one after, reads as a mistake.
+- Where a line points at an element, the element exists, is visible without scrolling and is not covered by the message itself.
+- Review reads each such line next to the frame it appears on, never from the string catalogue alone.
+
+## <Rule id="copy-homonym" description="A word with an everyday meaning and a field meaning is never used for the everyday one" />
+
+Some words mean one thing in the field and another everywhere else. A photo editor's highlights are the bright areas of a picture, and "Your highlights from May" is a different thing under the same word. A newcomer reads the everyday sense first, an experienced reader the field's, and a screen that uses both makes the word wrong for one of them.
+
+- List the product's field words that also have an everyday meaning, in `STACK.md` beside the one-name list of `copy-terms`.
+- Each one is used only for the field meaning. The everyday meaning gets another word.
+- A word that has to be used for both gets explained at its first use in each sense (`copy-term-first`).
+
 ## <Rule id="copy-terms" evidence="device" description="One name per thing, and it is the reader's name for it" />
 
 The same object gets named in a tab, a screen title, a notification and a confirmation, and no two of those are ever on screen together. The drift is invisible to whoever writes it and obvious to whoever uses the app.
 
 - One term per concept, written into `STACK.md` with the words it replaces listed beside it so review can search for them. What is archived on one screen is not hidden on the next.
 - The term is what the reader calls the thing, not the column it is stored in.
+- A second word for the same thing, chosen for variety, is a second thing to the reader. The same word names the same thing in every message of the product, the first run included.
 - Gesture verbs come from the device: tap, touch and hold, swipe, drag. Never click, and never tap on.
 - A confirmation repeats the verb of the control that raised it, so the reader is not matching two words to one action.
 - The accessible name agrees with the visible label (`a11y-alt-input`).
@@ -125,6 +161,7 @@ The failure is quiet and it compounds. The constant changes, the string does not
 What it looks like in a real codebase: the same quantity living as a literal inside the screen's text, as a constant in the view model, and as a different constant in the layer that actually computes it. Three values, all reachable, none agreeing, and the one the user reads is the one nobody owns.
 
 - The figure comes from the same constant the behaviour uses, interpolated into the string, so a change moves both together. Pluralisation still goes through `l10n-plurals`.
+- Every number shown comes from the product's own rules, never from a string. That includes the numbers in instructions and in first-run lines: how many items to pick, how many steps are left, how much a reward is worth.
 - Where it genuinely cannot be derived, it lives in one named place that the domain code also reads, never inline in a component.
 - A cap the product enforces is stated as the cap, not as the theoretical maximum. Advertising a ceiling that a limit elsewhere prevents anyone from reaching is a false claim, and it is the version that reaches a store reviewer.
 - Store listing text, screenshots and onboarding repeat these figures. When one changes, they are part of the change.
@@ -149,12 +186,16 @@ Grep the view layer for digits inside display strings. Each hit is a claim, and 
 <Verify rule="copy-tells">0 em dashes and 0 en dashes in the string catalogue, 0 sales vocabulary anywhere in the interface, 0 chat leftovers, and no label above a headline or caption under a button that carries no fact.</Verify>
 <Verify rule="copy-error">Every string reporting a failed operation carries all 3 answers, the distinct failure sentences match the distinct moves rather than the 4 classes, and 0 of them lead with a code, blame the reader or spell out a settings path.</Verify>
 <Verify rule="copy-jargon">0 mechanism words, exception names or HTTP numbers in the string catalogue, sync, cache and queue only where the reader uses the word too, and every acronym either known to the audience or spelled out once.</Verify>
-<Verify rule="copy-terms">1 term per concept across the catalogue, listed in `STACK.md`, with 0 uses of "click" and 0 confirmations whose verb differs from the control that raised them.</Verify>
+<Verify rule="copy-term-first">0 field words reach a reader without their meaning in the same message, unless `PRODUCT.md` says the audience already uses them.</Verify>
+<Verify rule="copy-plain">0 messages carry two ideas or more than 2 sentences, every message that asks for an action opens with its verb, and 0 idioms, puns or field slang appear.</Verify>
+<Verify rule="copy-on-screen">Every line that points at something on the screen names it as drawn, describes the state shown at that moment, and points at an element that is visible and uncovered.</Verify>
+<Verify rule="copy-homonym">0 field words that also have an everyday meaning are used for the everyday one, and those that must carry both are listed in `STACK.md` and explained in each sense.</Verify>
+<Verify rule="copy-terms">1 term per concept across the catalogue, listed in `STACK.md`, with 0 second words used for variety, 0 uses of "click" and 0 confirmations whose verb differs from the control that raised them.</Verify>
 <Verify rule="copy-case">1 case style per element type across every screen, the 4 iOS-fixed cases correct, whether the theme uppercases the label answered before the authored string is trusted (on Android Views that is `android:textAllCaps`), and 0 strings longer than a short label authored in capitals.</Verify>
 <Verify rule="copy-absence">Field hints show a format, each line standing in for missing content names its cause and the 2 empties with a next move end on the verb of the control that takes it, and 0 waiting lines claim unmeasured progress.</Verify>
 <Verify rule="copy-sample-data">Every string and figure belongs to the product's domain, the screen shows at least one concrete value a reader would recognise, and the figures on it reconcile with each other.</Verify>
 <Verify rule="copy-numbers">Numbers are numerals, destructive strings state the exact count and object, and formatting and plurals come from the locale.</Verify>
-<Verify rule="copy-claims">Every figure that describes what the product delivers is interpolated from the constant the behaviour uses, or lives in one named place the domain also reads, and no advertised ceiling is unreachable because of a limit elsewhere; every rating, count and ranking about the product is read from its source, with the ranker named; every quoted review is a real one with its source, and an award wreath names the award and the year.</Verify>
+<Verify rule="copy-claims">Every figure shown, instructions and first-run lines included, comes from the product's own rules and never from a typed string, and every figure that describes what the product delivers is interpolated from the constant the behaviour uses, or lives in one named place the domain also reads, and no advertised ceiling is unreachable because of a limit elsewhere; every rating, count and ranking about the product is read from its source, with the ranker named; every quoted review is a real one with its source, and an award wreath names the award and the year.</Verify>
 <Verify rule="copy-rationale">Every usage description is 1 sentence-case sentence ending in a full stop, the control that opens the system dialog reads Continue or Next, and any data disclosure says why, what and how before the dialog with nothing unrelated bundled into it.</Verify>
 
 <Device>Read the strings in the running app, not in the catalogue. Terminology drift only shows up when the screens are walked in the order the user walks them, and a string that is correct in the file can still be the wrong length once the device's text size is applied to it.</Device>
