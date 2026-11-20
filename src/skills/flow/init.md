@@ -8,6 +8,12 @@ This step runs on answers, not on guesses. Every decision below that the code ca
 
 The user chooses. A recommendation is a default worth stating, not a decision already taken, and an answer that goes against it wins with no argument back.
 
+**Open with the route.** Before the first question, say in a few lines what is about to happen: which briefs will be written and where, roughly how many questions there are, and that a screen gets a brief and a grey wireframe before any code. A person who meets the flow for the first time cannot tell a short interview from a long one, and cannot tell which of the questions are about their product and which are about the tool.
+
+**Each question says what it is for.** Ask in the person's words, never in the names of the brief's fields, and put one clause beside it saying what the answer changes and which file it ends up in: "Where is the phone held when this is used? It decides whether the main action sits at the bottom, in `PRODUCT.md`." A question the person only understands once they open the file it produced was asked in the tool's vocabulary.
+
+**Size the work to the task.** A single screen, or one flow such as a first-run sequence, gets short briefs: a few lines each for the product, the identity and the stack, only what that task will lean on, and the rest written down as `unknown` rather than interviewed out. Questions about the whole product (every platform, every job, every constraint) are for a project that will build the whole product. Whatever is left unasked is named at the end, so that it can be filled in when a later task needs it.
+
 ## 1. Run the doctor
 
 ```sh
@@ -39,6 +45,7 @@ A failing doctor is never an exception in `STACK.md`. That file records design d
 - the two or three jobs the app exists to do
 - what a session looks like: seconds or minutes, one-handed or two, foreground or interrupted
 - the constraints that are already decided: platforms, stack, minimum OS versions, offline requirements
+- whether the product may use growth patterns that trade the person's convenience for a metric (paywall at peak intent, streaks, loss-framed reminders, ad prompts), and the one number it is judged by. It decides whether `flow/dark-ux.md` runs without being asked, in `PRODUCT.md`. Recommend `not-allowed`: it costs the design nothing, while `allowed` makes every build and review weigh the metric against the person's convenience. Write the answer under Decided constraints as `Dark UX: allowed` or `Dark UX: not-allowed`, and the metric under Success when it is `allowed`.
 
 A document the user hands over, a product spec, a pitch, a prompt written for another tool, is input to this interview and not a replacement for it. Read it first, then ask what it does not answer. Such documents describe features and rarely the person: who holds the phone, where, for how long and while doing what is exactly the part they leave out, and it is the part every later composition is decided by.
 

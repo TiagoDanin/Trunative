@@ -287,6 +287,8 @@ The report goes in the response, in this order:
 
 If a violation is a deliberate exception recorded in `STACK.md`, it is `n/a` with that exception as the reason, not a 1 defended in prose. Whether the exception is a good one is a separate question with its own test, in `references/accepted-exceptions.md`: a rule written as a default admits a reasoned exception, a reason that fails that test is reported as a finding against `STACK.md`, and the nine always in scope and every P0 rule admit none.
 
+A pattern from `flow/dark-ux.md` follows the same line, and `Dark UX:` in `PRODUCT.md` does not move it. A departure with its exception in `STACK.md` is `n/a`, and one without is a violation under either value. Under `allowed` with a metric named, add a note listing the catalogue patterns that pull that metric and are missing, and score nothing for their absence. Under `not-allowed` or no line, a growth pattern nobody asked for in this change is a finding against the change, and the note is not written.
+
 Name the element, say what it costs, give the fix. Nothing in the report is an invitation to look into something later.
 
 ## 6. Record

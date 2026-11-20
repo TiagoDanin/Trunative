@@ -93,6 +93,16 @@ To force it, name it:
 Use the trunative skill on src/screens/Checkout.tsx
 ```
 
+### Your first screen
+
+The first run is the longest one, and it is meant to be. In order:
+
+1. The agent says what it is about to do and asks a handful of questions, each with a line on what the answer changes. These write `PRODUCT.md`, `DESIGN.md` and `STACK.md`. For a single screen or one flow, such as onboarding, they stay short, and what it did not ask is listed at the end.
+2. For the screen itself it writes a brief in `.trunative/screens/`, shows three structurally different layouts and a grey wireframe of the one it picked, and asks you to approve the structure.
+3. Only after that does it write code, then it audits the result and reports a score.
+
+The installed folder holds every rule file, which is why it looks large in a diff. An agent opens the always-on files and the ones the screen touches, and leaves the rest closed, so a small task reads a small part of it. The briefs and the wireframe are the files worth opening.
+
 The agent then:
 
 1. **Detects the stack** and maps the rules to that framework's primitives (`SafeAreaView`, `SafeArea`, `WindowInsets`, `env(safe-area-inset-*)`, …).
