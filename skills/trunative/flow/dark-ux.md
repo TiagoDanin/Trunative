@@ -1,12 +1,17 @@
 # Dark UX
 
-Runs only when the user asks for it: a request that names dark UX, dark patterns, growth patterns, or a number to push (trial conversion, retention, daily actives, revenue per user, ad revenue, opt-in rate). It is never a step, and build and review do not open it on their own.
+Whether it runs is the product's decision, written once in `PRODUCT.md` under Decided constraints as a line `Dark UX: allowed` or `Dark UX: not-allowed`. A missing line is `not-allowed`, and a project that has never been asked is read the same way. It is never a step.
+
+- **`not-allowed`.** Runs only when the user asks for it in that request: one that names dark UX, dark patterns, growth patterns, or a number to push (trial conversion, retention, daily actives, revenue per user, ad revenue, opt-in rate). Say at the start of the run that the flag is off, so the run is a one-off and does not change it, and build and review do not open this file.
+- **`allowed`.** The request does not have to say it, provided `PRODUCT.md` names a metric (under Success, or wherever the product states what it is measured by). Build applies the patterns that pull that metric on the screens it lives on, and review suggests the ones missing as a note, never as a violation. With no named metric the flag changes nothing: ask for the number or wait for the request.
+
+The flag decides when the patterns are on the table. It grants no exception, and every departure below is still recorded in `STACK.md` as step 4 says.
 
 It builds the patterns large consumer apps use to move those numbers. Most of them depart on purpose from defaults elsewhere in this skill, which are written for the person's convenience rather than the product's result, and that departure is what the user is asking for. Each entry names the rules it departs from so the departure is recorded instead of fought in every review.
 
 ## 1. How it runs
 
-1. **Name the number.** One metric per run, said in one line, with the screens it lives on. A pattern is chosen because it moves that metric, never because it is in the list.
+1. **Name the number.** One metric per run, said in one line, with the screens it lives on. Under `allowed` it is the one `PRODUCT.md` names. A pattern is chosen because it moves that metric, never because it is in the list.
 2. **Pick from section 2.** Usually two or three patterns that pull the same metric from different sides: a paywall pattern and a reminder pattern, or a streak and a reward. A first run carrying every onboarding pattern at once reads as the category template, which is the failure `onboard-own` names; each pattern picked is built in the product's own material rather than in the shape the catalogue describes.
 3. **Build it** through `flow/build.md`, and through `flow/spec.md` first when it changes hierarchy, actions, states or navigation, which a new paywall, a cancel flow or a reward screen always does.
 4. **Record the departures.** For every rule id under **Departs from**, write an exception in `STACK.md`, scoped to the screen: the metric as the reason, and who pays the cost. `references/accepted-exceptions.md` says what a good one looks like, and review then scores that rule `n/a` instead of a violation. The nine always in scope and every P0 rule admit no exception, so the pattern is built inside them: a quieter close is still a target that meets `touch-floor` and `color-contrast`.

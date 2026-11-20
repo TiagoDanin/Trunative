@@ -34,7 +34,7 @@ Every hand-off after build carries the status line of the review that ran on it,
 
 Loaded by build, not a step: `flow/firebase.md`, whenever the screen touches Firebase.
 
-Run only when the user asks for it, never by build or review: `flow/dark-ux.md`, which builds the growth patterns large apps use to move conversion, retention and revenue, and records each rule it departs from as an exception in `STACK.md`.
+Gated by the `Dark UX:` line in `PRODUCT.md` (`not-allowed` when absent): on a request it runs under either value, and without one only under `allowed` with a named metric. `flow/dark-ux.md` builds the growth patterns large apps use to move conversion, retention and revenue, and records each rule it departs from as an exception in `STACK.md`.
 
 ## Heuristics
 
@@ -168,6 +168,12 @@ This step runs on answers, not on guesses. Every decision below that the code ca
 
 The user chooses. A recommendation is a default worth stating, not a decision already taken, and an answer that goes against it wins with no argument back.
 
+**Open with the route.** Before the first question, say in a few lines what is about to happen: which briefs will be written and where, roughly how many questions there are, and that a screen gets a brief and a grey wireframe before any code. A person who meets the flow for the first time cannot tell a short interview from a long one, and cannot tell which of the questions are about their product and which are about the tool.
+
+**Each question says what it is for.** Ask in the person's words, never in the names of the brief's fields, and put one clause beside it saying what the answer changes and which file it ends up in: "Where is the phone held when this is used? It decides whether the main action sits at the bottom, in `PRODUCT.md`." A question the person only understands once they open the file it produced was asked in the tool's vocabulary.
+
+**Size the work to the task.** A single screen, or one flow such as a first-run sequence, gets short briefs: a few lines each for the product, the identity and the stack, only what that task will lean on, and the rest written down as `unknown` rather than interviewed out. Questions about the whole product (every platform, every job, every constraint) are for a project that will build the whole product. Whatever is left unasked is named at the end, so that it can be filled in when a later task needs it.
+
 ### 1. Run the doctor
 
 ```sh
@@ -199,6 +205,7 @@ A failing doctor is never an exception in `STACK.md`. That file records design d
 - the two or three jobs the app exists to do
 - what a session looks like: seconds or minutes, one-handed or two, foreground or interrupted
 - the constraints that are already decided: platforms, stack, minimum OS versions, offline requirements
+- whether the product may use growth patterns that trade the person's convenience for a metric (paywall at peak intent, streaks, loss-framed reminders, ad prompts), and the one number it is judged by. It decides whether `flow/dark-ux.md` runs without being asked, in `PRODUCT.md`. Recommend `not-allowed`: it costs the design nothing, while `allowed` makes every build and review weigh the metric against the person's convenience. Write the answer under Decided constraints as `Dark UX: allowed` or `Dark UX: not-allowed`, and the metric under Success when it is `allowed`.
 
 A document the user hands over, a product spec, a pitch, a prompt written for another tool, is input to this interview and not a replacement for it. Read it first, then ask what it does not answer. Such documents describe features and rarely the person: who holds the phone, where, for how long and while doing what is exactly the part they leave out, and it is the part every later composition is decided by.
 
@@ -313,6 +320,8 @@ The distinction is the whole economy of this step. A brief demanded for every co
 
 One file per screen, at `.trunative/screens/<name>.md`. It is the fourth brief: `PRODUCT.md` is the product, `DESIGN.md` is the identity, `STACK.md` is the codebase, and this is one screen.
 
+A reference the person points at while the task runs, a link to another app, a board, a screenshot, is opened and read before the brief is written, and the hand-off says what was taken from each and what was left. Drawing from what such apps usually do is a different act from reading the two the person named, and the person can tell which one happened.
+
 #### Frontmatter
 
 ```yaml
@@ -384,12 +393,12 @@ Scope is a fact about the screen as it is now, not as it was on the day of the b
 
 In this order, and nothing else:
 
-1. **Purpose.** One sentence, the job the screen does for the goal in `user_goal`, from `PRODUCT.md`. Then one line on what this product does here that its neighbours in the category do not, which is where `comp-distinct` starts.
+1. **Purpose.** One sentence, the job the screen does for the goal in `user_goal`, from `PRODUCT.md`. Then the screen that does this job today, or `none`: a job that already has a screen makes this brief a state of that screen, a change to it or its replacement, and says which, because two screens left with one job is a structure nobody chose. Then one line on what this product does here that its neighbours in the category do not, which is where `comp-distinct` starts.
 2. **Hierarchy.** What wins the screen, in one line, before anything is listed: the one thing a reader lands on, and what every other region is subordinate to. Then the order, numbered, top to bottom. Written without that line it comes out as an inventory of the request's own clauses, which is what this step produces whenever nobody composes anything: each clause becomes a region, the regions stack in the order the clauses were written, and the screen is a transcript of what was asked for rather than an answer to it.
 3. **Components.** What is on the screen, named as the thing it is.
 4. **Primary action.** The action and where the thumb reaches it.
 5. **Interactions.** One line per gesture, as target then result.
-6. **Navigation.** Where this screen leads and how it is reached, when either changed.
+6. **Navigation.** Where this screen leads and how it is reached, when either changed. When the person gives a sequence of screens, every one is named in the Navigation line of its neighbours the turn the order is given, the ones not drawn yet included, so a screen that was listed and not reached is still on disk after the context that held the list is gone.
 7. **States.** A subsection per state that needs more than its frontmatter line.
 
 #### The ceiling
@@ -398,6 +407,10 @@ Two tests, and the brief fails on either:
 
 - If every line of this screen's code were deleted, could the intent and the structure be rebuilt from this file?
 - Does the file contain a number with a unit? Padding, radius, font size, width, a hex colour and a shadow belong in `DESIGN.md`. A brief that starts carrying them is a layout format wearing a brief's name.
+
+#### A rule about a kind of screen
+
+What the person says about a kind of screen, "a timed screen has no controls", "a form never scrolls", "a confirmation never offers a second action", holds for every screen of that kind and not for the one on the table. It is written into `PRODUCT.md` the turn it is said, and each brief of that kind reads it, with the line it constrains (`primary_action: none` and the reason, a state, an interaction) written to match. A rule kept only in the conversation is a rule the person says again for each screen, and a screen that breaks it a second time shows the first was never recorded.
 
 ### 2. A screen that already exists
 
@@ -423,13 +436,14 @@ Run `flow/explore.md` now. It names the default, writes three candidates through
 
 The shapes in `references/wireframe-frame.md` and the relations in `references/design-grammars.md` are prompts for that step, never templates: when neither holds the composition this screen needs, the candidate is invented and named.
 
-Write `.trunative/screens/<name>.wireframe.html` from the brief. The frame, the greyscale palette, the placeholder conventions and the shape vocabulary are in `references/wireframe-frame.md`, which holds the canvas and the drawing conventions to copy, so two screens come out in the same drawing. The canvas is copied. The composition inside it is never copied, from that file or from another screen.
+Write `.trunative/screens/<name>.wireframe.html` from the brief. The frame, the greyscale palette, the placeholder conventions and the shape vocabulary are in `references/wireframe-frame.md`, which holds the canvas and the drawing conventions to copy, so two screens come out in the same drawing. The canvas is copied. The composition inside it is never copied, from that file or from another screen. A component that two screens both show is the other case: it is drawn once, from the first screen's drawing, and reused unchanged apart from scale, because a second drawing of the same thing reads as a different thing.
 
 - A wireframe keeps open what has not been decided. It says what dominates, what sits beside what, where the action is and what scrolls, and it stops there: no component styling, no final radius, no production height on a button. The question it answers is "what is the composition", never "what will the component look like". A frame that reads as the finished app with the colour removed has settled a dozen things nobody was asked about, and it draws an approval of all of them.
 - Proportions are approximate and are allowed to be uneven. A block can be much larger than its neighbours, sit off the column, overlap a ground, or take a form no stock component has. Drawing only what a component library already contains is how every screen becomes the same one.
 - Greyscale, outlines, placeholders, a cross for an image, one system typeface, hierarchy by size.
 - Never a brand colour, a gradient, a shadow, a real photograph, an icon set, or any token from `DESIGN.md`. The wireframe settles structure, and a wireframe carrying identity collects an approval nobody asked for.
 - HTML even when the project ships Flutter, Compose or SwiftUI. Writing the wireframe in the project's stack is writing the screen twice, which is the cost this step exists to avoid.
+- A wireframe draws one screen. Where it leads is the brief's Navigation line and, at most, a label beside the frame. The next screen drawn inside it is a second screen riding on the first one's approval, unless the task asked for the hand-over itself.
 - The default state always. One more frame per state whose composition is genuinely different, which in practice is the empty one. Never all six: six frames cost more than the screen.
 - A screen that rotates, or whose job is watched from a distance on a phone set down sideways, gets a landscape frame beside the portrait one. Its composition is its own decision, not the portrait one stretched, and a screen that only ever got a portrait frame has a landscape layout nobody chose.
 - The file opens with the explore record, the lines `flow/explore.md` hands back, inside an `<!-- explore ... -->` comment. It is what lets anyone, and `npx trunative spec`, see that the composition was chosen between candidates.
@@ -442,7 +456,7 @@ chrome --headless --window-size=393,852 --screenshot=wireframe.png .trunative/sc
 
 Open the PNG however this harness shows an image, and read it as a picture. That pass is the cheap half of this step: the collisions `flow/review.md` can only catch on a device show up here for the price of one HTML file. When the harness cannot show you an image at all, say so in the hand-off and leave the judgement to the user rather than claiming the frame was checked.
 
-What the wireframe settles: the first screenful (`layout-fold`), content colliding with fixed chrome (`layout-chrome`), grouping and density (`layout-grouping`), reach for the primary action (`touch-reach`), and whether the real words fit (`copy-budget`).
+What the wireframe settles: the first screenful (`layout-fold`), content colliding with fixed chrome (`layout-chrome`), grouping and density (`layout-grouping`), reach for the primary action (`touch-reach`), whether the real words fit (`copy-budget`), and whether they are words the person would say (`copy-jargon`).
 
 What it does not settle, and does not try: contrast, the dark appearance, text at the accessibility steps, measured hit areas, the screen reader, motion. Those are the nine always in scope, they are answered on a device in `flow/review.md`, and they are why the gate below approves structure rather than a finished screen.
 
@@ -503,6 +517,8 @@ Write the outcome into the explore record at the top of the wireframe, as one mo
 Gate         approved by the user, 2026-10-18
 Gate         skipped, the request fixed hierarchy, actions and navigation
 ```
+
+The turn a candidate is chosen, the choice goes into the brief and the explore record, before the next screen starts. A wireframe edited to the winner while the brief still describes the candidates that lost leaves the decision in the scaffolding, which nothing reads later.
 
 An `approved` line is what makes a structure approved on disk rather than in a session nobody can read back: `flow/build.md` reads it before changing the screen, and the gate trigger above about contradicting an approved structure applies to every screen that carries one. A `skipped` line approves nothing, and only the user writes, or asks for, an `approved` one.
 
@@ -690,6 +706,8 @@ A brief's `scope` has already made that pass. Open what `scope.open` names and r
 When this change brings in a capability the brief excluded, an ads SDK, a notification, a rating prompt, a purchase, a camera, a map or another locale, open that file now and move its row to `scope.open` in the same change. The rules of a file nobody opened are the ones a new capability breaks, and a brief that still excludes it tells review not to look.
 
 When the screen touches Firebase, in any of auth, Firestore, Storage, Messaging, Remote Config, A/B Testing, In-App Messaging or Crashlytics, or sells something on a project that uses Firebase, read `flow/firebase.md` as well. It is loaded here the way a heuristic is, and it is not a step.
+
+**When `PRODUCT.md` says `Dark UX: allowed` and names a metric**, and this screen is one the metric lives on, read `flow/dark-ux.md` as well and build the patterns that pull it, with their exceptions in `STACK.md` in the same change. Under `not-allowed` or no line, that file opens only on the user's explicit request, and the answer starts by saying the flag is off.
 
 **When the user supplied a reference for this screen**, an image, a sketch, another app's screen, read it before the tokens and build what it shows. It is not a mood to be interpreted: the ground, the weights, the glyphs, the spacing between groups and how a selected item is marked are all in it, and a value the reference shows is not a gap to fill with a derivation. Where the rules and the reference disagree, build the reference, record the conflict for review, and tell the user which rule it breaks and what that costs. A rule the reference overrides gets an exception in `STACK.md` with the reference as its reason, through the test in `references/accepted-exceptions.md`, so review reads a decision rather than a violation. The nine always in scope are the limit: a reference does not override them, and where it would, build the reference's look with the rule met and say so.
 
@@ -1022,6 +1040,8 @@ The report goes in the response, in this order:
 
 If a violation is a deliberate exception recorded in `STACK.md`, it is `n/a` with that exception as the reason, not a 1 defended in prose. Whether the exception is a good one is a separate question with its own test, in `references/accepted-exceptions.md`: a rule written as a default admits a reasoned exception, a reason that fails that test is reported as a finding against `STACK.md`, and the nine always in scope and every P0 rule admit none.
 
+A pattern from `flow/dark-ux.md` follows the same line, and `Dark UX:` in `PRODUCT.md` does not move it. A departure with its exception in `STACK.md` is `n/a`, and one without is a violation under either value. Under `allowed` with a metric named, add a note listing the catalogue patterns that pull that metric and are missing, and score nothing for their absence. Under `not-allowed` or no line, a growth pattern nobody asked for in this change is a finding against the change, and the note is not written.
+
 Name the element, say what it costs, give the fix. Nothing in the report is an invitation to look into something later.
 
 ### 6. Record
@@ -1085,13 +1105,18 @@ Do not fix and grade in the same pass. A grader that edits the code it just grad
 
 ## Dark UX
 
-Runs only when the user asks for it: a request that names dark UX, dark patterns, growth patterns, or a number to push (trial conversion, retention, daily actives, revenue per user, ad revenue, opt-in rate). It is never a step, and build and review do not open it on their own.
+Whether it runs is the product's decision, written once in `PRODUCT.md` under Decided constraints as a line `Dark UX: allowed` or `Dark UX: not-allowed`. A missing line is `not-allowed`, and a project that has never been asked is read the same way. It is never a step.
+
+- **`not-allowed`.** Runs only when the user asks for it in that request: one that names dark UX, dark patterns, growth patterns, or a number to push (trial conversion, retention, daily actives, revenue per user, ad revenue, opt-in rate). Say at the start of the run that the flag is off, so the run is a one-off and does not change it, and build and review do not open this file.
+- **`allowed`.** The request does not have to say it, provided `PRODUCT.md` names a metric (under Success, or wherever the product states what it is measured by). Build applies the patterns that pull that metric on the screens it lives on, and review suggests the ones missing as a note, never as a violation. With no named metric the flag changes nothing: ask for the number or wait for the request.
+
+The flag decides when the patterns are on the table. It grants no exception, and every departure below is still recorded in `STACK.md` as step 4 says.
 
 It builds the patterns large consumer apps use to move those numbers. Most of them depart on purpose from defaults elsewhere in this skill, which are written for the person's convenience rather than the product's result, and that departure is what the user is asking for. Each entry names the rules it departs from so the departure is recorded instead of fought in every review.
 
 ### 1. How it runs
 
-1. **Name the number.** One metric per run, said in one line, with the screens it lives on. A pattern is chosen because it moves that metric, never because it is in the list.
+1. **Name the number.** One metric per run, said in one line, with the screens it lives on. Under `allowed` it is the one `PRODUCT.md` names. A pattern is chosen because it moves that metric, never because it is in the list.
 2. **Pick from section 2.** Usually two or three patterns that pull the same metric from different sides: a paywall pattern and a reminder pattern, or a streak and a reward. A first run carrying every onboarding pattern at once reads as the category template, which is the failure `onboard-own` names; each pattern picked is built in the product's own material rather than in the shape the catalogue describes.
 3. **Build it** through `flow/build.md`, and through `flow/spec.md` first when it changes hierarchy, actions, states or navigation, which a new paywall, a cancel flow or a reward screen always does.
 4. **Record the departures.** For every rule id under **Departs from**, write an exception in `STACK.md`, scoped to the screen: the metric as the reason, and who pays the cost. `references/accepted-exceptions.md` says what a good one looks like, and review then scores that rule `n/a` instead of a violation. The nine always in scope and every P0 rule admit no exception, so the pattern is built inside them: a quieter close is still a target that meets `touch-floor` and `color-contrast`.

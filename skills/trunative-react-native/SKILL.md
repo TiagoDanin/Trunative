@@ -30,7 +30,7 @@ Every hand-off after build carries the status line of the review that ran on it,
 
 Loaded by build, not a step: `flow/firebase.md`, whenever the screen touches Firebase.
 
-Run only when the user asks for it, never by build or review: `flow/dark-ux.md`, which builds the growth patterns large apps use to move conversion, retention and revenue, and records each rule it departs from as an exception in `STACK.md`.
+Gated by the `Dark UX:` line in `PRODUCT.md` (`not-allowed` when absent): on a request it runs under either value, and without one only under `allowed` with a named metric. `flow/dark-ux.md` builds the growth patterns large apps use to move conversion, retention and revenue, and records each rule it departs from as an exception in `STACK.md`.
 
 ## Heuristics
 
