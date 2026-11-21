@@ -66,6 +66,8 @@ Name the screen first, the same way build does, and derive the scope from the na
 
 A screen brief at `.trunative/screens/<name>.md` does not change that. Its `scope` is what the spec step decided and what the rubric was generated from, and it may widen your scope and never shrink it. Where your own pass reaches a file the brief left out, grade it and report the difference as drift.
 
+A screen that asks the person to choose or answer is read twice. Once as the code says it, and once as the person would meet it: only the frame in front of them, nothing remembered from earlier, nothing hidden, trying to answer. A question that cannot be answered from what the screen shows fails `learn-answerable`, and `heuristics/learning.md` is in scope for that screen even when it is not a lesson. This reading is the only check that finds it, because the code, the layout and the copy can each be right.
+
 A play surface in a game, the screen where the game itself runs under a HUD, is graded with the review profile `heuristics/game.md` states: that file says which families close on a play surface and why, so the rows it closes are `n/a` with its reason rather than a hundred rows argued one at a time. Menus, settings, shops and result screens in the same game are ordinary screens and get the ordinary scope.
 
 ### A follow-up review

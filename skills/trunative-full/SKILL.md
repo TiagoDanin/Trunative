@@ -62,11 +62,11 @@ Opened on every screen, before writing. Every screen has colour, text, targets, 
 | `heuristics/touch.md` | `touch-` | hit areas and spacing, controls inside controls and pictures of controls, thumb reach, where destructive actions go, press feedback, gestures and system edges, what a drag does when it is let go, the long press menu, the keyboard as layout |
 | `heuristics/buttons.md` | `button-` | one primary per screen, the emphasis ladder, button size, labels, button states, the FAB, chips, tabs and segmented controls, an action standing in the tab bar |
 | `heuristics/layout.md` | `layout-` | insets and safe areas, the spacing scale, grouping and density, radius and shape, one column, the width range, centring between unequal groups, fixed chrome, the floating tab bar and overlays, the first screenful, orientation |
-| `heuristics/composition.md` | `comp-` | a composition chosen between alternatives, how far apart candidates have to be, the moment of use deciding the arrangement, an arrangement that could only be this product's, sibling screens that are not one template |
+| `heuristics/composition.md` | `comp-` | a composition chosen between alternatives, how far apart candidates have to be, the moment of use deciding the arrangement, an arrangement that could only be this product's, personality that is more than the palette, sibling screens that are not one template |
 | `heuristics/states.md` | `state-` | the full state set, loading and skeletons, the three empties, error classes and retry, offline and queued work, stale and partial data, permission, interruption |
 | `heuristics/motion.md` | `motion-` | what earns an animation, the platform's own transitions, springs against durations, choreography, loops, panels that advance on a clock, motion that blocks input, milestones told as a sequence, cheap properties, reduced motion |
 | `heuristics/accessibility.md` | `a11y-` | names, roles and values, hidden decoration, focus order, announcements, focus containment, gesture alternatives, alternative input, the system settings, media, how to test it |
-| `heuristics/copy.md` | `copy-` | the word budget, the first word, voice, error wording, jargon, one term per thing, capitalisation, what absence says, sample content and its arithmetic, numbers, figures that describe the product, rationale text |
+| `heuristics/copy.md` | `copy-` | the word budget, the first word, voice, error wording, jargon, field words explained where first used, one idea per message, lines that name what is on the screen, words with an everyday and a field meaning, one term per thing, capitalisation, what absence says, sample content and its arithmetic, numbers, figures that describe the product, rationale text |
 | `heuristics/icons-and-imagery.md` | `icon-` | one icon set, icon weight, emoji standing in for an icon, vector and density, reserving space, cropping, artwork that depicts nothing, illustrations and a character's poses from one hand, words painted into pictures and banners, dark variants, avatars, the app icon |
 
 ### Extra
@@ -87,7 +87,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `heuristics/chat.md` | `chat-` | the transcript's anchor and where it opens, paging history upward, arrivals while reading, grouping and time, the row, the empty conversation, the composer's ceiling, the state of one message, attachments, presence, announcing an arrival |
 | `heuristics/assistant.md` | `ai-` | generated answers and suggestions: following text as it streams, the wait and its named steps, stop, failure halfway, sources at the claim, generated content marked and never sent without a tap, earlier versions, quotas and cost, mode and attachments in the composer, announcing a stream once |
 | `heuristics/permissions.md` | `perm-` | the inventory, asking for less, scope, the rationale before the prompt, purpose strings, the three answers to a prompt, re-checking, coercion, tracking |
-| `heuristics/onboarding.md` | `onboard-` | the branded frame, three to six screens and ten at most, one promise every step answers to, one picture one sentence one action per step, linear or multi-linear flows mapped answer by answer, questions that earn their screen, a reply to every answer, the product's own pace and character, a first run only this product could have, explaining in place, what to defer, the order of the asks, looking before signing up, account obligations, the first real action, samples and eligibility, connecting an account or a device and importing data, resuming |
+| `heuristics/onboarding.md` | `onboard-` | the branded frame, three to six screens and ten at most, one promise every step answers to, one picture one sentence one action per step, linear or multi-linear flows mapped answer by answer, questions that earn their screen, a reply to every answer, a named guide, playing before asking, commitments the product can keep, a real reward granted once, a first mistake forgiven, the product's own pace and character, a first run only this product could have, explaining in place, what to defer, the order of the asks, looking before signing up, account obligations, the first real action, samples and eligibility, connecting an account or a device and importing data, resuming |
 | `heuristics/localization.md` | `l10n-` | no hardcoded strings, direction and what never mirrors, text expansion, locale formats, plurals, script coverage, personal data shapes, collation, content in another language and its translation, per-app language, pseudolocalisation |
 | `heuristics/notifications.md` | `notify-` | what earns an interruption, channels and categories, interruption level, quiet delivery, the lock screen, destination, actions, the shade, badges, the in-app equivalent |
 | `heuristics/widgets.md` | `widget-` | the update budget, stating what is stale, fitting a size with no scroll, per-size authoring, the tap as a deep link, signed-out and empty and error, the stranger reading it, staying on the app's own content, labels on every presentation, the Dynamic Island, the final frame, Android promotion |
@@ -116,7 +116,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `heuristics/game.md` | `game-` | a play surface and its HUD, what shows per game state, the centre of the play area, control zones, pausing on lost attention and held touches, the result of a round and the offers on it, locked levels, when a rewarded offer appears, progress across process death, music and effects, words painted into art |
 | `heuristics/economy.md` | `econ-` | virtual currency, lives, energy, daily caps and unlock costs: the cost on the control, contents and odds, affordability and the smallest pack that covers it, a gate shown at the entry, a disabled buy control, bundles already owned, pack bonuses and value badges, several balances and expiring credits, currency bought with money |
 | `heuristics/gamification.md` | `gamify-` | streaks, points, levels, badges, rankings, quests and random rewards: what counts and whose midnight ends a day, the home counter's done and not yet states, the celebration starting from the value before, the week strip, the next target in the act's unit, celebration sized to the milestone, protected and broken runs, the record behind the counter, points split by source, level bars with both ends, rewards inside a task, the person's own row and the cut-offs, deadline goals that can be declined, badges that say what earned them, outcomes shown before a reveal, copy that praises without threatening |
-| `heuristics/learning.md` | `learn-` | lessons, quizzes, drills and flashcards: teaching before testing, defining terms, feedback after an answer, items that come back, how much a wrong answer weighs, committing a choice, scores before the first answer, a lesson resumed after the process dies |
+| `heuristics/learning.md` | `learn-` | lessons, quizzes, drills and flashcards: teaching before testing, defining terms, feedback after an answer, a question answerable from its own screen, both endings of an interaction, items that come back, how much a wrong answer weighs, committing a choice, scores before the first answer, a lesson resumed after the process dies |
 
 **Platform and engineering.** Same tier and same pass as the rows above, kept in `platform/` because they are a different kind of rule. Everything in `heuristics/` says what the person experiences. These three say how the code underneath has to behave for that experience to hold: transport, scheduling, the frame budget. They name more APIs than any other file, which makes them the part that ages, so read them for the behaviour they require and treat each API as today's way of getting it. A rule here is opened, scored and blocks exactly like any other.
 
@@ -397,7 +397,7 @@ In this order, and nothing else:
 2. **Hierarchy.** What wins the screen, in one line, before anything is listed: the one thing a reader lands on, and what every other region is subordinate to. Then the order, numbered, top to bottom. Written without that line it comes out as an inventory of the request's own clauses, which is what this step produces whenever nobody composes anything: each clause becomes a region, the regions stack in the order the clauses were written, and the screen is a transcript of what was asked for rather than an answer to it.
 3. **Components.** What is on the screen, named as the thing it is.
 4. **Primary action.** The action and where the thumb reaches it.
-5. **Interactions.** One line per gesture, as target then result.
+5. **Interactions.** One line per gesture, as target then result. When the colour preview of section 3 runs, the motion beats the wireframe cannot show follow as a list, one per line, each naming what moves and what the movement says: what flips, flies, pulses or vibrates, and what action of the product it answers. Words only, no durations.
 6. **Navigation.** Where this screen leads and how it is reached, when either changed. When the person gives a sequence of screens, every one is named in the Navigation line of its neighbours the turn the order is given, the ones not drawn yet included, so a screen that was listed and not reached is still on disk after the context that held the list is gone.
 7. **States.** A subsection per state that needs more than its frontmatter line.
 
@@ -432,7 +432,7 @@ So the brief gets rendered before it gets approved, and the rendering is a page 
 
 Before it is a page, it needs a shape. Handed a hierarchy and a primary action and nothing else, an agent reaches for the same shape every time: a bar over a stack of equal-height cards, because that shape is the most common answer to almost every screen it has ever read. Landing there is not wrong by itself; landing there because it was the only shape considered is what the rest of this section stops.
 
-Run `flow/explore.md` now. It names the default, writes three candidates through three lenses with each one written from the brief alone, measures how far apart they are, and only then opens the rules and picks one. It hands back a composition and the reason it won. Only then draw it.
+Run `flow/explore.md` now. For a category many products have solved (a first run, a paywall, an empty state, a checkout, settings, a permission ask, a review prompt) it starts by researching on the web how the leading products do it and writing a `Research` line: what was found, which source is primary and which is a vendor blog or a teardown, what was borrowed and what was left. A figure without a named source is not used, and when no web tool exists the line says so. It then names the default, writes three candidates through three lenses with each one written from the brief alone, measures how far apart they are, and only then opens the rules and picks one. It hands back a composition and the reason it won. Only then draw it.
 
 The shapes in `references/wireframe-frame.md` and the relations in `references/design-grammars.md` are prompts for that step, never templates: when neither holds the composition this screen needs, the candidate is invented and named.
 
@@ -445,6 +445,7 @@ Write `.trunative/screens/<name>.wireframe.html` from the brief. The frame, the 
 - HTML even when the project ships Flutter, Compose or SwiftUI. Writing the wireframe in the project's stack is writing the screen twice, which is the cost this step exists to avoid.
 - A wireframe draws one screen. Where it leads is the brief's Navigation line and, at most, a label beside the frame. The next screen drawn inside it is a second screen riding on the first one's approval, unless the task asked for the hand-over itself.
 - The default state always. One more frame per state whose composition is genuinely different, which in practice is the empty one. Never all six: six frames cost more than the screen.
+- An interaction that can end two ways, right or wrong, accepted or refused, gets one frame per ending, drawn beside the default. The wrong ending says why it was wrong and what happens next, and in a first run it costs nothing real (`learn-both-ends`, `onboard-forgive`). A wireframe with only the happy ending has left the other half of the interaction to be invented in code. These frames are outcomes of one interaction and do not count against the six states.
 - A screen that rotates, or whose job is watched from a distance on a phone set down sideways, gets a landscape frame beside the portrait one. Its composition is its own decision, not the portrait one stretched, and a screen that only ever got a portrait frame has a landscape layout nobody chose.
 - The file opens with the explore record, the lines `flow/explore.md` hands back, inside an `<!-- explore ... -->` comment. It is what lets anyone, and `npx trunative spec`, see that the composition was chosen between candidates.
 
@@ -461,6 +462,19 @@ What the wireframe settles: the first screenful (`layout-fold`), content collidi
 What it does not settle, and does not try: contrast, the dark appearance, text at the accessibility steps, measured hit areas, the screen reader, motion. Those are the nine always in scope, they are answered on a device in `flow/review.md`, and they are why the gate below approves structure rather than a finished screen.
 
 The wireframe is scaffolding, not a second contract. After approval nothing reads its drawing: review does not open it, drift does not consult it, and no check compares it with the code. The one part read later is the explore record at its top, which `npx trunative spec` checks and whose `Gate` line `flow/build.md` reads. It stays in the repository as the record of what was approved, and a later structural change rewrites it from the brief instead of patching it. One contract, brief against code, and no second surface to diverge.
+
+#### The colour preview
+
+Optional, and used when the character of the flow is the risk: a first run, a paywall, the screens of a game, anything where "could this belong to any app" is the question. A greyscale frame settles structure and hides identity on purpose, so an owner who is deciding whether the thing feels like their product has nothing to decide on. The owner approves or rejects what they can see.
+
+After the structural wireframe is drawn and looked at:
+
+1. Render a colour preview of the same composition from what the project owns: the tokens in `DESIGN.md`, its real typefaces, and any art it has or generates (a character, an illustration, an object from the product). Write it as a scratch file outside `.trunative/screens/` and do not keep it. It is the same composition as the wireframe, never a new one.
+2. Write the motion beats into the Interactions section of the brief, as the list described there.
+3. Put the wireframe and the preview in front of the owner. Open the files on their screen when the harness can, and send the images to wherever they read when it cannot or when they are away from the machine. A preview nobody looked at is not a preview.
+4. Wait for the approval before build. The gate in section 4 is asked, not skipped, whenever a preview was made.
+
+The greyscale wireframe stays the record. The preview is scratch, and nothing reads it after the approval, for the reason the wireframe is not a second contract either: a second surface to diverge from the code. What the owner approved in it goes into `DESIGN.md` when it is an identity decision, and into the brief when it is a beat.
 
 ### 4. The gate
 
@@ -503,6 +517,7 @@ Ask when the structure is a real decision, meaning any of these holds:
 - the new structure contradicts one the user already approved;
 - the structure departs from a reference the user supplied and `PRODUCT.md` or `DESIGN.md` records, in any of the things that reference was recorded as deciding;
 - the change replaces something the person already knows the product by: the launcher icon, the launch surface, the display name under the icon, or anything `DESIGN.md` names as signature;
+- a colour preview was made, since it exists to put the structure and its character in front of the owner;
 - it is the first structural task of the session, so the user sees once how this step draws.
 
 The last two are never skipped on the ground that the request implied them. A departure from a reference is shown as the frame beside the reference, and a replaced icon, launch surface, name or signature element as the current one beside the proposed one. Neither ships on an approval the agent gave itself, and a request that only said "improve" or "polish" did not approve a new icon.
@@ -524,7 +539,7 @@ An `approved` line is what makes a structure approved on disk rather than in a s
 
 ### 5. Hand off
 
-Say what the brief settled, which extra files its scope opened and which near misses it closed, which rows a new capability reopened, the lines `flow/explore.md` handed back, what the wireframe pass caught, that `npx trunative spec` passed, and whether the gate was asked or skipped and on what ground. Then run `flow/build.md`.
+Say what the brief settled, which extra files its scope opened and which near misses it closed, which rows a new capability reopened, the lines `flow/explore.md` handed back (the research included, with its sources), what the wireframe pass caught, whether a colour preview was made and shown, that `npx trunative spec` passed, and whether the gate was asked or skipped and on what ground. Then run `flow/build.md`.
 
 # flow/explore.md
 
@@ -559,6 +574,21 @@ That line is not a candidate yet. It is the thing the other candidates are measu
 Take the `context` block and the `user_goal` from the brief, and say in one line what they demand of the layout. A person standing, one hand busy, glancing for a few seconds, wants one large thing and an action under the thumb. A person seated, both hands free, working through a long session, can take density and a second level. A screen opened forty times a day wants its answer visible before any touch, and a screen opened once a year wants to explain itself.
 
 This line is input to every candidate. A candidate that ignores it is not unusual, it is unfinished.
+
+### Research, before any candidate
+
+Runs between steps 2 and 3 for a screen or a flow whose category is well known: a first run, a paywall, an empty state, a checkout, a settings screen, a permission ask, a review prompt. A category that many products have solved in public has an answer on the web that is better than the one remembered, and what is remembered is the cleaned-up version. A screen with no such category (the one odd screen of a product) skips this section and says so in one line.
+
+Search the web for how the leading products in the category do it, and for what the teardowns, case studies and published data say about what works. Read the pages and not only the result snippets. Then sort what was found by who wrote it:
+
+- **Primary**: the company's own writing or data about its own product, an engineering post, a conference talk, a published experiment, the platform's documentation.
+- **Secondary**: a vendor's blog, a teardown by someone who sells to the category, a roundup, a newsletter. These describe what a product does and are weaker on why it works.
+
+A figure is used only with its source named beside it. A percentage or a lift that arrives without one is dropped, however often it has been repeated.
+
+Write the `Research` line of step 6: what was found, which source is primary and which is secondary, what was borrowed and what was deliberately left. Borrowed means a relation, a step or a mechanism, never a sentence or a drawing. The findings go to the conventional candidate first, since they describe what the category already does, and the spatial and contextual candidates are still written from the brief alone, with the findings as what they have to depart from or improve on.
+
+When no web tool exists, the line says `none` and why, and the candidates are written from the category's own patterns in `references/` (`references/paywall-anatomy.md`, `references/design-grammars.md`, `references/wireframe-frame.md`). Never write a Research line that claims a search that did not run.
 
 ### 3. Generate three candidates, each from the brief alone
 
@@ -651,6 +681,7 @@ Write it into the response, and at the top of the wireframe inside an `<!-- expl
 ```text
 Default      top bar, filter chips, equal cards, pinned button
 Context      standing on a platform, one hand, a glance every minute or so
+Research     transit apps lead with the next departure; primary: the operator's own app-redesign post; secondary: two teardown pages; borrowed the single large figure, left the map
 Candidates   A "timetable" (conventional), B "departure board" (spatial), C "countdown" (contextual)
 Distance     A/B 5, A/C 4, B/C 3
 Default used no, it competed as A and lost
@@ -659,7 +690,7 @@ Lost         A reads as a schedule to study, C hides later departures behind a g
 Path         sub-agents, compared as pictures
 ```
 
-`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
+`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Research` is required in practice for a well known category and optional in the record, so a record without it still passes; when it is there it names at least one source after `primary:` or `secondary:`, or starts with `none` and gives the reason (`none, no web tool`, `none, no category`). `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
 
 Then return to `flow/spec.md` and draw the chosen candidate. The hierarchy in the brief is updated when the winner reordered it, since the brief is the contract and this step is allowed to change its mind.
 
@@ -824,6 +855,8 @@ An identity the build had to settle because `DESIGN.md` did not carry one is par
 Name the screen first, the same way build does, and derive the scope from the name. A build that named it wrong took the wrong files with it, and a review that inherits the build's list inherits the mistake. Where your pass reaches a file the build never opened, its rules are in scope all the same and every one of them is `unrun` until it is checked: a rule nobody looked at is not a rule that passed.
 
 A screen brief at `.trunative/screens/<name>.md` does not change that. Its `scope` is what the spec step decided and what the rubric was generated from, and it may widen your scope and never shrink it. Where your own pass reaches a file the brief left out, grade it and report the difference as drift.
+
+A screen that asks the person to choose or answer is read twice. Once as the code says it, and once as the person would meet it: only the frame in front of them, nothing remembered from earlier, nothing hidden, trying to answer. A question that cannot be answered from what the screen shows fails `learn-answerable`, and `heuristics/learning.md` is in scope for that screen even when it is not a lesson. This reading is the only check that finds it, because the code, the layout and the copy can each be right.
 
 A play surface in a game, the screen where the game itself runs under a HUD, is graded with the review profile `heuristics/game.md` states: that file says which families close on a play surface and why, so the rows it closes are `n/a` with its reason rather than a hundred rows argued one at a time. Menus, settings, shops and result screens in the same game are ordinary screens and get the ordinary scope.
 
@@ -3055,7 +3088,7 @@ Generated screens fail here in one direction. Every rule about parts gets met, a
 
 Searching for the arrangement is a procedure, and it lives in `flow/explore.md`. The relations an arrangement is made of are in `references/design-grammars.md`. What follows is what review holds the result to. Spacing and grouping are `layout-grouping`, the first screenful is `layout-fold`, and an identity that would fit any product in its category is `color-derived`, `type-face` and `layout-shape`.
 
-Rules in this file, in order: `comp-chosen`, `comp-distance`, `comp-context`, `comp-distinct`, `comp-repeat`.
+Rules in this file, in order: `comp-chosen`, `comp-distance`, `comp-context`, `comp-distinct`, `comp-own-thing`, `comp-repeat`.
 
 ### `comp-chosen` A composition is chosen between alternatives, never arrived at [P2]
 
@@ -3100,6 +3133,18 @@ Distinctive never outranks usable. A relation that breaks `touch-reach`, `nav-ba
 
 Nor does it outrank the user. An arrangement the user supplied, as a mockup or as a screen to follow, answers these questions by having been chosen by the person who owns the product, and leaving it to score better here replaces their decision with the grader's.
 
+### `comp-own-thing` Personality is more than the palette [P2]
+
+A flow that holds the same structure as the category and differs only in its colours and its type is the category's flow in a different coat, and a person who has used three of them sees it at once. This is the failure `comp-distinct` names, seen from the other end: the grey-block test passes trivially when nothing was ever there to remove, and colour is the cheapest thing to add afterwards.
+
+Cover the palette and the typeface. What is left that is only this product's? At least one of these has to be:
+
+- a named character who speaks and reacts, rather than a mark that sits in a corner (`onboard-guide`);
+- an object from the product itself, used as the control, the progress or the container, so the product's own thing is what the person touches;
+- a motion that belongs to the product's own action, one the person causes and that would make no sense in another product (`motion-job`).
+
+A flow whose only personality is the palette fails, however good the palette is. The rule asks for a property of the flow and not for a decoration, so a mascot placed on an unchanged template does not meet it: the character has to be the one speaking, the object the one being used, the motion the one answering the person's action.
+
 ### `comp-repeat` Screens of one product are related, not identical [P3]
 
 A product's screens should be recognisable as siblings: the same grid, the same type roles, the same way of grouping. They should not be one template with the content swapped. When the list, the detail, the profile and the summary are all a bar over equal cards, the arrangement has stopped saying what kind of screen this is, and the person reads the title to find out where they are.
@@ -3118,6 +3163,7 @@ Review answers each of these against the code, pointing at the line:
 - The candidates on record differ from each other on at least three of the nine relations, and none differs only in spacing, radius, type size, wording, colour or component size. `comp-distance`
 - The dominant element, the position of the primary action and the density follow from the brief's context block, and the arrangement would have to change if that block said something else. `comp-context`
 - Reduced to grey blocks the arrangement still says what the product does, through one deliberate relation, while navigation, back and system gestures stay conventional, or the arrangement is the one the user supplied. `comp-distinct`
+- With the palette and typeface covered, the flow still has a named character that speaks and reacts, an object from the product used as a control, or a motion tied to the product's own action. `comp-own-thing`
 - The arrangement differs from the project's other approved screens wherever the job differs, and where it repeats, the shared job is named. `comp-repeat`
 
 ### Reaches
@@ -3125,7 +3171,9 @@ Review answers each of these against the code, pointing at the line:
 - `heuristics/accessibility.md`: `a11y-gesture`
 - `heuristics/colors.md`: `color-derived`
 - `heuristics/layout.md`: `layout-grouping`, `layout-fold`, `layout-shape`
+- `heuristics/motion.md`: `motion-job`
 - `heuristics/navigation.md`: `nav-back`
+- `heuristics/onboarding.md`: `onboard-guide`
 - `heuristics/touch.md`: `touch-reach`
 - `heuristics/typography.md`: `type-face`
 
@@ -3137,7 +3185,7 @@ Most of what an app says, it says in fewer than ten words, to someone reading at
 
 This file owns wording. Whether a message exists at all belongs to the file that owns the surface it lands on. Everything here is a string in the catalogue rather than a literal in a component (`l10n-strings`), which is also what makes most of these rules searchable.
 
-Rules in this file, in order: `copy-budget`, `copy-first-word`, `copy-voice`, `copy-tells`, `copy-error`, `copy-jargon`, `copy-terms`, `copy-case`, `copy-absence`, `copy-sample-data`, `copy-numbers`, `copy-claims`, `copy-rationale`.
+Rules in this file, in order: `copy-budget`, `copy-first-word`, `copy-voice`, `copy-tells`, `copy-error`, `copy-jargon`, `copy-term-first`, `copy-plain`, `copy-on-screen`, `copy-homonym`, `copy-terms`, `copy-case`, `copy-absence`, `copy-sample-data`, `copy-numbers`, `copy-claims`, `copy-rationale`.
 
 ### `copy-budget` Decide the count before writing the sentence
 
@@ -3168,7 +3216,7 @@ A list row, a settings label, a section header and a notification line are all r
 - A control that names a thing is a noun: Notifications, not Notify me. Keep sentences for where the app is genuinely speaking to the reader.
 - Active voice, present tense, and the subject of a failure is the thing that failed. "Messages did not load" beats "We had trouble loading your messages". We and our stand for the company or they come out, and in an error they stand for nobody.
 - Cut please, sorry, oops, uh-oh and the exclamation mark. An alert about money, access or data owns the whole screen while it stands there, so the reader has nothing else to look at and the performance is all that is on offer.
-- No idioms and no colloquialisms. An idiom is the first thing to break in translation and the last thing to land for anyone reading a second language.
+- No idioms and no colloquialisms. An idiom is the first thing to break in translation and the last thing to land for anyone reading a second language, and slang from the product's own field is one for everybody who has not used the field (`copy-plain`).
 - Humour is weighed rather than banned, and it costs more than it looks: it travels badly between cultures and lands on a stranger reading one line off a locked screen. Keep it out of errors, permission asks, money and destructive confirmations entirely.
 - No gendered reference the sentence does not need. Write the plural or the role, because a language that inflects for gender has to resolve one the source string invented for no reason. A disability never stands in for a fault or a weakness.
 
@@ -3203,12 +3251,48 @@ All of this is greppable in the string catalogue, which is why it is a rule rath
 - Vocabulary carried in from the code that nobody wants on a screen: blacklist, whitelist, kill, sanity check, master and slave, dummy. Every one has a plain replacement that is also shorter.
 - An acronym stays only where the audience in `PRODUCT.md` already uses it. Anything else is spelled out at its first appearance on that surface, because the phone offers nowhere to look it up.
 
+### `copy-term-first` A word from the product's field is explained in the message that first uses it
+
+`copy-jargon` removes the codebase's words and `learn-define` covers the vocabulary of a lesson. This rule covers the third group: the words of the field the product works in (a lens's aperture, a loan's principal, a recipe's fold), which the people who built the app stopped hearing as specialist long ago and a newcomer has never heard at all.
+
+- Read each message as someone who has never used the field. A domain word in it needs its meaning in the same message, in a clause or a few words after it, and not on another screen, behind a tap or in a glossary.
+- The explanation comes first or in the same breath. A message that uses the word and explains it two messages later has lost the reader at the word.
+- Once explained, the word is used the same way everywhere (`copy-terms`). A first run is the place most owed, since everything in it is read by someone who has not yet learned anything.
+- Where the audience in `PRODUCT.md` is the field's own practitioners, the word needs no explanation, and the brief or `STACK.md` says so.
+
+### `copy-plain` One idea per message, two short sentences at most, and the verb first when it asks
+
+Under `copy-budget` a string is short. This rule is about what fits in it: a message that carries two ideas is read for one and the other is lost.
+
+- One idea per message. A second idea is a second message, shown after the reader has acted on the first.
+- At most two short sentences, and the second one carries a fact the first did not.
+- A message that asks the reader to do something starts with the verb: "Pick two topics", not "Now it is time for you to pick two topics". What happens after the action goes after it.
+- No idiom, pun or joke that needs the field or the language to be understood (`copy-voice`). A line that works only if the reader already knows the field's slang is a line for the people who did not need it.
+
+### `copy-on-screen` A line about what is on the screen names what is on the screen
+
+A message that refers to something shown ("Tap the highlighted card", "Your plan is below") is a pointer, and a pointer that does not match what is drawn sends the reader looking for something that is not there.
+
+- Name the object the way the screen shows it: its label, its shape, its place. "The round button at the bottom" is read against a screen with a round button at the bottom.
+- The line describes the state the screen is in at that moment. Text written for the screen before it, or for the one after, reads as a mistake.
+- Where a line points at an element, the element exists, is visible without scrolling and is not covered by the message itself.
+- Review reads each such line next to the frame it appears on, never from the string catalogue alone.
+
+### `copy-homonym` A word with an everyday meaning and a field meaning is never used for the everyday one
+
+Some words mean one thing in the field and another everywhere else. A photo editor's highlights are the bright areas of a picture, and "Your highlights from May" is a different thing under the same word. A newcomer reads the everyday sense first, an experienced reader the field's, and a screen that uses both makes the word wrong for one of them.
+
+- List the product's field words that also have an everyday meaning, in `STACK.md` beside the one-name list of `copy-terms`.
+- Each one is used only for the field meaning. The everyday meaning gets another word.
+- A word that has to be used for both gets explained at its first use in each sense (`copy-term-first`).
+
 ### `copy-terms` One name per thing, and it is the reader's name for it
 
 The same object gets named in a tab, a screen title, a notification and a confirmation, and no two of those are ever on screen together. The drift is invisible to whoever writes it and obvious to whoever uses the app.
 
 - One term per concept, written into `STACK.md` with the words it replaces listed beside it so review can search for them. What is archived on one screen is not hidden on the next.
 - The term is what the reader calls the thing, not the column it is stored in.
+- A second word for the same thing, chosen for variety, is a second thing to the reader. The same word names the same thing in every message of the product, the first run included.
 - Gesture verbs come from the device: tap, touch and hold, swipe, drag. Never click, and never tap on.
 - A confirmation repeats the verb of the control that raised it, so the reader is not matching two words to one action.
 - The accessible name agrees with the visible label (`a11y-alt-input`).
@@ -3260,6 +3344,7 @@ The failure is quiet and it compounds. The constant changes, the string does not
 What it looks like in a real codebase: the same quantity living as a literal inside the screen's text, as a constant in the view model, and as a different constant in the layer that actually computes it. Three values, all reachable, none agreeing, and the one the user reads is the one nobody owns.
 
 - The figure comes from the same constant the behaviour uses, interpolated into the string, so a change moves both together. Pluralisation still goes through `l10n-plurals`.
+- Every number shown comes from the product's own rules, never from a string. That includes the numbers in instructions and in first-run lines: how many items to pick, how many steps are left, how much a reward is worth.
 - Where it genuinely cannot be derived, it lives in one named place that the domain code also reads, never inline in a component.
 - A cap the product enforces is stated as the cap, not as the theoretical maximum. Advertising a ceiling that a limit elsewhere prevents anyone from reaching is a false claim, and it is the version that reaches a store reviewer.
 - Store listing text, screenshots and onboarding repeat these figures. When one changes, they are part of the change.
@@ -3286,12 +3371,16 @@ Review answers each of these against the code, pointing at the string:
 - 0 em dashes and 0 en dashes in the string catalogue, 0 sales vocabulary anywhere in the interface, 0 chat leftovers, and no label above a headline or caption under a button that carries no fact. `copy-tells`
 - Every string reporting a failed operation carries all 3 answers, the distinct failure sentences match the distinct moves rather than the 4 classes, and 0 of them lead with a code, blame the reader or spell out a settings path. `copy-error`
 - 0 mechanism words, exception names or HTTP numbers in the string catalogue, sync, cache and queue only where the reader uses the word too, and every acronym either known to the audience or spelled out once. `copy-jargon`
-- 1 term per concept across the catalogue, listed in `STACK.md`, with 0 uses of "click" and 0 confirmations whose verb differs from the control that raised them. `copy-terms`
+- 0 field words reach a reader without their meaning in the same message, unless `PRODUCT.md` says the audience already uses them. `copy-term-first`
+- 0 messages carry two ideas or more than 2 sentences, every message that asks for an action opens with its verb, and 0 idioms, puns or field slang appear. `copy-plain`
+- Every line that points at something on the screen names it as drawn, describes the state shown at that moment, and points at an element that is visible and uncovered. `copy-on-screen`
+- 0 field words that also have an everyday meaning are used for the everyday one, and those that must carry both are listed in `STACK.md` and explained in each sense. `copy-homonym`
+- 1 term per concept across the catalogue, listed in `STACK.md`, with 0 second words used for variety, 0 uses of "click" and 0 confirmations whose verb differs from the control that raised them. `copy-terms`
 - 1 case style per element type across every screen, the 4 iOS-fixed cases correct, whether the theme uppercases the label answered before the authored string is trusted (on Android Views that is `android:textAllCaps`), and 0 strings longer than a short label authored in capitals. `copy-case`
 - Field hints show a format, each line standing in for missing content names its cause and the 2 empties with a next move end on the verb of the control that takes it, and 0 waiting lines claim unmeasured progress. `copy-absence`
 - Every string and figure belongs to the product's domain, the screen shows at least one concrete value a reader would recognise, and the figures on it reconcile with each other. `copy-sample-data`
 - Numbers are numerals, destructive strings state the exact count and object, and formatting and plurals come from the locale. `copy-numbers`
-- Every figure that describes what the product delivers is interpolated from the constant the behaviour uses, or lives in one named place the domain also reads, and no advertised ceiling is unreachable because of a limit elsewhere; every rating, count and ranking about the product is read from its source, with the ranker named; every quoted review is a real one with its source, and an award wreath names the award and the year. `copy-claims`
+- Every figure shown, instructions and first-run lines included, comes from the product's own rules and never from a typed string, and every figure that describes what the product delivers is interpolated from the constant the behaviour uses, or lives in one named place the domain also reads, and no advertised ceiling is unreachable because of a limit elsewhere; every rating, count and ranking about the product is read from its source, with the ranker named; every quoted review is a real one with its source, and an award wreath names the award and the year. `copy-claims`
 - Every usage description is 1 sentence-case sentence ending in a full stop, the control that opens the system dialog reads Continue or Next, and any data disclosure says why, what and how before the dialog with nothing unrelated bundled into it. `copy-rationale`
 
 Read the strings in the running app, not in the catalogue. Terminology drift only shows up when the screens are walked in the order the user walks them, and a string that is correct in the file can still be the wrong length once the device's text size is applied to it.
@@ -3304,6 +3393,7 @@ Read the strings in the running app, not in the catalogue. Terminology drift onl
 - `heuristics/feedback.md`: `fb-place`, `fb-confirm-test`
 - `heuristics/forms.md`: `form-error`, `form-label`
 - `heuristics/icons-and-imagery.md`: `icon-character`, `icon-stand-in`
+- `heuristics/learning.md`: `learn-define`
 - `heuristics/lists.md`: `list-end`
 - `heuristics/localization.md`: `l10n-strings`, `l10n-expansion`, `l10n-format`, `l10n-plurals`
 - `heuristics/navigation.md`: `nav-location`
@@ -4880,7 +4970,7 @@ Lessons, quizzes, drills, flashcards, and any tutorial that tests what it taught
 
 The audience comes from `PRODUCT.md`, and every rule below is read against it. A term a professional uses daily is jargon to a beginner, and a drill paced for a child insults an adult.
 
-Rules in this file, in order: `learn-teach-first`, `learn-define`, `learn-feedback`, `learn-repeat`, `learn-stakes`, `learn-commit`, `learn-no-score-yet`, `learn-progress`.
+Rules in this file, in order: `learn-teach-first`, `learn-define`, `learn-feedback`, `learn-repeat`, `learn-stakes`, `learn-commit`, `learn-answerable`, `learn-both-ends`, `learn-no-score-yet`, `learn-progress`.
 
 ### `learn-teach-first` Nothing is tested before it was taught [P1]
 
@@ -4931,6 +5021,23 @@ A single-choice question with a separate Next button asks for two taps to say on
 - Back moves to the previous step with its answer kept, and changing an answer that was already marked does not re-score silently (`form-steps`).
 - Slides that teach do not advance on a timer the person did not start (`motion-autoplay`).
 
+### `learn-answerable` A question can be answered from what the screen shows [P1]
+
+A question that depends on something the person cannot see measures nothing, and it teaches that the product is arbitrary. It also survives every other check, because the layout is clean and the words are right.
+
+- Any screen that asks the person to choose or to answer shows everything needed to answer it, at the moment it asks. Nothing hidden is required: not an item that is covered, collapsed, scrolled out of view, shown a screen earlier or only remembered from a previous step.
+- Where the answer depends on an earlier step, the earlier fact is on this screen again, in a line or a small picture.
+- Review reads each question as the person would, with only the screen in front of it, and tries to answer. A question that cannot be answered from the frame fails here, whatever the brief says, and the wireframe is read the same way before any code is written.
+
+### `learn-both-ends` An interaction that can end two ways draws both endings
+
+Right and wrong, accepted and refused: the happy ending is drawn because it is the one the author imagined, and the other one is left to code, where it becomes a red flash and a retry.
+
+- Every interaction with two possible outcomes gets a frame for each in the wireframe (`flow/spec.md`), and a state for each in the brief.
+- The wrong ending says why it was wrong, in a line that points at the evidence (`learn-feedback`), and what happens next: the person tries again, sees the answer, or the item comes back later (`learn-repeat`).
+- The first mistake in a first run costs nothing real and says so (`onboard-forgive`). Outside a first run the cost matches what is at stake (`learn-stakes`).
+- A screen that can only be answered one way, with no ending to a wrong choice, is saying that the choice does not matter, and it is a question to drop (`onboard-questions`).
+
 ### `learn-no-score-yet` Accuracy and progress show nothing before the first answer [pass or fail]
 
 "Accuracy 0%" on a lesson nobody has started tells the person they failed something they never tried. Before the first answer there is no accuracy, which is a different value from zero (`data-empty-null-zero`).
@@ -4956,6 +5063,8 @@ Review answers each of these against the code, pointing at the line:
 - A missed item is announced as returning, and is marked as a review when it does. `learn-repeat`
 - Practice shows a wrong answer without the error emphasis, and anything that counts says so before it starts. `learn-stakes`
 - A single-choice practice step commits on tap, multi-part answers keep a check control, and back keeps earlier answers. `learn-commit`
+- Every question can be answered from its own screen with nothing hidden, covered or remembered required, checked by reading it as the person would. `learn-answerable`
+- Every interaction that can end two ways has a frame and a state for each ending, the wrong one saying why and what happens next, and a first mistake in a first run costs nothing real. `learn-both-ends`
 - No accuracy, streak or percentage is shown before the first answer. `learn-no-score-yet`
 - The step and answers inside a lesson are saved at every step and survive process death, and Continue resumes at the saved step or is relabelled. `learn-progress`
 
@@ -4969,6 +5078,7 @@ One of these is settled only on a device. Answer two steps of a lesson, kill the
 - `heuristics/feedback.md`: `fb-duration`
 - `heuristics/forms.md`: `form-steps`
 - `heuristics/motion.md`: `motion-autoplay`
+- `heuristics/onboarding.md`: `onboard-forgive`, `onboard-questions`
 - `heuristics/states.md`: `state-error`, `state-interrupt`
 
 # heuristics/lists.md
@@ -6371,7 +6481,7 @@ So the first run is designed as a sequence and measured as one: what the system 
 
 The shape of a permission request is `perm-rationale`. The screen a new account lands on is `state-empty`. The surface the system draws before any of this runs is `heuristics/splashscreen.md`.
 
-Rules in this file, in order: `onboard-splash`, `onboard-screens`, `onboard-promise`, `onboard-step`, `onboard-branch`, `onboard-questions`, `onboard-reply`, `onboard-tone`, `onboard-own`, `onboard-in-place`, `onboard-defer`, `onboard-ask-order`, `onboard-look-first`, `onboard-account`, `onboard-first-action`, `onboard-connect`, `onboard-resume`.
+Rules in this file, in order: `onboard-splash`, `onboard-screens`, `onboard-promise`, `onboard-step`, `onboard-branch`, `onboard-questions`, `onboard-reply`, `onboard-guide`, `onboard-play-first`, `onboard-commit`, `onboard-reward`, `onboard-forgive`, `onboard-tone`, `onboard-own`, `onboard-in-place`, `onboard-defer`, `onboard-ask-order`, `onboard-look-first`, `onboard-account`, `onboard-first-action`, `onboard-connect`, `onboard-resume`.
 
 ### `onboard-splash` A branded moment goes inside the app, never in front of it
 
@@ -6435,7 +6545,8 @@ A first run is linear when every person needs the same next step, which is true 
 
 A first-run question is a step paid for with a decision, on a device where leaving is a home swipe. It is worth that only when the answer changes something the person will see. The mechanics of the choice, its limit and its running count, are `form-choice`, and back moving one step is `form-steps`. This rule owns whether the question is there at all.
 
-- Every answer is used where the person can see it, before the flow ends or on the first real screen: the plan it shaped, the content it filtered, the name the next headline greets with. An answer kept only for analytics, or not kept at all, makes the question a test of patience, and the question goes.
+- Every answer is used where the person can see it, before the flow ends or on the first real screen: the plan it shaped, the content it filtered, the name the next headline greets with. An answer kept only for analytics, or not kept at all, makes the question a test of patience, and the question goes. A question whose answer changes nothing visible is personalization in name only, and it is dropped.
+- A question can be answered from the screen that asks it, with nothing hidden or remembered (`learn-answerable`).
 - The answer comes back on the next screen. Showing the chosen goal on the plan, or the name in the heading, is what tells the person that answering did something.
 - Each question carries one line under it saying what the answer changes ("So the plan fits the weeks you have", "So the lessons use your own currency"). A question with no such line to write is the one that only feeds analytics.
 - Where an answer changes how something looks or sounds, a tone of voice, a text size, a theme, a pace, the question's own screen shows a sample that changes with it, so the choice is made by seeing the result rather than by guessing at a label.
@@ -6455,6 +6566,51 @@ A questionnaire that only ticks a box is a form, and a form is what people aband
 - Where the product has a character, the character delivers the reply, in the pose the brief gives it for that answer (`icon-art-set`): it speaks the question, reacts to the choice and holds still until the next one. Its motion is the acknowledgement `motion-job` names, and the reaction is one beat, not a loop.
 - A reply may tell the person how many others gave the same answer, and only from the product's own counts, under `copy-claims`. A share of people that nobody measured is the fabricated proof `flow/dark-ux.md` refuses to build.
 - The reply never delays the next step. It arrives with the selection, and the button is live while it plays (`motion-blocks`).
+
+### `onboard-guide` A game or a learning product opens with a named guide who speaks
+
+A row of slides explains a product, and a someone talking to the person makes it a place. For a game or a learning product, where the person is going to be taught or entertained for weeks, the first run is the first meeting with whoever does that.
+
+- The guide has a name, a face and a voice from the first screen, and it is the one the product uses afterwards (`icon-character`, `onboard-promise`).
+- It speaks in short lines, one idea each (`copy-plain`), in the first person only inside its own bubble (`copy-voice`).
+- It reacts to what the person does: a tap, a right answer, a miss, a pause. A guide that says the same line whatever happened is a caption with a face.
+- It is not required where the product is a utility. There the plainest voice and the fewest steps are the character (`onboard-tone`).
+
+### `onboard-play-first` The product plays before anything is asked, and the first win comes in seconds
+
+A person who has been asked six things and shown three panels has done work for a product they have not tried. Playing is the strongest explanation a product has.
+
+- The first thing on the first screen is the product doing its job, playable or usable, and the questions come after, once the person has something to answer about (`onboard-promise`).
+- The first win arrives in seconds, not after a setup: one correct answer, one finished item, one thing made (`onboard-first-action`). The first step is easy enough that a win is the likely outcome.
+- Nothing the product asks stands in front of that first win, no account, no level, no commitment, no permission (`onboard-defer`, `onboard-look-first`).
+
+### `onboard-commit` A commitment step exists only if the product can honour it
+
+A daily goal, a reminder time, a streak target, a schedule: each is a promise the person makes to the product, and the product makes one back.
+
+- The step appears only when the product acts on it: the reminder is sent at that time, the goal drives what is shown each day, the schedule changes what is offered (`onboard-questions`).
+- What the product will do with the answer is said on the step, in one line, in the person's terms.
+- The reminder time is the one first-run moment where the system prompt for notifications follows directly (`onboard-ask-order`).
+- A commitment the product cannot keep, or keeps only silently, is dropped. A person who set a goal and sees nothing happen about it learns that the app does not listen.
+
+### `onboard-reward` A reward in the first run is real, granted once, and carried into the product
+
+A first-run reward is the first thing the product gives, and everything after it is judged by whether it was true.
+
+- It is real: it exists in the product afterwards, as a balance, an item, a level, with the same value shown there (`copy-claims`).
+- It is granted once. Repeating the flow, signing in again or reinstalling does not grant it again.
+- It is carried into the product: the first screen after the flow shows it, in its place, and the person can use it (`onboard-first-action`).
+- Skipping the flow grants nothing, and says nothing about what was missed. A reward that is lost by skipping is a toll and not a gift, and one that is granted anyway makes the flow's questions meaningless.
+- Before an account exists, it is marked as not yet kept (`onboard-look-first`).
+
+### `onboard-forgive` The first mistake is forgiven, and the product says so
+
+A person who fails in the first minute and is made to feel it will not come back to fail a second time.
+
+- The first wrong answer, missed target or refused input in a first run costs nothing real: no life, no streak, no score, no lock (`learn-stakes`).
+- The product says it costs nothing, in the same line that says what happened and what to do next (`learn-both-ends`).
+- The second attempt is easier than the first (`onboard-branch`).
+- After the first run, what a mistake costs is what the product's rules say, and that is said before it starts (`learn-stakes`).
 
 ### `onboard-tone` The first run is the product's promise in miniature, at the product's own pace
 
@@ -6533,6 +6689,7 @@ Run it on a device from a clean install and count the taps between the icon and 
 - The closing screen shows what now exists: the thing they made, the plan their answers built, the first mark on the record. Where questions came before it, each part of what it shows names the answer it came from. A screen that only announces readiness, a heading and a button over artwork, has nothing to close on, and it counts as one of the panels that explain.
 - Where the product may not serve this person at all, an address outside coverage, an unsupported device or region, that is checked first, and a no lands on something useful, a waitlist with what happens next, rather than at the end of a flow they finished for nothing.
 - Where the law puts a gate in front of that, identity or age verification, the gate is named as one and designed as one: it says how long it takes and that it can be finished later from the same step. It is not onboarding to be trimmed, and it is the one thing `onboard-defer` cannot defer.
+- The flow ends on the product itself: the home screen, with the next action pointed at. Never on a "done" screen between the last step and the product.
 - A first run that completes into a blank home screen has failed with a perfect completion rate. That landing screen is the first-use empty from `state-empty`.
 - Something created during setup, an account pot, a project, a group, opens on its own page when it is made, with its next setup steps listed there, rather than leaving the person on a home screen to find it.
 
@@ -6564,8 +6721,13 @@ Review answers each of these against the code, pointing at the line:
 - The first screen names the outcome the person installed for, every later step ties back to it in one line (questions by what they change, the plan by the answers it used, the offer by repeating the outcome with them), the order runs promise, questions, plan, first step, a one-tap product action opens the flow as its first screen, and one world and at most one character carry the whole flow. `onboard-promise`
 - Every step has one picture taking about half the screen that is the product's object or the character rather than an icon in a shape or a text card, a headline of two lines at most as the largest type, at most one supporting line, one action in the same place, consecutive pictures that differ in composition and each show their own step's answer, the assembled object appearing once on the plan step, the same ground on every step, and nothing else that does not carry a fact for that step. `onboard-step`
 - The brief maps every first-run answer to its destination; a wrong answer on a tried mechanic has its own path with a second, easier try; answers that settle a later question remove it; the ending differs by answers and says the person's case back; an account path sits on the first step; an unserved case is answered where it is detected; and the longest branch stays inside `onboard-screens` with progress measured on the branch taken. `onboard-branch`
-- Every first-run question has an answer used visibly before the flow ends or on the first real screen, a line under it saying what the answer changes, a level asked through samples of the content rather than labels, one question per screen, each one passable, a live sample wherever the answer changes how something looks or sounds, sensitive answers asked under a line on where they are kept, and the keyboard used only for the product's own action or the name. `onboard-questions`
+- Every first-run question has an answer used visibly before the flow ends or on the first real screen, a line under it saying what the answer changes, a level asked through samples of the content rather than labels, a question answerable from its own screen, no question whose answer changes nothing visible, one question per screen, each one passable, a live sample wherever the answer changes how something looks or sounds, sensitive answers asked under a line on where they are kept, and the keyboard used only for the product's own action or the name. `onboard-questions`
 - Every first-run answer is met by a reply that uses it, a quantity answered is converted into one large figure with its working in a line, delivered by the character where there is one in a single reaction beat, any count of others who answered alike comes from the product's own data, and the next step is never held for the reply. `onboard-reply`
+- A game or learning product opens with a named guide with a face and a voice, speaking in short single-idea lines and reacting to what the person does, and a utility needs none. `onboard-guide`
+- The first screen is the product doing its job before anything is asked, the first win arrives in seconds, and no account, level, commitment or permission stands in front of it. `onboard-play-first`
+- A goal, reminder or schedule step exists only where the product acts on the answer, says what it will do with it in one line, and is absent where it cannot. `onboard-commit`
+- A first-run reward exists in the product with the same value, is granted once, is shown on the first screen after the flow, is not granted or announced as missed by skipping, and is marked not yet kept before an account. `onboard-reward`
+- The first mistake in a first run costs nothing real and says so, with what happened and what to do next, and the second attempt is easier. `onboard-forgive`
 - The first run's pace, voice and motion match what `PRODUCT.md` says the product is: a habit, game, companion or calm product carries its character and its first celebration into the flow, a utility keeps to the fewest steps, and anything the product does daily appears in it as day one. `onboard-tone`
 - Swapping the product's nouns for a neighbouring product's breaks at least the first action and the way questions are asked, which come from the product's own medium where it has one, any borrowed proof, projection or pledge is made of the product's material, and the explore record names the category sequence as the default. `onboard-own`
 - Teaching happens at the control it applies to, one tip at a time, dismissible, never blocking, and nothing explains the phone. `onboard-in-place`
@@ -6573,7 +6735,7 @@ Review answers each of these against the code, pointing at the line:
 - Zero system permission dialogs before the first real screen, or exactly one for a resource the app cannot function without, behind a single-button explanation screen, with a refusal reaching the reduced app; a notification prompt appears in the first run only directly after the person chose a reminder's time or days. `onboard-ask-order`
 - The app can be used before an account exists, the sign-in attaches to the feature that needs it, work made beforehand survives it, anything earned beforehand is marked as not yet kept and named as what the account keeps, the screen says why and asks for each field by what it delivers, a first screen offering sign-in also offers the way in without an account at equal reach, and no email verification sits before the first use. `onboard-look-first`
 - Account deletion and social disconnection are both reachable in the app, any social login has an equivalent beside it or falls under a named exemption, credentials go through the platform's own UI, a new device restores the session, and only required data is collected at creation. `onboard-account`
-- The first run ends on the product's own action rather than a blank screen, the person leaves with something chosen, named or dated by them, the closing screen shows what now exists rather than only announcing readiness and ties each part to the answer it came from, a sample sits beside any input the person may not have, eligibility is checked first with a useful answer to no, any legal gate is named as one, and an item created during setup opens on its own page with its next steps. `onboard-first-action`
+- The first run ends on the product's own action, on the home screen with the next action pointed at and never on a done screen, rather than a blank screen, the person leaves with something chosen, named or dated by them, the closing screen shows what now exists rather than only announcing readiness and ties each part to the answer it came from, a sample sits beside any input the person may not have, eligibility is checked first with a useful answer to no, any legal gate is named as one, and an item created during setup opens on its own page with its next steps. `onboard-first-action`
 - A connect, pair or import step shows the physical action and every hardware variant or asks which one first, offers an exit for someone without it, shows progress on the object and the person's own items arriving, names on success what now works with the action that uses it, and names the specific fix on failure. `onboard-connect`
 - The step is persisted as it completes and the done flag is read before the first draw, so a process kill resumes the step and a second launch shows nothing. `onboard-resume`
 
@@ -6582,10 +6744,11 @@ Review answers each of these against the code, pointing at the line:
 ### Reaches
 
 - `heuristics/colors.md`: `color-contrast`
-- `heuristics/copy.md`: `copy-claims`, `copy-budget`, `copy-rationale`
+- `heuristics/copy.md`: `copy-claims`, `copy-budget`, `copy-plain`, `copy-voice`, `copy-rationale`
 - `heuristics/feedback.md`: `fb-completion`
 - `heuristics/forms.md`: `form-steps`, `form-choice`, `form-autofill`, `form-persist`
-- `heuristics/icons-and-imagery.md`: `icon-art-set`, `icon-depicts`
+- `heuristics/icons-and-imagery.md`: `icon-art-set`, `icon-depicts`, `icon-character`
+- `heuristics/learning.md`: `learn-answerable`, `learn-stakes`, `learn-both-ends`
 - `heuristics/motion.md`: `motion-blocks`, `motion-job`
 - `heuristics/navigation.md`: `nav-restore`, `nav-deeplink`
 - `heuristics/permissions.md`: `perm-rationale`, `perm-purpose-string`, `perm-notify-ask`, `perm-no-coercion`
@@ -7965,6 +8128,8 @@ For any screen that loads, sends or stores anything, write the line it shows in 
 
 A screen that cannot enter a state answers it as not applicable and says which: no network call means no offline and no stale, a single indivisible payload means no partial, no protected capability means no permission state. A screen driving a camera, microphone, location, motion sensor or radio owes the five further states in `sense-states` on top of these. Every state the screen can reach is owed its line, and "not applicable" is a claim a reviewer can check, while a blank is not.
 
+The six are the states of the screen. An interaction that can end two ways, an answer right or wrong, a request accepted or refused, owes a state for each ending on top of them, and the wrong one says why and what happens next (`learn-both-ends`). A question asked on a screen is answerable from that screen (`learn-answerable`).
+
 Half of the six are conditions the device imposes rather than paths the user chooses, which is why they never show up while writing the happy path and always show up in a hand. A state discovered afterwards arrives as a branch bolted onto a layout built for one case, and it shows.
 
 ### `state-loading` A placeholder in the shape of the content, never a spinner over it
@@ -8081,6 +8246,7 @@ Review answers each of these against the code, pointing at the line:
 - `heuristics/copy.md`: `copy-error`, `copy-jargon`
 - `heuristics/feedback.md`: `fb-reach`
 - `heuristics/forms.md`: `form-persist`
+- `heuristics/learning.md`: `learn-both-ends`, `learn-answerable`
 - `heuristics/lists.md`: `list-virtualise`, `list-end`, `list-refresh`
 - `heuristics/navigation.md`: `nav-restore`
 - `heuristics/permissions.md`: `perm-rationale`, `perm-answers`

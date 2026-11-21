@@ -30,6 +30,21 @@ Take the `context` block and the `user_goal` from the brief, and say in one line
 
 This line is input to every candidate. A candidate that ignores it is not unusual, it is unfinished.
 
+## Research, before any candidate
+
+Runs between steps 2 and 3 for a screen or a flow whose category is well known: a first run, a paywall, an empty state, a checkout, a settings screen, a permission ask, a review prompt. A category that many products have solved in public has an answer on the web that is better than the one remembered, and what is remembered is the cleaned-up version. A screen with no such category (the one odd screen of a product) skips this section and says so in one line.
+
+Search the web for how the leading products in the category do it, and for what the teardowns, case studies and published data say about what works. Read the pages and not only the result snippets. Then sort what was found by who wrote it:
+
+- **Primary**: the company's own writing or data about its own product, an engineering post, a conference talk, a published experiment, the platform's documentation.
+- **Secondary**: a vendor's blog, a teardown by someone who sells to the category, a roundup, a newsletter. These describe what a product does and are weaker on why it works.
+
+A figure is used only with its source named beside it. A percentage or a lift that arrives without one is dropped, however often it has been repeated.
+
+Write the `Research` line of step 6: what was found, which source is primary and which is secondary, what was borrowed and what was deliberately left. Borrowed means a relation, a step or a mechanism, never a sentence or a drawing. The findings go to the conventional candidate first, since they describe what the category already does, and the spatial and contextual candidates are still written from the brief alone, with the findings as what they have to depart from or improve on.
+
+When no web tool exists, the line says `none` and why, and the candidates are written from the category's own patterns in `references/` (`references/paywall-anatomy.md`, `references/design-grammars.md`, `references/wireframe-frame.md`). Never write a Research line that claims a search that did not run.
+
 ## 3. Generate three candidates, each from the brief alone
 
 Each candidate is written through one lens. The lenses are what makes the three differ in kind instead of in degree:
@@ -121,6 +136,7 @@ Write it into the response, and at the top of the wireframe inside an `<!-- expl
 ```text
 Default      top bar, filter chips, equal cards, pinned button
 Context      standing on a platform, one hand, a glance every minute or so
+Research     transit apps lead with the next departure; primary: the operator's own app-redesign post; secondary: two teardown pages; borrowed the single large figure, left the map
 Candidates   A "timetable" (conventional), B "departure board" (spatial), C "countdown" (contextual)
 Distance     A/B 5, A/C 4, B/C 3
 Default used no, it competed as A and lost
@@ -129,6 +145,6 @@ Lost         A reads as a schedule to study, C hides later departures behind a g
 Path         sub-agents, compared as pictures
 ```
 
-`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
+`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Research` is required in practice for a well known category and optional in the record, so a record without it still passes; when it is there it names at least one source after `primary:` or `secondary:`, or starts with `none` and gives the reason (`none, no web tool`, `none, no category`). `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
 
 Then return to `flow/spec.md` and draw the chosen candidate. The hierarchy in the brief is updated when the winner reordered it, since the brief is the contract and this step is allowed to change its mind.

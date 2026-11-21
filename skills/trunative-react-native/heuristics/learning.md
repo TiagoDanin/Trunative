@@ -4,7 +4,7 @@ Lessons, quizzes, drills, flashcards, and any tutorial that tests what it taught
 
 The audience comes from `PRODUCT.md`, and every rule below is read against it. A term a professional uses daily is jargon to a beginner, and a drill paced for a child insults an adult.
 
-Rules in this file, in order: `learn-teach-first`, `learn-define`, `learn-feedback`, `learn-repeat`, `learn-stakes`, `learn-commit`, `learn-no-score-yet`, `learn-progress`.
+Rules in this file, in order: `learn-teach-first`, `learn-define`, `learn-feedback`, `learn-repeat`, `learn-stakes`, `learn-commit`, `learn-answerable`, `learn-both-ends`, `learn-no-score-yet`, `learn-progress`.
 
 ## `learn-teach-first` Nothing is tested before it was taught [P1]
 
@@ -55,6 +55,23 @@ A single-choice question with a separate Next button asks for two taps to say on
 - Back moves to the previous step with its answer kept, and changing an answer that was already marked does not re-score silently (`form-steps`).
 - Slides that teach do not advance on a timer the person did not start (`motion-autoplay`).
 
+## `learn-answerable` A question can be answered from what the screen shows [P1]
+
+A question that depends on something the person cannot see measures nothing, and it teaches that the product is arbitrary. It also survives every other check, because the layout is clean and the words are right.
+
+- Any screen that asks the person to choose or to answer shows everything needed to answer it, at the moment it asks. Nothing hidden is required: not an item that is covered, collapsed, scrolled out of view, shown a screen earlier or only remembered from a previous step.
+- Where the answer depends on an earlier step, the earlier fact is on this screen again, in a line or a small picture.
+- Review reads each question as the person would, with only the screen in front of it, and tries to answer. A question that cannot be answered from the frame fails here, whatever the brief says, and the wireframe is read the same way before any code is written.
+
+## `learn-both-ends` An interaction that can end two ways draws both endings
+
+Right and wrong, accepted and refused: the happy ending is drawn because it is the one the author imagined, and the other one is left to code, where it becomes a red flash and a retry.
+
+- Every interaction with two possible outcomes gets a frame for each in the wireframe (`flow/spec.md`), and a state for each in the brief.
+- The wrong ending says why it was wrong, in a line that points at the evidence (`learn-feedback`), and what happens next: the person tries again, sees the answer, or the item comes back later (`learn-repeat`).
+- The first mistake in a first run costs nothing real and says so (`onboard-forgive`). Outside a first run the cost matches what is at stake (`learn-stakes`).
+- A screen that can only be answered one way, with no ending to a wrong choice, is saying that the choice does not matter, and it is a question to drop (`onboard-questions`).
+
 ## `learn-no-score-yet` Accuracy and progress show nothing before the first answer [pass or fail]
 
 "Accuracy 0%" on a lesson nobody has started tells the person they failed something they never tried. Before the first answer there is no accuracy, which is a different value from zero (`data-empty-null-zero`).
@@ -80,6 +97,8 @@ Review answers each of these against the code, pointing at the line:
 - A missed item is announced as returning, and is marked as a review when it does. `learn-repeat`
 - Practice shows a wrong answer without the error emphasis, and anything that counts says so before it starts. `learn-stakes`
 - A single-choice practice step commits on tap, multi-part answers keep a check control, and back keeps earlier answers. `learn-commit`
+- Every question can be answered from its own screen with nothing hidden, covered or remembered required, checked by reading it as the person would. `learn-answerable`
+- Every interaction that can end two ways has a frame and a state for each ending, the wrong one saying why and what happens next, and a first mistake in a first run costs nothing real. `learn-both-ends`
 - No accuracy, streak or percentage is shown before the first answer. `learn-no-score-yet`
 - The step and answers inside a lesson are saved at every step and survive process death, and Continue resumes at the saved step or is relabelled. `learn-progress`
 
@@ -95,4 +114,5 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/feedback.md`: `fb-duration`
 - `heuristics/forms.md`: `form-steps`
 - `heuristics/motion.md`: `motion-autoplay`
+- `heuristics/onboarding.md`: `onboard-forgive`, `onboard-questions`
 - `heuristics/states.md`: `state-error`, `state-interrupt`
