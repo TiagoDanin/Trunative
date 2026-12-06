@@ -65,10 +65,16 @@ The patterns below the first four read who the person is. These four are what th
 ### Paywalls and subscriptions
 
 **Paywall at peak intent.** The paywall right after onboarding, before the first use of the product, when interest is highest.
-- Build: the paywall as the last onboarding step, with the free path as a secondary action rather than the default.
+- Build: the paywall as the last onboarding step, after a plan screen that says what was built from the answers and what the first step of it is, so the one decision left is whether to start it. The free path is a secondary action rather than the default, and no account step stands in front of the offer.
 - Moves: trial starts and day zero conversion.
 - Shippable: what the subscription buys is described on that screen; a restore entry is on it.
 - Departs from: `onboard-look-first`, `onboard-defer`.
+
+**Hard paywall.** The whole product behind the offer, with no free tier to fall back to.
+- Build: the offer as the last step of the first run, after the plan and the value pages, with nothing usable underneath it. The way in is a trial or a paid first period, and what the product does is shown before the price: the plan built from the answers, a preview of the result, the product's own screens.
+- Moves: conversion per install, and the cost of serving people who never pay.
+- Shippable: the close is present from the first frame and goes back one step in the flow, since there is no product to land in (`sub-exit`). The screen says what the subscription buys and what is billed first (`sub-terms`, `sub-billed-first`), restore is on it (`sub-restore`), someone already subscribed never sees it (`sub-plan-choice`), and the store listing says a subscription is needed to use the app (`copy-claims`).
+- Departs from: `onboard-look-first`, `onboard-defer`, and the line of `sub-honest` that closing lands in the product.
 
 **Annual first.** The yearly plan selected on load, with its saving against monthly as the headline.
 - Build: annual preselected and visually dominant, a "save N%" badge computed from the two real store prices, the per week or per month equivalent as secondary text under it.
@@ -135,6 +141,12 @@ The patterns below the first four read who the person is. These four are what th
 - Moves: trial starts and day zero conversion, from people who have already put the answers in.
 - Shippable: every answer is used where the person can see it, skip is on every screen, and the offer at the end is not counted as a step (`sub-honest`).
 - Departs from: `onboard-screens`.
+
+**Progress as investment.** A progress indicator that shows how much of the setup the person has already done.
+- Build: a bar or a count across every question step, with the person already on step one when the flow opens, advancing on each answer, and the plan screen naming what the answers built ("6 answers, one plan").
+- Moves: completion of the first run, and trial starts from people who have put time in.
+- Shippable: every segment is a real step, the indicator never moves back or jumps, and its length is the branch the person is on (`onboard-branch`); the offer is not a segment (`sub-honest`).
+- Departs from: none.
 
 **Attribution question.** "How did you hear about us?" as one of the first-run questions.
 - Build: one screen of large options naming the real channels (a video app, a friend, a search, the store), and the answer stored against the install.
@@ -207,6 +219,12 @@ The patterns below the first four read who the person is. These four are what th
 - Moves: average order value.
 - Departs from: none.
 
+**Prize wheel.** One spin that grants a discount or an extra on the offer.
+- Build: a wheel whose segments are sized by their real odds, one free spin per person decided on the server and stored (`econ-contents`), the result applied as a price or an extra the store product really carries, and the plain offer one tap away under it.
+- Moves: conversion, from people who hold a result they feel they won.
+- Shippable: every segment is an outcome that can happen, nothing is bought to spin, the result survives relaunch and ends at a deadline the server owns (`sub-honest`), and the wheel never stands between the person and the plain offer (`sub-exit`). It is one more screen to understand, so it is built only where the offer screen is already simple.
+- Departs from: none.
+
 **Member price framing.** The price the person would pay without the membership, shown beside what they pay with it.
 - Build: the member price beside the regular one on every price the person sees (item cards, the basket, the checkout), member only coupons shown in the coupon wallet as locked with a join button on them, "with the membership this order would have cost X" on the tracking screen of a non member's order, and for members a running total of what the membership saved this month.
 - Moves: membership sign ups and their retention.
@@ -259,8 +277,14 @@ The patterns below the first four read who the person is. These four are what th
 - Shippable: only the system prompt, called with no question before it and never from a button, and only after a real first action rather than after explanation panels.
 - Departs from: `fb-review-prompt`.
 
-**Social proof inside the app.** The store rating, real reviews and friends' activity shown where decisions are made.
-- Build: the live store rating on the paywall, recent real reviews, "N of your contacts use this" with consent.
+**Store page as the first screen.** The store's screenshots tell the story the first run then continues.
+- Build: a set of screenshots in the order of the first run, each with one headline stating a result in the person's terms beside one real screen of the product, the strongest proof the product can show on the first frame, and a first screen after install that repeats the promise of frame one (`onboard-promise`).
+- Moves: install conversion on the store page, and first-run drop-off, from people who arrive expecting what they were shown.
+- Shippable: every screen drawn is a screen of the shipped build in use, and not merely title art, a login page or a splash screen (App Store Review Guideline 2.3.3). Every rating, count or award on a frame is read from its source (`copy-claims`).
+- Departs from: none.
+
+**Social proof inside the app.** The store rating, real reviews, friends' activity and the outcomes of people with the same goal, shown where decisions are made.
+- Build: the live store rating on the paywall, recent real reviews, "N of your contacts use this" with consent, and a result other people with the person's own answers reached, in the product's unit, taken from its own records.
 - Moves: conversion and trust.
 - Shippable: every figure is read from its source at display time, and a ranking names who ranked it (`copy-claims`).
 - Departs from: none.
@@ -430,7 +454,7 @@ These are not growth patterns but misrepresentation or taking money without a cl
 | Removing ads while some still show, unannounced | Remove ads as a product, with what stays named |
 | The result of a round, a test or a quiz the person finished, held back until they pay | The offer after the result, under `game-result` |
 | A personalising screen naming work that never happens, or first-run questions whose answers are thrown away | Built for you wait, long question flow |
-| A spin wheel or scratch card whose discount was decided before it turned, a close button held back behind a timer, "offer ends when you leave this screen" for an offer that comes back | Exit offer with the discount stated plainly, quiet close, expiring personal offer |
+| A spin wheel or scratch card that lands on the same result whatever odds it draws, a close button held back behind a timer, "offer ends when you leave this screen" for an offer that comes back | Prize wheel with real odds, exit offer with the discount stated plainly, quiet close, expiring personal offer |
 
 ## 4. Hand-back
 
