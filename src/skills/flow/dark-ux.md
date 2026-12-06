@@ -222,7 +222,7 @@ The patterns below the first four read who the person is. These four are what th
 **Prize wheel.** One spin that grants a discount or an extra on the offer.
 - Build: a wheel whose segments are sized by their real odds, one free spin per person decided on the server and stored (`econ-contents`), the result applied as a price or an extra the store product really carries, and the plain offer one tap away under it.
 - Moves: conversion, from people who hold a result they feel they won.
-- Shippable: every segment is an outcome that can happen, nothing is bought to spin, the result survives relaunch and ends at a deadline the server owns (`sub-honest`), and the wheel never stands between the person and the plain offer (`sub-exit`). It is one more screen to understand, so it is built only where the offer screen is already simple.
+- Shippable: every segment is an outcome that can happen, nothing is bought to spin, the result survives relaunch and ends at a deadline the server owns (`sub-honest`), and the wheel never stands between the person and the plain offer (`sub-exit`). It is one more thing to understand, so it is built only where the offer step has nothing else to read: the wheel, the two plans, the price line and the button, with the benefit list, the testimonial and any second offer on the step before it.
 - Departs from: none.
 
 **Member price framing.** The price the person would pay without the membership, shown beside what they pay with it.

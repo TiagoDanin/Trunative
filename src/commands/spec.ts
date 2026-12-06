@@ -719,13 +719,14 @@ async function checkBrief(cwd: string, file: string, against: Context): Promise<
 	}
 
 	const action = head.get('primary_action')
-	if (action) {
-		const at = brief.offset + action.line
-		const none = /^none\b[\s,.:;-]*(.*)$/i.exec(action.value)
-		const gesture = /^gesture:\s*(.*)$/i.exec(action.value)
-		const when = /^"[^"]+"\s+when\s+(.*)$/i.exec(action.value)
-		const labels = /^"[^"]+"(\s+(or|then)\s+"[^"]+")?(\s+when\s+[^"]+)?$/i.test(action.value)
-			? [...action.value.replace(/(")\s+when\s+[^"]*$/i, '$1').matchAll(/"([^"]+)"/g)].map((match) => match[1]!)
+	// `otherwise` joins forms, so each side is judged as a form of its own.
+	for (const part of action ? action.value.split(/,?\s+otherwise\s+/i) : []) {
+		const at = brief.offset + action!.line
+		const none = /^none\b[\s,.:;-]*(.*)$/i.exec(part)
+		const gesture = /^gesture:\s*(.*)$/i.exec(part)
+		const when = /^"[^"]+"\s+when\s+(.*)$/i.exec(part)
+		const labels = /^"[^"]+"(\s+(or|then)\s+"[^"]+")?(\s+when\s+[^"]+)?$/i.test(part)
+			? [...part.replace(/(")\s+when\s+[^"]*$/i, '$1').matchAll(/"([^"]+)"/g)].map((match) => match[1]!)
 			: undefined
 		if (none) {
 			if (!none[1]) {

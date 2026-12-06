@@ -216,6 +216,8 @@ test('a primary action is one label, two labels joined by or or then, a conditio
 		'"Try again" when offline',
 		'gesture: swipe up for the next departure',
 		'none, the screen is read and each row opens its own detail',
+			'"Add {amount}" when an amount is typed, otherwise "Add deposit"',
+			'"Join the live" when a live is ending, otherwise gesture: swipe up for the next video',
 	]) {
 		assert.equal(await checks(BRIEF.replace('"Set alert"', value)), 0, value)
 	}
@@ -225,6 +227,7 @@ test('a primary action is one label, two labels joined by or or then, a conditio
 		'"Open a row; the screen reads and carries no filled button"',
 		'"Start, or Stop when the machine is running"',
 		'"Try again" when',
+			'"Start" otherwise "Open a row; the screen reads and carries no filled button"',
 		'gesture:',
 	]) {
 		assert.equal(await checks(BRIEF.replace('"Set alert"', value)), 1, value)
