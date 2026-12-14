@@ -43,6 +43,8 @@ Each stack names the way off, and the move is written at the call site rather th
 
 One refresh interval is 16.6ms at 60Hz and 8.3ms on a 120Hz panel. What follows from it is that no value in the code may assume it. A 16ms timer, a frame count used as a duration, or an animation stepped by a fixed interval is a build tuned for one panel that stutters on the next one, and phone panels now run at 60Hz, 90Hz and 120Hz in the same product line. Motion comes from the stack's own frame callback or from `motion-cheap`.
 
+Typing is where the budget is missed with nothing animating. A keystroke redraws the field and what depends on it, not the screen: state read by one part of the screen lives in that part, and a value that changes on every character is kept out of anything shared by the whole app.
+
 Two ceilings sit above the budget. No frame in the app may take longer than 700ms, which is the point a frame stops being slow and reads as the app having stopped. And Android's vitals dashboard counts frames against a fixed 16ms whatever the panel is doing, so a build that meets a 120Hz deadline still reads as slow there. That is a reporting convention rather than a bar the store enforces, and the number to design against stays the device's own refresh interval.
 
 ## <Rule id="perf-overdraw" description="The look has a per-frame price, and a still screen pays it too" />
@@ -134,7 +136,7 @@ The configuration the store receives, built and installed on a device, with the 
 
 <Verify rule="perf-cold-start">Nothing initializes on the launch path that the first screen does not draw, and any launch whose first frame is a placeholder reports its own time to full display.</Verify>
 <Verify rule="perf-main-thread">Zero parses, queries, file reads, decodes or whole-collection sorts run on the drawing thread, and each one names where it moved to.</Verify>
-<Verify rule="perf-frame">No timer, duration or step count assumes 60Hz, and every hand-written animation is driven by the stack's frame callback.</Verify>
+<Verify rule="perf-frame">No timer, duration or step count assumes 60Hz, and every hand-written animation is driven by the stack's frame callback, and a keystroke redraws the field and its dependents rather than the screen.</Verify>
 <Verify rule="perf-overdraw">No two translucent or blurred layers stack over the same content, elevation comes from a token count rather than a per-card decision, and no gradient or shader runs behind a whole screen.</Verify>
 <Verify rule="perf-decode">Every decode targets the box the image is drawn into, declared at the load site wherever the loader cannot derive it, and no decode runs on the drawing thread.</Verify>
 <Verify rule="perf-memory">Every cache the app wrote states a maximum and an eviction rule and no library cache has had its bound removed, every listener, observer and subscription a screen registers is removed with it, and nothing depends on a trim-memory level the platform no longer sends.</Verify>

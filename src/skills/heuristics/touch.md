@@ -237,6 +237,7 @@ The keyboard is not an overlay that happens to the screen, it is part of the scr
 - The focused field stays visible when it opens. Test the last field of a form, not the first: the first one always passes.
 - Which keyboard opens, and what its return key does, is decided per field rather than globally. `form-input` covers that in full.
 - A fixed bottom action either rises with the keyboard or is reachable above it. Leaving it underneath means the user types and then cannot submit.
+- What moves for the keyboard moves with it, on the system's own timing, both arriving and leaving. A guessed delay or a fixed duration leaves a gap on the way up and a jump on the way down.
 
 <Check>
 
@@ -251,7 +252,7 @@ The keyboard is not an overlay that happens to the screen, it is part of the scr
 <Verify rule="touch-release">Every drag built by hand picks its outcome from the resting point that position and velocity imply, settles on a named spring that starts at the release speed, stops under a finger that lands on it mid flight, keeps the grabbed point under the finger, and gives at the ends of its range.</Verify>
 <Verify rule="touch-long-press">A long press opens the platform's menu anchored to a lifted or previewed item, ordered by use with destructive actions last and apart, every action is reachable another way and as a named action, nothing irreversible fires on the press, and the menu leaves on a tap outside and on back.</Verify>
 <Verify rule="touch-hold">Every held control says to hold before it is touched, draws progress outside the finger, cancels on release or slide off, answers a short tap with the instruction, and completes with one activation or a named action for assistive input.</Verify>
-<Verify rule="touch-keyboard">With the keyboard open, the focused field is visible and the primary action is reachable.</Verify>
+<Verify rule="touch-keyboard">With the keyboard open, the focused field is visible and the primary action is reachable, and what moves for the keyboard moves with it in both directions.</Verify>
 
 <Device>Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk. `touch-hold` is answered with a finger on the control: one short tap, one hold released halfway, one hold slid off, one full hold, and then one activation with the screen reader on.</Device>
 

@@ -28,6 +28,12 @@ When two actions feel equal, the first reading is that the screen has two jobs. 
 
 Cancel, Back, Skip and Dismiss are never the emphasized control. They are the exit, and the exit does not need to be sold. A destructive action is not the top of the ladder either: it is a role of its own, it keeps its distance from the frequent controls, and it is never the primary of a screen the user opened to do something else.
 
+## <Rule id="button-choices" description="A decision offers as many options as can be compared, and says which one to start from" />
+
+Every option added to a decision is read before any is taken. Options that stand side by side, plans, amounts, the answers in a sheet, are few enough to be compared in one look: two or three where each carries a price or a sentence.
+
+Past that, the set changes shape instead of growing: the common ones up front with the rest one step away, a list grouped under headings, or a search field. A likely answer arrives preselected where one is honest, so the person confirms instead of choosing (`set-default-first`). This is about choosing one answer. A catalogue being browsed is a list, not a decision.
+
 ## <Rule id="button-ladder" description="Use the ladder the platform already defines" />
 
 Below the primary there are two useful rungs, no more: a secondary for the alternative, and a quiet tertiary for the optional. Reach for them by name instead of inventing a parallel set of styles.
@@ -108,6 +114,7 @@ Three to five destinations, and they are the top level of the app rather than a 
 <Check>
 
 <Verify rule="button-one-primary">At most one primary action is visible on the screen, counting the bottom bar, the top bar, the content and the FAB together, any sheet or dialog carries its own single primary, and a pair of equal primaries exists only where the brief names both and says why neither is preferred.</Verify>
+<Verify rule="button-choices">Options shown side by side for one decision can be compared in one look, a longer set is grouped, searched or cut to the common ones with the rest one step away, and an honest likely answer is preselected.</Verify>
 <Verify rule="button-ladder">Emphasis comes from the platform's ladder, one style per rank, styled in the theme rather than per call site, and the same action looks the same across screens.</Verify>
 <Verify rule="button-target">Every button's touch area reaches the platform floor even where the drawn height is smaller.</Verify>
 <Verify rule="button-size">Every button sits at the platform height, about 48 to 56, whoever the person is, with its label at the label role, emphasis comes from the ladder rather than from size, an equal pair sits side by side unless the text size forces a stack, and a tool acting on one point of the content is an icon button attached to that point.</Verify>

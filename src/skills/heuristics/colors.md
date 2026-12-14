@@ -44,7 +44,7 @@ That check runs once, on whichever appearance gets designed first, and it has to
 
 - Ground, ink and accent follow from what the app does and who is holding it, which is `PRODUCT.md`. A category habit is not a derivation: finance is not blue, health is not green, fitness is not neon.
 - Generate three candidate references before judging any of them, each from a different source: one from what the product's job actually involves handling, the object, the document or the surface it puts in front of someone; one from where it gets used, the room, the light, the material underfoot; one from what it replaces or descends from, the paper form, the printed ticket, the physical dial it moved off of. Three sources is what stops the first idea being the only one considered, the same reason a wireframe's shape gets picked from more than one candidate. Pick the one that could not be swapped for another app's without also swapping what it evokes. An adjective survives that swap every time, so modern, friendly and premium derive nothing.
-- Look at the neutrals alone before handing off. Greys that all lean toward the accent were generated from the accent instead of chosen.
+- Look at the neutrals alone before handing off. Greys that all lean toward the accent were generated from the accent instead of chosen. They also share one temperature: a warm surface beside a cool one reads as two apps stitched together.
 
 ## <Rule id="color-vivid" severity="p1" description="A phone app is vivid: a saturated brand hue in real areas, never pastel, never greyed" />
 
