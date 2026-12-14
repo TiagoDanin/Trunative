@@ -98,6 +98,12 @@ Four kinds, four jobs. Assist chips offer an action in context. Filter chips nar
 - A row of chips scrolls horizontally. Letting them wrap turns a filter row into a growing wall that pushes the content it filters off the screen.
 - Chips do not carry the primary action, and they are not a navigation control. A chip that changes screen is a tab wearing the wrong clothes.
 
+## <Rule id="button-native" evidence="device" description="The platform's control is used, and a rebuilt one keeps everything it did" />
+
+A switch, a slider, a segmented control, a date or time picker, a menu and a share sheet come with the platform, with their timing, their haptic, their states and their place in the accessibility tree already right. A person has used the real one thousands of times, so every difference in a copy is noticed by the hand, whether or not it could be named.
+
+One is rebuilt only where the design needs something the platform control cannot be styled into. The rebuild then owes what was replaced: the same role, name and state to assistive technology, the same haptic on the same moment (`touch-feedback`), a pressed state, the disabled state, the gesture as well as the tap, and timing matched against the real one side by side on a device. A custom filled control with no platform pressed idiom shows the press by dimming or shrinking very slightly, and returns on release.
+
 ## <Rule id="button-tabs" description="Tabs are navigation, not action" />
 
 Three to five destinations, and they are the top level of the app rather than a place for actions. They belong at the bottom, where the thumb is.
@@ -122,6 +128,9 @@ Three to five destinations, and they are the top level of the app rather than a 
 <Verify rule="button-state">Disabled states explain themselves, no control is shown that nothing on the screen can enable, no option is offered that the data source cannot answer, and every button that starts work becomes unpressable and shows it, without resizing.</Verify>
 <Verify rule="button-fab">At most one FAB, holding the screen's defining action, absent on iOS, with the list underneath padded to clear it.</Verify>
 <Verify rule="button-chips">Chip selection is visible without color, chip rows scroll instead of wrapping, and no chip is doing a tab's job.</Verify>
+<Verify rule="button-native">Switches, sliders, segmented controls, pickers, menus and share sheets are the platform's, and each rebuilt one has a stated reason and keeps the role, state, haptic, pressed and disabled looks and gestures of what it replaced.</Verify>
 <Verify rule="button-tabs">Three to five labelled destinations, home first and the person's own account last, a selected state that is not color alone and moves nothing, no action standing in the bar in a destination's place, one navigation system per screen, and the bar present on every pushed screen except one that owns the bottom edge with a composer, a pay bar, full-screen media or a camera.</Verify>
+
+<Device>`button-native` is answered on a device, a rebuilt control beside the platform's own: the timing, the haptic and what the screen reader announces do not show in the source.</Device>
 
 </Check>
