@@ -220,6 +220,16 @@ Unity UI has no context menu. Detect the hold with the Input System's `HoldInter
 The framework's context menu component bound to the long press, never a popover built from scratch.
 </If>
 
+## <Rule id="touch-hold" evidence="device" description="A control that has to be held says so, fills while it is held, and has another way in" />
+
+Holding a button until it fills is used to make an act feel deliberate or to stop a stray tap from firing it. Both work only when the person knows to hold: a tap that does nothing reads as a broken button.
+
+- The words on the control say to hold, before the first touch.
+- Progress is drawn from the first frame of the hold, outside the area the finger covers, and reaching the end is felt and seen.
+- Letting go early, or sliding off, cancels and empties the progress. A short tap answers by saying to hold, never with silence.
+- Reserve it for an act that happens rarely or that the product wants felt. On something done many times a day it is a delay, and on a destructive act it replaces neither undo nor the choice `fb-confirm-test` makes.
+- A screen reader, a switch and a keyboard complete it with one activation, or through a named action (`a11y-gesture`).
+
 ## <Rule id="touch-keyboard" description="Half the screen, arriving without warning" />
 
 The keyboard is not an overlay that happens to the screen, it is part of the screen for as long as someone is typing, and it deserves the same design attention as anything else that takes up that much room.
@@ -240,8 +250,9 @@ The keyboard is not an overlay that happens to the screen, it is part of the scr
 <Verify rule="touch-gestures">No custom gesture starts in a system edge zone without an explicit exclusion, the system's back gesture keeps its own predictive animation, standard gestures keep their standard meaning, and every gesture has a visible equivalent on screen.</Verify>
 <Verify rule="touch-release">Every drag built by hand picks its outcome from the resting point that position and velocity imply, settles on a named spring that starts at the release speed, stops under a finger that lands on it mid flight, keeps the grabbed point under the finger, and gives at the ends of its range.</Verify>
 <Verify rule="touch-long-press">A long press opens the platform's menu anchored to a lifted or previewed item, ordered by use with destructive actions last and apart, every action is reachable another way and as a named action, nothing irreversible fires on the press, and the menu leaves on a tap outside and on back.</Verify>
+<Verify rule="touch-hold">Every held control says to hold before it is touched, draws progress outside the finger, cancels on release or slide off, answers a short tap with the instruction, and completes with one activation or a named action for assistive input.</Verify>
 <Verify rule="touch-keyboard">With the keyboard open, the focused field is visible and the primary action is reachable.</Verify>
 
-<Device>Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk.</Device>
+<Device>Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk. `touch-hold` is answered with a finger on the control: one short tap, one hold released halfway, one hold slid off, one full hold, and then one activation with the screen reader on.</Device>
 
 </Check>
