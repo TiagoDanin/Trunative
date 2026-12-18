@@ -1,6 +1,8 @@
 # Trunative
 
-A mobile-only design skill for AI coding agents.
+**Mobile screens that people keep, and pay for.**
+
+A design skill for AI coding agents that turns "technically correct" mobile screens into ones that look like the apps on your first home screen page.
 
 [![skills.sh](https://skills.sh/b/TiagoDanin/Trunative)](https://www.skills.sh/tiagodanin/trunative)
 
@@ -25,6 +27,33 @@ Coding agents are trained mostly on desktop web. Left alone, they produce mobile
 None of this shows up in a code review or a passing test suite. It shows up when someone holds the phone.
 
 Trunative encodes the constraints that mobile actually imposes, such as reach, touch precision, interruption, latency, sunlight and one hand, as rules the agent applies before writing the first component, and as a checklist it verifies against afterwards. Desktop is explicitly out of scope: there is no responsive breakpoint to hide behind, so no decision gets deferred to "it'll be fine on a big screen".
+
+## How it works
+
+1. **Init.** The agent asks a few questions and writes `PRODUCT.md`, `DESIGN.md` and `STACK.md`.
+2. **Spec.** For a screen that changes hierarchy, actions, states or navigation, it writes a brief with the person's goal and the moment they are in.
+3. **Explore.** It reads three reference cards of the category, names the default layout, writes three candidates that differ in structure, measures the distance between them and only then judges.
+4. **Colour preview.** For a first run, a paywall, a home, store images and the app icon, a colour preview with two visual directions is required before build, because colour, type and imagery are what a greyscale frame hides.
+5. **Build.** It writes the screen from a brief of the base rules, which is a fraction of the size of the rule files, and opens the files the screen touches in full.
+6. **Review.** Every rule in scope is scored 1 to 5, or pass or fail, and a violation on a P0 or P1 rule blocks the screen. Then the premium pass: the render is set beside three cards of the same kind and scored on four axes.
+7. **Loop.** Back to build while a rule is violated or an axis is under 4.
+
+## The premium pass
+
+Passing the rules is the floor. The premium pass scores four things anybody can point at in a render, each from 1 to 5:
+
+- **First look.** At thumbnail size, a stranger says what the screen is and which control is the action.
+- **Finish.** Type, spacing, imagery and depth hold up beside real products of the same kind.
+- **Identity.** With the logo covered, the screen could only be this product.
+- **Desire.** It shows the result the person wants, or the person in it, and not only what the product can do.
+
+An axis under 4 becomes a list of concrete changes and the loop goes back to build. `heuristics/premium-patterns.md` (prefix `prem-`) turns what well made screens do into yes or no questions, such as plans in equal cards with one tagged, the amount due today beside the button, a trial timeline, one large figure, tiles that draw their own data, one accent on a neutral ground.
+
+`evals/premium/` keeps five test screens (paywall, onboarding, home, list, settings) and `scores.json`, the history of their premium scores across versions of the skill.
+
+## Reference cards
+
+`references/premium-paywall.md`, `premium-onboarding.md`, `premium-home.md`, `premium-store-screenshots.md` and `premium-app-icon.md` hold twenty cards each: the app, the idea, the concepts, what to take from it and when it fits. They are read for the mechanism and never copied for the layout. They were written from notes and memory and carry no screenshots, so open a capture of the product before borrowing from one.
 
 ## Installation
 
@@ -148,6 +177,20 @@ Ten files open on every screen, because every screen has colour, text, targets, 
 **Icons and imagery** come from one set, at one weight, and an emoji is not a substitute for a missing icon (`icon-one-set`, `icon-no-emoji`). Artwork depicts something somebody chose, and decoration that means nothing loses its space to content (`icon-depicts`). The space an image will occupy is reserved before it lands, so nothing jumps under a thumb already moving (`icon-reserve`), and anything drawn light on dark needs its own variant rather than a filter (`icon-dark`).
 
 The rest of the rules open when the screen touches them: navigation and back (`nav-`), lists (`list-`), forms (`form-`), chat (`chat-`), generated answers (`ai-`), permissions (`perm-`), onboarding (`onboard-`), localization (`l10n-`), notifications (`notify-`), widgets and live surfaces (`widget-`), device capabilities (`sense-`), camera (`cam-`), network (`net-`), offline (`off-`), the launch surface (`splash-`), performance (`perf-`), feedback (`fb-`), search (`search-`), auth (`auth-`), settings (`set-`), media (`media-`), background work (`bg-`), privacy (`priv-`), sharing (`share-`), updates and migrations (`upd-`), scrolling (`scroll-`), data and charts (`data-`), sound (`sound-`), payments (`pay-`), paywalls and subscriptions (`sub-`), catalogues and carts (`shop-`), orders, rides and transfers in progress (`track-`), ads (`ads-`), maps (`map-`) and web views (`webview-`).
+
+## Dark UX
+
+Some apps grow on patterns that trade the person's convenience for a number: a paywall at peak intent, streaks, loss-framed reminders, ad prompts. Trunative builds them only when the product says so.
+
+- `PRODUCT.md` holds one line, `Dark UX: allowed` or `Dark UX: not-allowed`. Missing means not allowed.
+- **Not allowed:** the patterns run only when a request names them, and review flags any growth pattern nobody asked for.
+- **Allowed, with one metric named:** the agent builds the two or three patterns that pull that metric on the screens it lives on.
+- Every pattern ships with what keeps the app in the stores and out of a regulator's file, an analytics event that measures it and a remote switch that turns it off.
+- Each rule it departs from is written as an exception in `STACK.md`. P0 rules and the nine always in scope admit none.
+
+## Correctness still counts
+
+Touch floor and reach, insets from the framework, the six states, text scaling, contrast and accessibility names stay, and still block a release. They are the floor, and the premium pass is what gets the screen above it.
 
 ## License
 
