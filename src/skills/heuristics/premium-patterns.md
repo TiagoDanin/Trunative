@@ -12,11 +12,11 @@ A before and after, a line plotting the person's trajectory with and without the
 
 ## <Rule id="prem-three-plans" severity="p3" description="Plans sit side by side in cards of one size, and the one the product recommends is set apart by an outline and a tag" />
 
-Two or three plans, equal in size, so the comparison is made by reading and not by hunting. The recommended card is the one that wins the person most often, and none of the others is dimmed or hidden (`sub-plan-choice`).
+Two or three plans, equal in size, so the comparison is made by reading and not by hunting. The recommended card is the one that wins the person most often, and none of the others is dimmed or hidden (`sub-plan-choice`). Among 100 top iOS paywalls, 62% show two plans, 73% use cards and 67% preselect the annual plan, and the plan that is preselected is the one most people keep.
 
 ## <Rule id="prem-per-period" severity="p3" description="Plans are priced against one short period so they compare at a glance" />
 
-A yearly plan also shows its monthly or weekly equivalent, while the amount that will be billed stays the most prominent figure (`sub-billed-first`). A plan whose only job is to make the others look cheap is left out when the product can do without it.
+A yearly plan also shows its monthly or weekly equivalent, while the amount that will be billed stays the most prominent figure (`sub-billed-first`). A plan whose only job is to make the others look cheap is left out when the product can do without it. Only 4% of paywalls express the annual price per week, so doing it is rare and cheap to try.
 
 ## <Rule id="prem-today-zero" severity="p3" description="With a trial, the amount due today and the date of the first charge are written beside the button" />
 
@@ -24,11 +24,11 @@ The same facts `sub-trial-end` requires, placed where the eye is when the person
 
 ## <Rule id="prem-trial-timeline" severity="p3" description="A trial is drawn as dated stops before the price is asked for" />
 
-Access begins, a reminder arrives, billing starts, each with its day. The timeline answers what happens before it asks for money, and the reminder it shows is one the app really sends (`sub-trial-end`).
+Access begins, a reminder arrives, billing starts, each with its day. The timeline answers what happens before it asks for money, and the reminder it shows is one the app really sends (`sub-trial-end`). Trials of 17 to 32 days convert from trial to paid at a median of 42.5%, against 25.5% for trials of four days or fewer, so a timeline is drawn to the length the product actually uses.
 
 ## <Rule id="prem-proof-at-button" severity="p3" description="Evidence that others use it sits against the action" />
 
-The store's current rating, a count of people, or one real review, between the plans and the button or directly under the title. Numbers the product cannot show are `sub-honest`.
+The store's current rating, a count of people, or one real review, between the plans and the button or directly under the title. Numbers the product cannot show are `sub-honest`. Only 27% of top paywalls carry social proof, and tests that added it report lifts of 10% to 30% where it won.
 
 ## <Rule id="prem-name-title" severity="p3" description="The title speaks with something the person entered earlier" />
 
@@ -44,7 +44,7 @@ A name says who the plan is for or what it holds, where tier words say nothing. 
 
 ## <Rule id="prem-hero" severity="p3" description="The top third of an offer is one hero: an object, a character or the product at work" />
 
-Rendered on a dark or graded ground, with the exit control still reachable and still contrasting against it (`sub-exit`).
+Rendered on a dark or graded ground, with the exit control still reachable and still contrasting against it (`sub-exit`). 54% of paywalls carry no image at all, so a hero is a difference the person can see.
 
 ## First run
 

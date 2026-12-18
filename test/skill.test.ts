@@ -291,7 +291,7 @@ test('the review runs a premium pass the loop waits on, and the explore step rea
 
 test('every premium card has all its fields, and paywalls and first runs have twenty', async () => {
 	const fields = ['Image', 'Big idea', 'Key concepts', 'Steal this', 'Use it if']
-	for (const [kind, minimum] of [['paywall', 20], ['onboarding', 20], ['home', 1], ['store-screenshots', 1], ['app-icon', 1]] as const) {
+	for (const [kind, minimum] of [['paywall', 20], ['onboarding', 20], ['home', 20], ['store-screenshots', 20], ['app-icon', 20]] as const) {
 		const text = await readFile(join(packagedSkillDir, 'references', `premium-${kind}.md`), 'utf8')
 		const cards = text.split(/^### /m).slice(1)
 		assert.ok(cards.length >= minimum, `${kind} has ${cards.length} cards`)
@@ -301,6 +301,31 @@ test('every premium card has all its fields, and paywalls and first runs have tw
 			}
 		}
 	}
+})
+
+test('the build brief of the base is under a third of the base files, and names every base rule', async () => {
+	const base = (await readHeuristics(packagedSkillDir)).filter((file) => file.rules.length > 0)
+	const out = execFileSync('yarn', ['-s', 'tsx', 'src/cli.ts', 'rubric', '--format', 'brief'], { encoding: 'utf8', shell: true })
+	const indexed = (await readGraph()).index.base
+	let size = 0
+	for (const file of indexed) {
+		size += (await readFile(join(packagedSkillDir, file), 'utf8')).length
+		for (const rule of base.find((entry) => `heuristics/${entry.file}.md` === file)?.rules ?? []) {
+			assert.ok(out.includes(`\`${rule.id}\``), `${rule.id} is in the brief`)
+		}
+	}
+	assert.ok(out.length < size / 3, `${out.length} against ${size}`)
+})
+
+test('the premium evaluation records four axes per screen and refuses a value nobody measured', async () => {
+	const { makeRun, mean } = await import('../evals/premium/record.js')
+	const run = makeRun('sha256:abc123', { paywall: [4, 4, 3, 5], home: [3, 3, 3, 3] })
+	assert.deepEqual(run.missing, ['onboarding', 'list', 'settings'])
+	assert.equal(mean(run), 3.5)
+	assert.throws(() => makeRun('sha256:abc123', { paywall: [4, 4, 3] }))
+	assert.throws(() => makeRun('sha256:abc123', { paywall: [4, 4, 3, 6] }))
+	assert.throws(() => makeRun('sha256:abc123', { cart: [4, 4, 3, 4] }))
+	assert.throws(() => makeRun('abc', { paywall: [4, 4, 3, 4] }))
 })
 
 test('every premium rule is asked in the checklist, and none of them cites a source', async () => {

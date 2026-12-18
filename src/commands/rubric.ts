@@ -15,7 +15,7 @@ export interface RubricOptions {
 	format?: string
 }
 
-const FORMATS = ['markdown', 'json', 'ids']
+const FORMATS = ['markdown', 'json', 'ids', 'brief']
 
 function matches(rule: Rule, only: string[]): boolean {
 	return only.some(
@@ -109,6 +109,22 @@ function markdown(
 	return `${out.join('\n')}\n`
 }
 
+/** What build reads before writing: id, severity, the rule's title and its Check line, with no scoring scaffolding. */
+function brief(scoped: Heuristic[]): string {
+	const out = ['# Rules to write against', '']
+	for (const heuristic of scoped) {
+		out.push(`## ${heuristic.file}, ${heuristic.path}`, '')
+		for (const rule of heuristic.rules) {
+			const flags = [rule.always ? 'always' : '', rule.evidence === 'device' ? 'device' : '', rule.severity]
+				.filter(Boolean)
+				.join(', ')
+			out.push(`- \`${rule.id}\` [${flags}] ${rule.title}`, ...(rule.check ? [`  ${rule.check}`] : []))
+		}
+		out.push('')
+	}
+	return `${out.join('\n')}`
+}
+
 export async function rubric(options: RubricOptions): Promise<number> {
 	const format = options.format ?? 'markdown'
 	if (!FORMATS.includes(format)) {
@@ -119,7 +135,13 @@ export async function rubric(options: RubricOptions): Promise<number> {
 	const only = options.only ?? []
 	const all = await readHeuristics(packagedSkillDir)
 	const base = await readIndexFiles(packagedSkillDir, 'base')
-	const scoped = scope(all, base, only)
+	// The brief is the base by default: asking for everything is what review does, and build reads less.
+	const scoped = scope(all, base, format === 'brief' && only.length === 0 ? ['-'] : only)
+
+	if (format === 'brief') {
+		process.stdout.write(brief(scoped))
+		return 0
+	}
 
 	if (scoped.length === 0) {
 		console.error(`no rules match --only ${only.join(', ')}`)

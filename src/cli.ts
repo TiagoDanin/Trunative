@@ -35,7 +35,8 @@ Options
   --force        let "install" replace a copy that a newer trunative wrote
   --only <name>  limit the rubric to a heuristics file ("touch"), a rule
                  prefix ("touch-") or one rule id (repeatable)
-  --format <f>   rubric output: markdown (default), json, ids
+  --format <f>   rubric output: markdown (default), json, ids,
+                 brief (title and Check line per rule, base by default)
   --check        accepted on "spec", which only ever checks
   --coverage     on "spec": list the screen files no brief targets, exits 0
   -v, --version  print the version

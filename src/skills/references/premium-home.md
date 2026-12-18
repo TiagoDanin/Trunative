@@ -76,3 +76,59 @@ Same fields as `references/premium-paywall.md`.
 - **Key concepts:** cut-out, accent, dark pill.
 - **Steal this:** keep the accent for the thing to do.
 - **Use it if:** the home has one primary job.
+
+### Apple Fitness
+- **Image:** three concentric rings for move, exercise and stand, filled by the day.
+- **Big idea:** three goals read as one shape, and closing it is the aim.
+- **Key concepts:** rings, daily goal, closure.
+- **Steal this:** draw several goals as one figure whose completion is visible.
+- **Use it if:** the person has two or three daily targets.
+
+### Sleep and readiness score
+- **Image:** one large score with a word beside it, and the contributing measures small underneath.
+- **Big idea:** a single verdict first, the evidence second.
+- **Key concepts:** one score, verdict word, drill-down.
+- **Steal this:** a number and a plain word, with the detail one touch away.
+- **Use it if:** many measures roll up into how the person should act today.
+
+### Today card in a meditation app
+- **Image:** one card for today's session at the top, with the rest of the library below it.
+- **Big idea:** the app chooses so the person does not have to.
+- **Key concepts:** today, one suggestion, library below.
+- **Steal this:** put one default choice above the catalogue.
+- **Use it if:** the catalogue is large and the person returns daily.
+
+### Language lesson path
+- **Image:** a winding path of lesson nodes, the finished ones filled and the later ones locked.
+- **Big idea:** where you are and what is next are one picture.
+- **Key concepts:** path, nodes, locked next.
+- **Steal this:** a node for each step, with the current one larger.
+- **Use it if:** content has a fixed order.
+
+### Pet companion home
+- **Image:** the character in its room, with the day's tasks as small objects around it.
+- **Big idea:** the home is a place with someone in it.
+- **Key concepts:** character, room, tasks as objects.
+- **Steal this:** attach each task to something in the scene.
+- **Use it if:** the product is a daily habit with a character.
+
+### Task list focused on today
+- **Image:** a calm list headed by the date, a few items, generous spacing, no chrome.
+- **Big idea:** a short list that fits the screen is a list that gets done.
+- **Key concepts:** today only, space, short list.
+- **Steal this:** show today and push everything else a tap away.
+- **Use it if:** the person plans each day.
+
+### Investing portfolio
+- **Image:** the total value large, a line chart of its change beneath, and the period selectable.
+- **Big idea:** the figure and its shape are the first thing seen.
+- **Key concepts:** one figure, one chart, period switch.
+- **Steal this:** a large total with a chart that has a clear start.
+- **Use it if:** a value changes over time and is checked often.
+
+### Transit next departure
+- **Image:** the next departure in large digits for the saved stop, and later ones in a quiet strip.
+- **Big idea:** the answer is on the screen before any touch.
+- **Key concepts:** next, glance, saved stop.
+- **Steal this:** open on the answer for the person's usual case.
+- **Use it if:** the screen is opened many times a day for one question.
