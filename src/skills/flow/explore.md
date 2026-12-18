@@ -34,6 +34,8 @@ This line is input to every candidate. A candidate that ignores it is not unusua
 
 Runs between steps 2 and 3 for a screen or a flow whose category is well known: a first run, a paywall, an empty state, a checkout, a settings screen, a permission ask, a review prompt. A category that many products have solved in public has an answer on the web that is better than the one remembered, and what is remembered is the cleaned-up version. A screen with no such category (the one odd screen of a product) skips this section and says so in one line.
 
+The cards in `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md` and `references/premium-app-icon.md` come first, the one file that matches the screen. Read three cards, name the mechanism each one uses, and let those three be what the conventional candidate starts from. A card is read for its mechanism and never copied for its layout, so the conventional candidate that is a card redrawn has not used the card. The rules in `heuristics/premium-patterns.md` are read here too, as what a conventional candidate of this kind can do to be wanted, and they are not applied to the spatial and contextual candidates before those are written.
+
 Where a library of real app screens is connected as a tool, start there: open the screens and flows of several leading products for this job, the images and not only their listings. It shows what they do and not why, and a product's revenue is no proof that one of its screens works.
 
 Search the web for how the leading products in the category do it, and for what the teardowns, case studies and published data say about what works. Read the pages and not only the result snippets.
@@ -147,6 +149,8 @@ Judge on the lines instead when the harness cannot show an image, or when the wo
 
 A candidate that breaks a rule is not dropped for that alone. Ask whether the break is in the composition or in a detail: a primary action out of reach is the composition, and a row that would need a taller hit area is a detail build settles.
 
+For a first run, a paywall, a home, the store images or the app icon, the chosen candidate also gets two visual directions: colour, type and imagery, a line or two each, different enough that the owner can tell them apart. Both are drawn in the colour preview of `flow/spec.md`, and compared as images beside three cards of the matching file under `references/`. The direction that goes forward is written in the `Chosen` line.
+
 Novelty is never the criterion. The candidates were pushed apart so that the choice would be real, and the one that wins is the one that serves the person best, which is sometimes the conventional one. When it is, write why the other two lost. Convergence on the familiar is what owes the explanation, because it is the outcome that happens by itself.
 
 ## 6. Hand back
@@ -165,6 +169,6 @@ Lost         A reads as a schedule to study, C hides later departures behind a g
 Path         sub-agents, compared as pictures
 ```
 
-`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Research` is required in practice for a well known category and optional in the record, so a record without it still passes; when it is there it names at least one source after `primary:` or `secondary:`, or starts with `none` and gives the reason (`none, no web tool`, `none, no category`). `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
+`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Research` is required in practice for a well known category and optional in the record, so a record without it still passes; when it is there it names at least one source after `primary:` or `secondary:`, or starts with `none` and gives the reason (`none, no web tool`, `none, no category`). `Preview` is required for a first run, a paywall, a home, the store images and the app icon, and names the colour preview that was rendered and the two visual directions compared in it (`Preview     preview-a.png against preview-b.png, warm and illustrated against dark and photographic`); `npx trunative spec` fails a brief of that kind whose record has none. `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
 
 Then return to `flow/spec.md` and draw the chosen candidate. The hierarchy in the brief is updated when the winner reordered it, since the brief is the contract and this step is allowed to change its mind.

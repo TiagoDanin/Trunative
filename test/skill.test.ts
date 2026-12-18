@@ -257,6 +257,62 @@ test('a Research line is optional, and when present names a source or says none'
 	}
 })
 
+test('a paywall or first run brief needs a Preview line in its explore record', async () => {
+	const run = async (name: string, wireframe: string): Promise<number> => {
+		const cwd = await project(BRIEF, null)
+		try {
+			await writeFile(join(cwd, '.trunative', 'screens', `${name}.md`), BRIEF)
+			await writeFile(join(cwd, '.trunative', 'screens', `${name}.wireframe.html`), wireframe)
+			await rm(join(cwd, '.trunative', 'screens', 'departures.md'))
+			return await spec({ cwd, paths: [] })
+		} finally {
+			await rm(cwd, { recursive: true, force: true })
+		}
+	}
+	const preview = WIREFRAME.replace(/^(Context .*)\n/m, '$1\nPreview      a.png against b.png, warm and illustrated against dark and photographic\n')
+	assert.equal(await run('paywall', WIREFRAME), 1)
+	assert.equal(await run('paywall', preview), 0)
+	assert.equal(await run('departures', WIREFRAME), 0)
+})
+
+test('the review runs a premium pass the loop waits on, and the explore step reads the cards', async () => {
+	const review = await readFile(join(packagedSkillDir, 'flow', 'review.md'), 'utf8')
+	const explore = await readFile(join(packagedSkillDir, 'flow', 'explore.md'), 'utf8')
+	const entry = await readFile(join(packagedSkillDir, 'SKILL.md'), 'utf8')
+	assert.match(review, /### The premium pass/)
+	assert.match(review, /each of the four axes of the premium pass is at 4 or more/)
+	assert.match(entry, /premium pass/)
+	assert.match(entry, /every axis is 4 or more/)
+	for (const kind of ['paywall', 'onboarding', 'home', 'store-screenshots', 'app-icon']) {
+		assert.ok(review.includes(`references/premium-${kind}.md`), `review cites ${kind}`)
+		assert.ok(explore.includes(`references/premium-${kind}.md`), `explore cites ${kind}`)
+	}
+})
+
+test('every premium card has all its fields, and paywalls and first runs have twenty', async () => {
+	const fields = ['Image', 'Big idea', 'Key concepts', 'Steal this', 'Use it if']
+	for (const [kind, minimum] of [['paywall', 20], ['onboarding', 20], ['home', 1], ['store-screenshots', 1], ['app-icon', 1]] as const) {
+		const text = await readFile(join(packagedSkillDir, 'references', `premium-${kind}.md`), 'utf8')
+		const cards = text.split(/^### /m).slice(1)
+		assert.ok(cards.length >= minimum, `${kind} has ${cards.length} cards`)
+		for (const card of cards) {
+			for (const field of fields) {
+				assert.ok(card.includes(`**${field}:**`), `${kind}: ${card.split('\n')[0]} has no ${field}`)
+			}
+		}
+	}
+})
+
+test('every premium rule is asked in the checklist, and none of them cites a source', async () => {
+	const text = await readFile(join(packagedSkillDir, 'heuristics', 'premium-patterns.md'), 'utf8')
+	const ids = [...text.matchAll(/<Rule id="(prem-[a-z-]+)"/g)].map((match) => match[1]!)
+	assert.ok(ids.length >= 36)
+	for (const id of ids) {
+		assert.ok(text.includes(`<Verify rule="${id}">`), `${id} has a Check line`)
+	}
+	assert.doesNotMatch(text, /https?:\/\/|x\.com|^Source:/m)
+})
+
 /** A project from the passing brief, changed by setup, checked by run, then removed. */
 async function inProject<T>(
 	setup: (cwd: string) => Promise<void>,

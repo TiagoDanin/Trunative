@@ -51,6 +51,8 @@ const LABEL_WORDS = 6
  * wireframe so a skipped explore step is visible to this checker and not only
  * to whoever read the response it was written into.
  */
+/** Screens whose colour, type and imagery decide how premium they feel, so a greyscale record alone is not enough. */
+const PREVIEW_KINDS = /(?:paywall|upgrade|onboarding|first-run|home|app-icon|store-screenshots?)[^/\\]*\.md$/i
 const EXPLORE = ['Default', 'Context', 'Candidates', 'Distance', 'Chosen', 'Lost']
 
 /** The floor on how many of the nine relations each pair of candidates differs in. */
@@ -586,7 +588,7 @@ export async function uncovered(cwd: string, briefs: string[]): Promise<string[]
  * Research line, when there is one, naming a source or `none`, since
  * whether the winner is right is the gate's question and not this checker's.
  */
-function checkExplore(drawing: string, wireframe: string): Finding[] {
+function checkExplore(drawing: string, wireframe: string, preview = false): Finding[] {
 	const findings: Finding[] = []
 	const add = (detail: string, line: number): void => {
 		findings.push({ kind: 'explore', detail, file: wireframe, line })
@@ -620,6 +622,11 @@ function checkExplore(drawing: string, wireframe: string): Finding[] {
 	const research = value('Research')
 	if (research && !/^none\b/i.test(research) && !/\b(primary|secondary)\s*:\s*(?!none\b)\S/i.test(research)) {
 		add('the Research line names no source, give primary: or secondary: with the source, or start with none and the reason', at)
+	}
+
+	// shortcut: the kind is read from the brief's file name, so a paywall named otherwise escapes it, revisit when briefs carry a kind field.
+	if (preview && !value('Preview')) {
+		add('this kind of screen needs a colour preview, and the explore record has no Preview line naming it and the two directions compared (flow/spec.md)', at)
 	}
 
 	const distance = value('Distance')
@@ -901,7 +908,7 @@ async function checkBrief(cwd: string, file: string, against: Context): Promise<
 		add('wireframe', `no ${wireframe}, the spec step draws one before the gate`, 0)
 	} else {
 		const drawing = await readFile(join(cwd, wireframe), 'utf8')
-		findings.push(...checkExplore(drawing, wireframe))
+		findings.push(...checkExplore(drawing, wireframe, PREVIEW_KINDS.test(file)))
 		drawing.split(/\r?\n/).forEach((line, index) => {
 			for (const match of line.matchAll(HEX)) {
 				if (chroma(match[0]!) > 0.1) {

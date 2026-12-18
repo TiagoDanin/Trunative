@@ -185,7 +185,7 @@ The wireframe is scaffolding, not a second contract. After approval nothing read
 
 ### The colour preview
 
-Optional, and used when the character of the flow is the risk: a first run, a paywall, the screens of a game, anything where "could this belong to any app" is the question. A greyscale frame settles structure and hides identity on purpose, so an owner who is deciding whether the thing feels like their product has nothing to decide on. The owner approves or rejects what they can see.
+Required for a first run, a paywall, a home, the store images and the app icon, because colour, type, imagery and motion are what make those feel premium and a greyscale frame hides all four. For anything else it is optional, and used when the character of the flow is the risk: the screens of a game, anything where "could this belong to any app" is the question. The explore record carries a `Preview` line for the required kinds, naming the file that was rendered and the two directions it compared. A greyscale frame settles structure and hides identity on purpose, so an owner who is deciding whether the thing feels like their product has nothing to decide on. The owner approves or rejects what they can see.
 
 After the structural wireframe is drawn and looked at:
 
