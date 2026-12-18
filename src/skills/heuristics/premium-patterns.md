@@ -8,7 +8,7 @@ The file is opened for screens that sell (a paywall, an upgrade sheet), screens 
 
 ## <Rule id="prem-result" severity="p3" description="The top of an offer shows what the person ends up with, not what the product contains" />
 
-A before and after, a line plotting the person's trajectory with and without the product, or a promise with a figure in it. Features go lower or nowhere. Whatever is promised is delivered by the entitlement (`copy-claims`).
+A before and after, a line plotting the person's trajectory with and without the product, or a promise with a figure in it. Features go lower or nowhere. Only 17% of paywall headlines sell an outcome, against 18% that sell access and 18% a free trial. Whatever is promised is delivered by the entitlement (`copy-claims`).
 
 ## <Rule id="prem-three-plans" severity="p3" description="Plans sit side by side in cards of one size, and the one the product recommends is set apart by an outline and a tag" />
 
@@ -50,7 +50,7 @@ Rendered on a dark or graded ground, with the exit control still reachable and s
 
 ## <Rule id="prem-ask-first" severity="p3" description="A first run asks about the person before it offers anything, one question to a screen" />
 
-Progress at the top, the action fixed at the bottom of every screen, and an editable summary of the answers at the end. How many questions earn their screen is `onboard-questions`.
+Progress at the top, the action fixed at the bottom of every screen, and an editable summary of the answers at the end. How many questions earn their screen is `onboard-questions`. The median first run has 5 screens, and a paywall inside the first run converts install to paid at 1.35% with a trial against 0.89% for one met later in the app. Multi-page paywalls inside the first run converted 12.41% against 9.07% for a single page in one vendor's data.
 
 ## <Rule id="prem-use-answer" severity="p3" description="A later screen speaks with an earlier answer" />
 
@@ -142,7 +142,7 @@ Its handle says what is inside. Choosing between a drawer, a sheet and a screen 
 
 ## <Rule id="prem-shot-promise" severity="p3" description="The first store image is one large promise in two or three lines, with proof beside it" />
 
-A rating or a count the store and the product can both show (`sub-honest`).
+A rating or a count the store and the product can both show (`sub-honest`). Vendors who publish screenshot tests report 20% to 30% conversion lifts from redesigned screenshots, and since only their wins are published, read it as a direction and not a promise.
 
 ## <Rule id="prem-shot-highlight" severity="p3" description="Each store image carries one benefit, with one word of its title highlighted" />
 
@@ -160,7 +160,7 @@ Shortened from a real review and never rewritten.
 
 ## <Rule id="prem-icon-character" severity="p3" description="The icon is one large soft character cut by the edge, warm on a light ground, with no text" />
 
-It is looked at on a dark home screen beside other apps before it is chosen. The icon rules are `icon-app`.
+It is looked at on a dark home screen beside other apps before it is chosen. The icon rules are `icon-app`. Vendors report 10% to 25% conversion lifts from a better icon, with the same selection bias, so the icon is tested in the store's own product page experiments and not assumed.
 
 <Check>
 
