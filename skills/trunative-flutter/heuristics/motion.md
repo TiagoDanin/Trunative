@@ -6,13 +6,15 @@ Generated screens fail this in a recognisable way: motion appears everywhere exc
 
 Press feedback timing is `touch-feedback`. Loading and skeleton behaviour is `state-loading`. The predictive back gesture is `touch-gestures`. What a drag does when it is let go is `touch-release`. Token values and per-stack API names are in `references/motion-tokens.md`.
 
-Rules in this file, in order: `motion-job`, `motion-answered`, `motion-platform`, `motion-model`, `motion-duration`, `motion-choreo`, `motion-loop`, `motion-autoplay`, `motion-timed`, `motion-blocks`, `motion-milestone`, `motion-cheap`, `motion-reduced`.
+Rules in this file, in order: `motion-job`, `motion-answered`, `motion-platform`, `motion-flourish`, `motion-model`, `motion-duration`, `motion-choreo`, `motion-loop`, `motion-autoplay`, `motion-timed`, `motion-blocks`, `motion-milestone`, `motion-cheap`, `motion-reduced`.
 
 ## `motion-job` Every animation answers a question, and there are three questions
 
 Continuity: this came from that, or it went there. Latency: work is happening and here is the shape of it. Acknowledgement: your touch landed, and where it completed something the person was counting toward, a run of days, a goal, a first, what it completed (`motion-milestone`). Point at an animation and name which of the three it serves. If the answer is that the screen felt static, delete it.
 
 The frequent interactions are already animated, and the two platforms want different things done about it. On iOS, do not add motion to a switch, a row selection or a tab change: the system tuned those and a hand-written replacement trades something tuned for something invented. On Android those same components move from the theme's motion scheme, so a build that wants them calmer or livelier changes the scheme rather than animating the component where it is used.
+
+How often it plays decides how much of it there is. A movement met many times in one sitting (switching sections, opening a row, ticking an item, the same add button) stays at what the platform already does, or at a press response and nothing after it: the flourish that pleased the first time is a wait by the twentieth. Extra movement belongs to what happens rarely, and `motion-milestone` owns the rarest.
 
 The count is per screen, and at rest means no work outstanding, no gesture in progress and no media playing. In that condition nothing moves, with one exception: an indicator saying work is still happening, which is `state-loading`.
 
@@ -34,12 +36,27 @@ Push, sheet, cover and dismissal come with motion attached. Where the container 
 
 Custom transition code between screens (`PageRouteBuilder` with a hand-written `transitionsBuilder`, `enterTransition`, `exitTransition`, `popEnterTransition` or `popExitTransition` overriding a `composable()` destination's preset, a `UIViewControllerAnimatedTransitioning` for an ordinary push) needs a reason written next to it. Which container is right in the first place is `nav-container`.
 
+A surface drawn over another says which is in front: the one behind stays visible, dimmed or stepped back, the way the platform's sheet and dialog already do it. A hand-built overlay that keeps both at the same depth reads as two screens mixed together.
+
+## `motion-flourish` Expressive motion is for moments and things, never for controls [P3]
+
+Exaggerating past the final size, squashing and stretching, winding back before moving, travelling in an arc and adding a second movement to reinforce the first all make motion read as alive. Each also costs time, so where it plays matters more than how well it is drawn.
+
+- They belong to what happens rarely (`motion-milestone`), to a character (`icon-character`), to a game piece, and to an object the person threw or collected. A button, switch, row, field, tab, sheet or screen keeps the platform's motion.
+- Winding back never answers a touch: the first frame after the finger moves toward the result. Anticipation is for a sequence that plays on its own once the touch was already acknowledged (`touch-feedback`).
+- An arc is for an object going from one place to another, such as an item flying into a cart. Surfaces and screens travel straight.
+- Squash keeps the volume: wider when shorter. Exaggeration settles back to the true size, and nothing that is being read is deformed.
+- One secondary movement per event, smaller than the main one and finished with it.
+- With reduced motion set, all of it goes (`motion-reduced`).
+
 ## `motion-model` Name the platform's model, never a literal value
 
 Two motion systems, and using the wrong one is what makes a build feel foreign.
 
 - **iOS is spring based.** `Animation.spring(response:dampingFraction:)` or `UIView.animate(springDuration:bounce:)`, and the parameter is bounce, not a curve. Apple publishes no duration table for UI motion, so a millisecond figure attributed to iOS was invented by whoever wrote it.
 - **Material ships both.** The Views library still carries sixteen duration tokens and seven easing tokens, and adds six springs beside them. The Compose Material scheme carries no duration and no easing at all: `MaterialTheme.motionScheme` exposes six specs, three spatial and three effects, in a standard or an expressive scheme, and `MaterialExpressiveTheme` defaults to expressive. Material motion on Compose is therefore reached as a spring spec. `tween` and the easing curves stay available for animations outside the Material scheme.
+
+Travel eases: something that moves on its own starts and settles, and constant speed is kept for what reports a steady rate (a determinate bar, a spinner) or follows a finger. What leaves goes faster than it arrived, and nothing appears from zero size: it enters from close to its own size, with a fade.
 
 Spatial springs move a thing and may overshoot. Effects springs carry color and opacity, where overshoot means the value passes its own target and the color is briefly wrong.
 
@@ -57,6 +74,8 @@ Duration rises with the area covered: a chip changing tint and a full screen cov
 ## `motion-choreo` One thing leads [P3]
 
 When several elements move at once, the eye needs one anchor. Give the change a single subject, either an element that persists across the transition (`SharedTransitionLayout` on Compose, `.navigationTransition(.zoom(sourceID:in:))` on iOS 18, `Hero` on Flutter) or one region that moves while the rest holds still. Four independent animations at four different durations is not choreography, it is four animations.
+
+A pair the framework cannot join still has to be recognisable across the change. Give the destination's lead element the outline the tapped one had, its proportions and its rounding, or the person has to work out again which thing they opened.
 
 Stagger only where the content genuinely arrives as a list, only on first appearance, and only within a budget: at most 30ms of step between rows and at most 200ms of added delay across the visible ones, so the last row is not waiting on the first. A stagger that replays on every scroll, every refresh or every filter change turns the list into a slot machine, and it re-runs on recycled rows, so it fires for rows that were already on screen.
 
@@ -110,7 +129,7 @@ A day added to a run, a goal met, a first lesson finished: this is the one momen
 
 ## `motion-cheap` Hand-written animation moves transform and opacity, not layout
 
-The test is who owns the animation, not which property moves. The framework's own layout animations are tuned and batched, so a shared element or container transform, `AnimatedVisibility`, `Modifier.animateContentSize`, `Modifier.animateItem` and Flutter's implicit `Animated*` widgets are all correct, including where they animate bounds. What this rule bans is the hand-written kind: a value driven per frame on the main thread into width, height, margin, padding or a static offset, which re-runs measurement every frame and is how a smooth-looking animation becomes the dropped-frame complaint. The frame budget it has to fit inside is `perf-frame`, and a 120Hz panel halves it.
+The test is who owns the animation, not which property moves. The framework's own layout animations are tuned and batched, so a shared element or container transform, `AnimatedVisibility`, `Modifier.animateContentSize`, `Modifier.animateItem` and Flutter's implicit `Animated*` widgets are all correct, including where they animate bounds. What this rule bans is the hand-written kind: a value driven per frame on the main thread into width, height, margin, padding or a static offset, which re-runs measurement every frame and is how a smooth-looking animation becomes the dropped-frame complaint. Code that runs on every frame allocates nothing: no new list, object or closure inside it. The frame budget it has to fit inside is `perf-frame`, and a 120Hz panel halves it.
 
 - React Native: `useNativeDriver: true`, or Reanimated, so the animation is not sitting behind whatever the JS thread is doing. Layout properties do not support the native driver at all.
 - Compose: animating a static offset value re-runs composition and measurement, so take the lambda form of `Modifier.offset`, which defers the read to placement, or `graphicsLayer`, which defers it to draw.
@@ -136,10 +155,11 @@ Motion is also never the only carrier of a change. Anything that says its piece 
 
 Review answers each of these against the code, pointing at the line:
 
-- Every animation on the screen serves continuity, latency or acknowledgement; and separately, with no work outstanding, no gesture in progress and no media playing, the only thing still moving is a latency indicator. `motion-job`
+- Every animation on the screen serves continuity, latency or acknowledgement; and separately, with no work outstanding, no gesture in progress and no media playing, the only thing still moving is a latency indicator; and no action repeated many times in a sitting carries movement beyond the platform's own or a press response. `motion-job`
 - Every change of place, every commit and every wait leaves its own question answered, and no surface is swapped for another without the two being connected. `motion-answered`
 - No custom transition replaces a platform push, sheet, cover or dismissal without a written reason. `motion-platform`
-- iOS motion is expressed as springs reached from one named set, Android motion through the scheme or the tokens, and no duration, curve or stiffness is a literal at a call site. `motion-model`
+- Overshoot past size, squash, wind-back, arcs and secondary movement appear only on rare moments, characters, game pieces or thrown objects, never on a control or a screen, nothing winds back in answer to a touch, and reduced motion removes them. `motion-flourish`
+- iOS motion is expressed as springs reached from one named set, Android motion through the scheme or the tokens, and no duration, curve or stiffness is a literal at a call site; travel eases rather than moving at constant speed, exits are faster than entrances and nothing appears from zero size. `motion-model`
 - Routine transitions finish under 300ms, nothing an interaction waits on exceeds 400ms, and larger movements take longer than smaller ones. `motion-duration`
 - One element or region leads each transition, and any stagger runs on first appearance only, stepping at most 30ms per row and adding at most 200ms overall. `motion-choreo`
 - Nothing pulses to attract attention, nothing animates in on the first screenful, self-starting motion beside other content has a pause control past 5 seconds, auto-updating figures have one at any duration, nothing flashes more than 3 times a second, and every animation ends when its reason ends. `motion-loop`
@@ -150,7 +170,7 @@ Review answers each of these against the code, pointing at the line:
 - Layout properties are animated only by the framework's own layout animations, hand-written animation stays on transform and opacity, and the React Native animations declare the native driver. `motion-cheap`
 - The reduced-motion flag is read on every platform the app ships to, iOS substitutes rather than deletes, and the Android screen still reads with nothing animating. `motion-reduced`
 
-Five of these are not answered from the file. `motion-milestone` is answered by tapping the action on the sequence's first frame, tapping elsewhere during it, reaching the same kind of milestone a second time, and reaching it once more with reduced motion on. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one.
+Five of these are not answered from the file. `motion-milestone` is answered by tapping the action on the sequence's first frame, tapping elsewhere during it, reaching the same kind of milestone a second time, and reaching it once more with reduced motion on. `motion-timed` is answered with the screen reader on and again by taking a call halfway through a panel, since a sequence that only pauses on a finger looks complete in every silent test. `motion-reduced` is answered on a device with the setting turned on, because a reduced-motion path that was written and never wired to the flag reads exactly like one that works. `motion-cheap` is answered half in the source, where the native driver and the animated properties are visible, and half in the frame profiler, which is the only place a dropped frame exists. `motion-blocks` is answered by tapping through a transition and pressing back during one. `motion-flourish` is answered by using the action several times in a row and watching whether the movement starts to be waited on.
 
 ## Reaches
 
@@ -159,6 +179,7 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/accessibility.md`: `a11y-media`, `a11y-gesture`
 - `heuristics/colors.md`: `color-roles`
 - `heuristics/feedback.md`: `fb-silent-success`
+- `heuristics/icons-and-imagery.md`: `icon-character`
 - `heuristics/layout.md`: `layout-fold`
 - `heuristics/navigation.md`: `nav-container`
 - `heuristics/states.md`: `state-loading`, `state-offline`, `state-interrupt`

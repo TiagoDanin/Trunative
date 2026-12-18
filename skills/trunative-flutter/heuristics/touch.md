@@ -6,7 +6,7 @@ It is blunt: the contact patch is an oval of 16 to 20mm for a fingertip and more
 
 Add the fourth condition that belongs to the device rather than the hand: the grip changes constantly, often within a single task, so nothing can assume the phone is being held the way it was a moment ago.
 
-Rules in this file, in order: `touch-floor`, `touch-spacing`, `touch-nested`, `touch-reach`, `touch-destructive`, `touch-feedback`, `touch-affordance`, `touch-gestures`, `touch-release`, `touch-long-press`, `touch-keyboard`.
+Rules in this file, in order: `touch-floor`, `touch-spacing`, `touch-nested`, `touch-reach`, `touch-destructive`, `touch-feedback`, `touch-affordance`, `touch-gestures`, `touch-release`, `touch-long-press`, `touch-hold`, `touch-keyboard`.
 
 ## `touch-floor` The target is the hit area, never the drawing [P1]
 
@@ -118,13 +118,25 @@ Holding a finger on a message, a row or a photo is where both platforms put the 
 
 `CupertinoContextMenu` on iOS, and on Android a `MenuAnchor` opened from `onLongPress` with `Feedback.forLongPress`.
 
+## `touch-hold` A control that has to be held says so, fills while it is held, and has another way in
+
+Holding a button until it fills is used to make an act feel deliberate or to stop a stray tap from firing it. Both work only when the person knows to hold: a tap that does nothing reads as a broken button.
+
+- The words on the control say to hold, before the first touch.
+- Progress is drawn from the first frame of the hold, outside the area the finger covers, and reaching the end is felt and seen.
+- Letting go early, or sliding off, cancels and empties the progress. A short tap answers by saying to hold, never with silence.
+- Reserve it for an act that happens rarely or that the product wants felt. On something done many times a day it is a delay, and on a destructive act it replaces neither undo nor the choice `fb-confirm-test` makes.
+- A screen reader, a switch and a keyboard complete it with one activation, or through a named action (`a11y-gesture`).
+
 ## `touch-keyboard` Half the screen, arriving without warning
 
 The keyboard is not an overlay that happens to the screen, it is part of the screen for as long as someone is typing, and it deserves the same design attention as anything else that takes up that much room.
 
 - The focused field stays visible when it opens. Test the last field of a form, not the first: the first one always passes.
 - Which keyboard opens, and what its return key does, is decided per field rather than globally. `form-input` covers that in full.
+- In a form the return key moves to the next field, and on the last one it submits.
 - A fixed bottom action either rises with the keyboard or is reachable above it. Leaving it underneath means the user types and then cannot submit.
+- What moves for the keyboard moves with it, on the system's own timing, both arriving and leaving. A guessed delay or a fixed duration leaves a gap on the way up and a jump on the way down.
 
 ## Check
 
@@ -140,9 +152,10 @@ Review answers each of these against the code, pointing at the line:
 - No custom gesture starts in a system edge zone without an explicit exclusion, the system's back gesture keeps its own predictive animation, standard gestures keep their standard meaning, and every gesture has a visible equivalent on screen. `touch-gestures`
 - Every drag built by hand picks its outcome from the resting point that position and velocity imply, settles on a named spring that starts at the release speed, stops under a finger that lands on it mid flight, keeps the grabbed point under the finger, and gives at the ends of its range. `touch-release`
 - A long press opens the platform's menu anchored to a lifted or previewed item, ordered by use with destructive actions last and apart, every action is reachable another way and as a named action, nothing irreversible fires on the press, and the menu leaves on a tap outside and on back. `touch-long-press`
-- With the keyboard open, the focused field is visible and the primary action is reachable. `touch-keyboard`
+- Every held control says to hold before it is touched, draws progress outside the finger, cancels on release or slide off, answers a short tap with the instruction, and completes with one activation or a named action for assistive input. `touch-hold`
+- With the keyboard open, the focused field is visible and the primary action is reachable, what moves for the keyboard moves with it in both directions, and in a form the return key advances and the last one submits. `touch-keyboard`
 
-Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk.
+Hit areas are measured, not estimated: read the bounds in the inspector or the layout tree. A target that looks big enough next to a 24dp icon is exactly the one that is not. `touch-release` is answered with a short fast flick and with a long slow drag released backwards, on the device and then on the frames of a recording, because a threshold on distance alone passes every slow test anyone runs at a desk. `touch-hold` is answered with a finger on the control: one short tap, one hold released halfway, one hold slid off, one full hold, and then one activation with the screen reader on.
 
 ## Reaches
 

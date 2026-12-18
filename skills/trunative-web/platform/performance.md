@@ -45,6 +45,10 @@ Each stack names the way off, and the move is written at the call site rather th
 
 One refresh interval is 16.6ms at 60Hz and 8.3ms on a 120Hz panel. What follows from it is that no value in the code may assume it. A 16ms timer, a frame count used as a duration, or an animation stepped by a fixed interval is a build tuned for one panel that stutters on the next one, and phone panels now run at 60Hz, 90Hz and 120Hz in the same product line. Motion comes from the stack's own frame callback or from `motion-cheap`.
 
+Typing is where the budget is missed with nothing animating. A keystroke redraws the field and what depends on it, not the screen: state read by one part of the screen lives in that part, and a value that changes on every character is kept out of anything shared by the whole app. The typed character appears first, and whatever is expensive to derive from it, a filtered list, a highlight, follows.
+
+A transition shares its frames with the screen it is bringing in. What that screen needs that is heavy and not visible in the first frame starts after the transition ends.
+
 Two ceilings sit above the budget. No frame in the app may take longer than 700ms, which is the point a frame stops being slow and reads as the app having stopped. And Android's vitals dashboard counts frames against a fixed 16ms whatever the panel is doing, so a build that meets a 120Hz deadline still reads as slow there. That is a reporting convention rather than a bar the store enforces, and the number to design against stays the device's own refresh interval.
 
 ## `perf-overdraw` The look has a per-frame price, and a still screen pays it too
@@ -84,7 +88,7 @@ Thermal throttling is the failure that hides all the others: the same code that 
 
 The install is a conversion step taken on a cellular connection, on a device that is often nearly full. Google Play shows a warning on a mobile data connection above 200MB and reports uninstalls on devices with under 2GB free; iOS flags any device variant above its 200MB over-the-air download limit. Staying far below either is the normal case rather than an achievement.
 
-The store builds already do most of the work: an app bundle and app thinning each send one density and one architecture to the device. What still fails is the build that goes around them, a universal or fat binary made for sideloading or for CI carrying every density and every ABI at once, which is what `flutter build apk` produces until it is split per ABI. The assets are authored at every density the platform asks for (`icon-vector`) and exactly one of them lands on the phone. Fonts ship the weights the type scale actually names and no others, which is usually two or three. Anything large that the first session does not open is downloaded after install rather than carried inside the build.
+The store builds already do most of the work: an app bundle and app thinning each send one density and one architecture to the device. What still fails is the build that goes around them, a universal or fat binary made for sideloading or for CI carrying every density and every ABI at once, which is what `flutter build apk` produces until it is split per ABI. The assets are authored at every density the platform asks for (`icon-vector`) and exactly one of them lands on the phone. Fonts ship the weights the type scale actually names and no others, which is usually two or three. Anything large that the first session does not open is downloaded after install rather than carried inside the build. Where the code ships as a bundle, its size is read on each release and a jump is traced, often to an index file that drags a whole folder in for one name.
 
 ## `perf-measure` The slowest supported device, a release build, and production-scale data
 
@@ -112,7 +116,7 @@ Review answers each of these against the code, pointing at the line:
 
 - Nothing initializes on the launch path that the first screen does not draw, and any launch whose first frame is a placeholder reports its own time to full display. `perf-cold-start`
 - Zero parses, queries, file reads, decodes or whole-collection sorts run on the drawing thread, and each one names where it moved to. `perf-main-thread`
-- No timer, duration or step count assumes 60Hz, and every hand-written animation is driven by the stack's frame callback. `perf-frame`
+- No timer, duration or step count assumes 60Hz, and every hand-written animation is driven by the stack's frame callback, a keystroke redraws the field and its dependents rather than the screen, and heavy work the first frame does not show waits for the transition to end. `perf-frame`
 - No two translucent or blurred layers stack over the same content, elevation comes from a token count rather than a per-card decision, and no gradient or shader runs behind a whole screen. `perf-overdraw`
 - Every decode targets the box the image is drawn into, declared at the load site wherever the loader cannot derive it, and no decode runs on the drawing thread. `perf-decode`
 - Every cache the app wrote states a maximum and an eviction rule and no library cache has had its bound removed, every listener, observer and subscription a screen registers is removed with it, and nothing depends on a trim-memory level the platform no longer sends. `perf-memory`

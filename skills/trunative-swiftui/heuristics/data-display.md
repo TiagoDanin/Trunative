@@ -12,6 +12,7 @@ Rules in this file, in order: `data-precision`, `data-table-shape`, `data-subjec
 
 Decide the digits from the measurement, not from the type. A step count is an integer, a body weight is one decimal, a currency is the minor units its code declares, and a ratio computed from two small integers is not a four decimal percentage no matter what the division returns. The column is narrow enough that a digit spent is a digit not spent on the label beside it.
 
+- A large count read at a glance is shortened by the platform's compact formatter, without a trailing zero. Money the person pays or owes is never shortened.
 - One rounding rule per quantity, applied in one place. The same value showing as 12.4 on the detail screen and 12 in the list is a bug report waiting to be filed, and the reader is right to file it.
 - Where the figure is rounded and someone might act on the exact one, say it is rounded and give a route to the exact figure. There is no hover and no tooltip here, so that route is a target: a tap, a detail row, an expanded state. Implying exactness costs more than the extra tap.
 - A figure the reader will carry somewhere else, a reference, an account number, a code, a total, is selectable or has a copy affordance on it, because the alternative is transcribing it by hand from a screen they cannot put beside anything. `share-copy` owns what confirms the copy.
@@ -129,6 +130,7 @@ A boarding pass, an entry ticket, a membership card, a payment code, an address 
 - The value it carries is also printed beside it as text, grouped so it can be read aloud, for the reader that fails and for the call with support. A long value shortened in the middle keeps its first and last characters and copies whole (`share-copy`).
 - Nothing animates over it and nothing covers it: no banner, no snackbar, no bar across the quiet zone (`layout-overlays`).
 - Where the platform has a wallet that can hold it, adding it there is offered, since the wallet already does all of the above, the lock screen included.
+- A code nothing reads is not drawn. A barcode or a QR as ornament on a receipt or a card gets held up at a counter and fails there.
 
 The window scene's `screen.brightness`, saved on appear, set to 1 and restored on disappear. A pass the system wallet can hold is offered through `AddPassToWalletButton`.
 
@@ -160,7 +162,7 @@ Review answers each of these against the code, pointing at the line:
 - Instants are stored with a zone where the zone is a fact, calendar dates are never zone converted, the clock setting is read on Android, and no formatted string is parsed or asserted against. `data-time-instant`
 - One measurement system per screen, converted at the display edge without gaining precision, and no figure reaches the screen without its unit on it or over its column. `data-units`
 - Near dates use the platform picker and far dates a keyboard entry mode, ranges use a range picker, minute intervals divide into sixty, durations never use a time of day picker, the time picker takes the system clock setting, and no calendar grid is hand built. `data-date-entry`
-- A code meant for a scanner is as large as the column allows with a clear quiet zone, dark on light in both appearances, raises the brightness and stays on while shown and restores both on leaving, opens with no connection, prints its value as readable text beside it, and nothing animates over it or covers it. `data-code-scan`
+- A code meant for a scanner is as large as the column allows with a clear quiet zone, dark on light in both appearances, raises the brightness and stays on while shown and restores both on leaving, opens with no connection, prints its value as readable text beside it, nothing animates over it or covers it, and no code is drawn that nothing reads. `data-code-scan`
 - Zero, unknown and not applicable render as three different things with the dash reserved for the last of them, unknown says why where it matters, aggregates over incomplete sets declare their coverage, and a value derived from an unknown input is unknown rather than computed from a default. A missing key or a decode failure reaches the screen as an error, never as empty, and a history of expected events shows the missed ones. `data-empty-null-zero`
 
 Run `data-precision`, `data-time-relative` and `data-empty-null-zero` against real records rather than the mock ones. Seeded data has no nulls, no zeros, no thirteen digit floats and no timestamps from last year, which is exactly why the screen looks finished. `data-code-scan` is answered by scanning the code with a real reader, in airplane mode, at whatever brightness the phone was left at.

@@ -34,7 +34,11 @@ This line is input to every candidate. A candidate that ignores it is not unusua
 
 Runs between steps 2 and 3 for a screen or a flow whose category is well known: a first run, a paywall, an empty state, a checkout, a settings screen, a permission ask, a review prompt. A category that many products have solved in public has an answer on the web that is better than the one remembered, and what is remembered is the cleaned-up version. A screen with no such category (the one odd screen of a product) skips this section and says so in one line.
 
-Search the web for how the leading products in the category do it, and for what the teardowns, case studies and published data say about what works. Read the pages and not only the result snippets. Then sort what was found by who wrote it:
+Where a library of real app screens is connected as a tool, start there: open the screens and flows of several leading products for this job, the images and not only their listings. It shows what they do and not why, and a product's revenue is no proof that one of its screens works.
+
+Search the web for how the leading products in the category do it, and for what the teardowns, case studies and published data say about what works. Read the pages and not only the result snippets.
+
+Then sort what was found by who wrote it:
 
 - **Primary**: the company's own writing or data about its own product, an engineering post, a conference talk, a published experiment, the platform's documentation.
 - **Secondary**: a vendor's blog, a teardown by someone who sells to the category, a roundup, a newsletter. These describe what a product does and are weaker on why it works.

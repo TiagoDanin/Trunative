@@ -2,11 +2,11 @@
 
 A phone is used on a train, in a queue, and across a table. The person beside the user is close enough to read a six inch screen, has no reason to look away, and is part of the threat model in a way no desktop design assumes. On top of that the operating system photographs the app without asking, to draw the app switcher.
 
-This file covers two things: what a stranger standing there can see, and what leaves the device as a record of what the user did. Asking for access to data is `permissions.md`. Identity and the session are `auth.md`. What a notification shows over a locked screen is `notify-lockscreen`; here the screen is unlocked and the app is the one drawing it.
+This file covers three things: what a stranger standing there can see, who else sees what the user publishes, and what leaves the device as a record of what the user did. Asking for access to data is `permissions.md`. Identity and the session are `auth.md`. What a notification shows over a locked screen is `notify-lockscreen`; here the screen is unlocked and the app is the one drawing it.
 
 Two of the platform capabilities below are weaker than they are usually assumed to be, and one does not exist at all on iOS. Design so the screen is safe without them, then add them.
 
-Rules in this file, in order: `priv-shoulder`, `priv-reveal`, `priv-switcher`, `priv-capture-block`, `priv-capture-detect`, `priv-gate`, `priv-instrument`, `priv-delete-data`, `priv-declared`.
+Rules in this file, in order: `priv-shoulder`, `priv-reveal`, `priv-switcher`, `priv-capture-block`, `priv-capture-detect`, `priv-gate`, `priv-audience`, `priv-instrument`, `priv-delete-data`, `priv-declared`.
 
 ## `priv-shoulder` Show the shortest form of a value that still does the job
 
@@ -66,6 +66,16 @@ The mechanism is `auth-biometric-session`: a device prompt re-authorizes a sessi
 - **What it does not cover.** A gate with no `priv-switcher` cover is read straight off the switcher thumbnail of the screen behind it. Both, or neither is worth having.
 - The way out stays open when the check cannot run. Sign out, deletion and support are reachable with the sensor unavailable or unenrolled, which is `sense-biometric`.
 
+## `priv-audience` Whatever others will see says who they are before it is sent [P1]
+
+A post, a review, a logged workout, a list, a location: once other people can see it, the person is publishing, and the screen that saves it looks the same as the one that keeps it private unless it says otherwise. Finding out from a stranger's reaction is too late to take it back.
+
+- The audience is on the screen that commits, beside the commit control, in words that name the people: "Anyone", "Your followers", "Only you". An icon alone does not say it.
+- Changing it takes one tap from that screen, between every audience the product has.
+- What it starts on is stated on the control and is a decision recorded in `STACK.md`. After the person changes it, their last choice for that kind of content is where the next one starts, and a widening is never carried over from a different kind.
+- A published item shows its audience to its author and lets them change it or remove it afterwards.
+- A save that publishes nothing needs none of this, and one that publishes as a side effect (a finished workout posting to a feed) is publishing and owes all of it.
+
 ## `priv-instrument` Nothing the user typed, imported or received leaves the device in a log, a crash report or an event
 
 Apple requires explicit consent and a clear visual or audible indication when an app records or logs user activity, and names screen recordings and other user inputs in that requirement. Session replay is therefore a store rule before it is a taste question.
@@ -108,11 +118,12 @@ Review answers each of these against the code, pointing at the line:
 - Capture blocking is scoped to the screen that needs it, is not relied on as a guarantee, and no screen puts two halves of one secret together. `priv-capture-block`
 - Capture detection is used as a notice the user was warned about, never as protection, and the live mirroring signal is read on both platforms and answered by hiding the region rather than by ending the session. `priv-capture-detect`
 - The gate covers an area rather than the app, re-locks on background and idle, and ships together with the switcher cover. `priv-gate`
+- Every commit that makes something visible to others names the audience in words beside the control and changes it in one tap, the starting value is recorded in `STACK.md`, a changed choice is remembered per kind of content, and the author can see, change and remove it afterwards. `priv-audience`
 - No log, crash report, analytics event or replay session carries typed text, imported or received content, masked values, tokens or full identifiers, and no exception message, model `toString` or logged body quotes the content it was handling. `priv-instrument`
 - Data deletion exists separately from account deletion, removes the row rather than hiding it, says which copies went, names what is retained and why, and reaches the on device leftovers. `priv-delete-data`
 - `STACK.md` records what both stores were told, that record matches the dependency list and the requests in the diff, and the in-app disclosure and the policy route both exist. `priv-declared`
 
-Check the first three on a running build rather than in the source: the cover, the mask on every route onto the screen, and the reveal reverting are all things a screen can be written to do and still fail to do. Two more do not come out of the app at all. Open the data safety form in the Play console and the privacy details in App Store Connect and read both against what `STACK.md` records, and confirm on the server, not in the app, that a delete took the row away rather than flagging it.
+Check the first three on a running build rather than in the source: the cover, the mask on every route onto the screen, and the reveal reverting are all things a screen can be written to do and still fail to do. Two more do not come out of the app at all. Open the data safety form in the Play console and the privacy details in App Store Connect and read both against what `STACK.md` records, and confirm on the server, not in the app, that a delete took the row away rather than flagging it. `priv-audience` is answered with two accounts: publish under each audience from one and look for it from the other.
 
 ## Reaches
 

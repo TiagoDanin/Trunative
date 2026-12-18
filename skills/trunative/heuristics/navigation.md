@@ -47,6 +47,7 @@ On a phone the modal covers its parent, so there is no visible background to cli
 Results over a map, a queue over a player, the steps of a route over the route: the lower layer is the subject, and the sheet is a second layer of the same screen that the person resizes. It is not a task stacked on top, and the exits `nav-modal` asks for do not apply to it. Built from the modal sheet component it gets a scrim, a swipe down that dismisses and a background that ignores taps, which are three wrong answers here.
 
 - The layer under it keeps taking touches at every height where it is visible: the map pans, a marker opens. A scrim appears, if ever, only at the tallest height, where the sheet has become the screen.
+- A height has a reason: it shows a whole piece of what is inside, or it is one the platform already names. A fraction of the screen chosen by taste cuts a row in half on the next device.
 - It rests at two or three heights, and the smallest still shows something useful, a title and a count of what is inside, rather than a handle on an empty strip. Swiping down at the smallest height does nothing, because there is nothing to leave.
 - The height is state. It survives rotation and process death (`nav-restore`), and it does not snap back to a default each time the content under it changes.
 - The layer under it frames its content inside the part the sheet leaves uncovered: a map recentres with padding equal to the sheet's current height (`map-camera`), and a list underneath ends above it (`layout-chrome`).

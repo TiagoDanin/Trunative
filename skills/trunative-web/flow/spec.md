@@ -132,6 +132,8 @@ Derive what the code shows and nothing more. A state the code does not implement
 
 This section is for code that existed before the task. A screen written in this session gets its brief before its code, and a brief written afterwards to complete the record is not a spec step: it recorded what was built, and nobody chose it.
 
+A redesign of an existing screen starts with an inventory of what it does today, read from the code and, where it runs, from the screen: every action, every figure shown, every state, every way in and every way out. The inventory goes into the brief (Components, Interactions, Navigation and States), so each candidate is written against it. An item the new composition moves stays listed where it now lives. An item it drops is a removal, named to the person with its reason and asked at the gate. A feature that disappears because the new drawing had no room for it was never decided by anyone, and the person who used it finds out after the release.
+
 `npx trunative spec --coverage` lists the screen files in the project that no brief targets, so a screen without one is found before a structural change lands on it rather than after.
 
 A brief also goes stale from the other side, when a fix lands on its screen and moves hierarchy, actions, states or navigation without touching the brief. The fix updates the brief in the same change. `npx trunative spec` reports a target that changed after its brief did, which is a question to answer, not a defect by itself: a change that moved none of the four leaves the brief as it was, and says so.
@@ -227,12 +229,13 @@ Ask when the structure is a real decision, meaning any of these holds:
 - the screen changes what the product does: a new destination, a changed navigation model, a job moved from one screen to another;
 - an interaction is irreversible or costs money, and the structure decides how easy it is to reach;
 - the new structure contradicts one the user already approved;
+- a redesign removes something the screen does today, shown as before beside after with each removal listed;
 - the structure departs from a reference the user supplied and `PRODUCT.md` or `DESIGN.md` records, in any of the things that reference was recorded as deciding;
 - the change replaces something the person already knows the product by: the launcher icon, the launch surface, the display name under the icon, or anything `DESIGN.md` names as signature;
 - a colour preview was made, since it exists to put the structure and its character in front of the owner;
 - it is the first structural task of the session, so the user sees once how this step draws.
 
-The last two are never skipped on the ground that the request implied them. A departure from a reference is shown as the frame beside the reference, and a replaced icon, launch surface, name or signature element as the current one beside the proposed one. Neither ships on an approval the agent gave itself, and a request that only said "improve" or "polish" did not approve a new icon.
+A removal, a departure from a reference and a replaced identity element are never skipped on the ground that the request implied them. A departure from a reference is shown as the frame beside the reference, and a replaced icon, launch surface, name or signature element as the current one beside the proposed one. Neither ships on an approval the agent gave itself, and a request that only said "improve" or "polish" did not approve a new icon.
 
 Proceed without asking when none of them holds: the request already fixed the hierarchy, the actions and the navigation, and the chosen composition is what it asked for. The brief is still written, the candidates still compared and the frame still drawn and looked at. Say in the hand-off that the gate was skipped and on what ground, show the frame and the five lines anyway, and carry on to build. That is a report and not an approval, and the user can stop it there. A loop of build, ask, wait on every component is a gate people learn to click through, which protects nothing.
 

@@ -108,6 +108,8 @@ For illustrations and spot art made with whatever image model the environment of
 
 **Describe the slot in the request.** Give its aspect ratio and the region where text or an action will sit, so the subject is composed into the free part rather than cropped into it afterwards.
 
+**Say what has just happened.** The same subject is asked for differently on a screen where nothing exists yet and on one where the person finished something: still and understated for the first, caught mid movement for the second.
+
 **Inspect before shipping.** Place the piece on both surfaces at its drawn size and again magnified several times, and follow its edge all the way round. Trim it to its content with the padding the rest of the set uses, export through the variants above, and hold its weight to `perf-size`.
 
 ## Loading APIs

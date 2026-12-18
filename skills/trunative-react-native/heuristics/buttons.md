@@ -4,7 +4,7 @@ Everything a user taps to act or to choose: buttons, the floating action button,
 
 A phone shows one screen at a time to someone who is usually doing something else. The whole point of a control vocabulary here is that the answer to "what do I do now" arrives before any reading happens.
 
-Rules in this file, in order: `button-one-primary`, `button-ladder`, `button-target`, `button-size`, `button-label`, `button-state`, `button-fab`, `button-chips`, `button-tabs`.
+Rules in this file, in order: `button-one-primary`, `button-choices`, `button-ladder`, `button-target`, `button-size`, `button-label`, `button-state`, `button-fab`, `button-chips`, `button-native`, `button-tabs`.
 
 ## `button-one-primary` One primary action per screen, and a second one owes a reason
 
@@ -29,6 +29,12 @@ When two actions feel equal, the first reading is that the screen has two jobs. 
 **Reason required.** The brief's `primary_action` names both labels and says in one line why neither is preferred. "Both seemed important" is not that line: if the product would rather the person chose one, that one is the primary.
 
 Cancel, Back, Skip and Dismiss are never the emphasized control. They are the exit, and the exit does not need to be sold. A destructive action is not the top of the ladder either: it is a role of its own, it keeps its distance from the frequent controls, and it is never the primary of a screen the user opened to do something else.
+
+## `button-choices` A decision offers as many options as can be compared, and says which one to start from
+
+Every option added to a decision is read before any is taken. Options that stand side by side, plans, amounts, the answers in a sheet, are few enough to be compared in one look: two or three where each carries a price or a sentence.
+
+Past that, the set changes shape instead of growing: the common ones up front with the rest one step away, a list grouped under headings, or a search field. A likely answer arrives preselected where one is honest, so the person confirms instead of choosing (`set-default-first`). This is about choosing one answer. A catalogue being browsed is a list, not a decision.
 
 ## `button-ladder` Use the ladder the platform already defines
 
@@ -94,6 +100,12 @@ Four kinds, four jobs. Assist chips offer an action in context. Filter chips nar
 - A row of chips scrolls horizontally. Letting them wrap turns a filter row into a growing wall that pushes the content it filters off the screen.
 - Chips do not carry the primary action, and they are not a navigation control. A chip that changes screen is a tab wearing the wrong clothes.
 
+## `button-native` The platform's control is used, and a rebuilt one keeps everything it did
+
+A switch, a slider, a segmented control, a date or time picker, a menu and a share sheet come with the platform, with their timing, their haptic, their states and their place in the accessibility tree already right. A person has used the real one thousands of times, so every difference in a copy is noticed by the hand, whether or not it could be named.
+
+One is rebuilt only where the design needs something the platform control cannot be styled into. The rebuild then owes what was replaced: the same role, name and state to assistive technology, the same haptic on the same moment (`touch-feedback`), a pressed state, the disabled state, the gesture as well as the tap, and timing matched against the real one side by side on a device. A custom filled control with no platform pressed idiom shows the press by dimming or shrinking very slightly, and returns on release.
+
 ## `button-tabs` Tabs are navigation, not action
 
 Three to five destinations, and they are the top level of the app rather than a place for actions. They belong at the bottom, where the thumb is.
@@ -112,6 +124,7 @@ Three to five destinations, and they are the top level of the app rather than a 
 Review answers each of these against the code, pointing at the line:
 
 - At most one primary action is visible on the screen, counting the bottom bar, the top bar, the content and the FAB together, any sheet or dialog carries its own single primary, and a pair of equal primaries exists only where the brief names both and says why neither is preferred. `button-one-primary`
+- Options shown side by side for one decision can be compared in one look, a longer set is grouped, searched or cut to the common ones with the rest one step away, and an honest likely answer is preselected. `button-choices`
 - Emphasis comes from the platform's ladder, one style per rank, styled in the theme rather than per call site, and the same action looks the same across screens. `button-ladder`
 - Every button's touch area reaches the platform floor even where the drawn height is smaller. `button-target`
 - Every button sits at the platform height, about 48 to 56, whoever the person is, with its label at the label role, emphasis comes from the ladder rather than from size, an equal pair sits side by side unless the text size forces a stack, and a tool acting on one point of the content is an icon button attached to that point. `button-size`
@@ -119,7 +132,10 @@ Review answers each of these against the code, pointing at the line:
 - Disabled states explain themselves, no control is shown that nothing on the screen can enable, no option is offered that the data source cannot answer, and every button that starts work becomes unpressable and shows it, without resizing. `button-state`
 - At most one FAB, holding the screen's defining action, absent on iOS, with the list underneath padded to clear it. `button-fab`
 - Chip selection is visible without color, chip rows scroll instead of wrapping, and no chip is doing a tab's job. `button-chips`
+- Switches, sliders, segmented controls, pickers, menus and share sheets are the platform's, and each rebuilt one has a stated reason and keeps the role, state, haptic, pressed and disabled looks and gestures of what it replaced. `button-native`
 - Three to five labelled destinations, home first and the person's own account last, a selected state that is not color alone and moves nothing, no action standing in the bar in a destination's place, one navigation system per screen, and the bar present on every pushed screen except one that owns the bottom edge with a composer, a pay bar, full-screen media or a camera. `button-tabs`
+
+`button-native` is answered on a device, a rebuilt control beside the platform's own: the timing, the haptic and what the screen reader announces do not show in the source.
 
 ## Reaches
 
@@ -129,5 +145,6 @@ The rules this file cites and the files that hold them. Open one when a citation
 - `heuristics/copy.md`: `copy-case`
 - `heuristics/layout.md`: `layout-chrome`, `layout-system-bars`
 - `heuristics/search.md`: `search-placement`
-- `heuristics/touch.md`: `touch-floor`, `touch-spacing`
+- `heuristics/settings.md`: `set-default-first`
+- `heuristics/touch.md`: `touch-floor`, `touch-spacing`, `touch-feedback`
 - `heuristics/typography.md`: `type-roles`, `type-scaling`

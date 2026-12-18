@@ -4,7 +4,7 @@ Sound the app makes on its own: a tap tone, a success chime, an error beep, a lo
 
 The player and the audio somebody pressed play on are `media-system-player` and `media-unasked-sound`. The sound attached to a notification is fixed on its channel, which is `notify-channels` and `notify-level`. Haptics are `touch-feedback` and `sense-haptic`. What is left, the noise the interface makes by itself, is this file, and for most apps the right size of it is zero.
 
-Rules in this file, in order: `sound-inventory`, `sound-silenced`, `sound-mixes`, `sound-system-sound`, `sound-never-alone`, `sound-unasked`, `sound-off-switch`.
+Rules in this file, in order: `sound-inventory`, `sound-silenced`, `sound-mixes`, `sound-system-sound`, `sound-asset`, `sound-never-alone`, `sound-unasked`, `sound-off-switch`.
 
 ## `sound-inventory` A short list with fixed meanings, and an empty list is a legitimate answer
 
@@ -58,6 +58,16 @@ The system already has the sounds for the actions the system invented, and its v
 - A sound on a repeated action is varied per play in pitch and level rather than shipped as one identical sample. The system does exactly that for the keyboard, and it is why forty taps in a row stay bearable.
 - A haptic beside a sound is written, not inherited. The iOS alert-sound path vibrates only where the user has switched vibration on for the ringer, and drops the vibration entirely while the session is set to `.record` or `.playAndRecord`, so an app that leans on it for the felt half of a signal loses that half on two ordinary devices. Pair the sound with a feedback generator explicitly, under `sense-haptic`.
 
+## `sound-asset` A sound the app ships is made with Earshot and heard before it ships
+
+Once `sound-inventory` has an entry the platform has no sound for, the sound is made with Earshot, which renders it by code from a request in words, free for commercial use. It runs on the build machine and never ships inside the app: Python 3.10 or newer, `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"` in a virtual environment, and ffmpeg for any format other than wav and flac.
+
+- `earshot make --set ui -o <folder> --format wav,mp3` renders a whole interface family with a `manifest.json`. Keep only the files the inventory names and delete the rest: the set has sounds for tapping, hovering and typing, which `sound-inventory` usually cuts.
+- For one sound, ask by the job or the thing first and adjectives after: `earshot make "a soft success sound" -o success.wav --n 3` gives takes, and the `also:` line names other designs, taken with `--sound <id>`.
+- Each result prints its length, its loudest moment (`peak at`), its loudness and `clean`. A sound answering a touch whose peak comes late, past about 0.1 s, feels like lag: take another design.
+- `clean` and the numbers are a defect check, not a verdict on how it sounds. Play it on a phone speaker over the real interaction, or ask the person to, and say which of the two happened.
+- `STACK.md` records beside each entry the command that made it, so the file can be made again.
+
 ## `sound-never-alone` Design the screen muted, then decide whether to add sound
 
 An install may never hear any of it: the phone is silenced, muted, in a pocket, on a table across the room, or held by somebody who cannot hear it. `a11y-media` and `color-not-alone` set the law; the working rule is the order in which the screen gets built.
@@ -92,11 +102,12 @@ Review answers each of these against the code, pointing at the line:
 - iOS interface sound uses `.ambient` rather than `.playback`, Android tags it as sonification and reads the user's interface-sound setting before playing its own sample, and nothing in the app changes the system volume or the volume buttons. `sound-silenced`
 - The audio session is configured rather than left at the default, no play site activates a session or requests focus around a UI sound, and other apps' audio is at the level it was at before. `sound-mixes`
 - Recognised system actions use the platform's own sound, and any shipped asset meets the format limits of the API playing it and varies when it repeats. `sound-system-sound`
+- Every shipped sound was made with Earshot and has its command in `STACK.md`, only the inventory's files ship, a touch sound peaks at once, and someone heard them on a phone speaker or the run says nobody did. `sound-asset`
 - Every play site sits beside a visible state change, and the screen was built and reviewed muted. `sound-never-alone`
 - No sound starts on launch, on navigation or on content appearing, and anything self-starting past 3 seconds has a stop control or its own volume. `sound-unasked`
 - Sound the system cannot already silence has exactly one in-app switch, wired into every play site and persisted, and nothing duplicates a control the system already offers. `sound-off-switch`
 
-Two of those halves are not answerable from a diff. Whether other apps' audio comes back at the level it was at, and whether the muted screen still carries every signal, are settled on a device with music playing and the volume down; what the code can show is the half stated before each of them, that no play site claims a session or focus and that every play site has a visible state change beside it.
+Two of those halves are not answerable from a diff. Whether other apps' audio comes back at the level it was at, and whether the muted screen still carries every signal, are settled on a device with music playing and the volume down; what the code can show is the half stated before each of them, that no play site claims a session or focus and that every play site has a visible state change beside it. `sound-asset` is answered by ear on a phone speaker; with no one to listen it stays `unrun`, and the commands and peak times are still checked from the files.
 
 ## Reaches
 
