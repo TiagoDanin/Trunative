@@ -17,6 +17,17 @@ A phone is not a small desktop. Input is imprecise and one-handed, the session g
 
 **Variation is not exploration.** Changing spacing, colour, radius, type, wording or the size of a component does not produce a second layout. A second layout changes where things sit relative to each other, or how the person operates them.
 
+## What premium means here
+
+Passing the rules is the floor. A screen that sells, welcomes or is returned to every day is also judged by four things anyone can point at in a render, and review scores each from 1 to 5 in its premium pass:
+
+- **First look.** At thumbnail size, or after a moment, a stranger says what the screen is and which control is the action.
+- **Finish.** Type, spacing, imagery and depth hold up beside real products of the same kind.
+- **Identity.** With the logo covered, the screen could only be this product.
+- **Desire.** It shows the result the person wants, or the person in it, and not only what the product can do.
+
+The comparison is made against cards of real screens, `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md` and `references/premium-app-icon.md`, and against the rules in `heuristics/premium-patterns.md`. Explore reads the cards before it writes the conventional candidate, so the familiar layout is the best known one and not a remembered one.
+
 ## Flow
 
 Follow it in order. Never skip init, never end on build.
@@ -26,7 +37,7 @@ Follow it in order. Never skip init, never end on build.
 3. **explore**, read `flow/explore.md`. Inside spec, between the brief and the wireframe. It names the layout the screen would get by default, writes three candidates that differ in structure, each from the brief alone, measures how far apart they are, and only then judges them and picks one.
 4. **build**, read `flow/build.md`. One screen, one component, or one flow at a time.
 5. **review**, read `flow/review.md`. Runs on the code that was just written, and again on request over a finished screen. It scores every rule in scope from 1 to 5, or pass or fail where the rule is binary. A 1, a 2 or a fail is a violation, and a violation on a P0 or P1 rule blocks the screen whatever the percentage says.
-6. **loop**, back to build while review reports violations. Stop when review comes back clean.
+6. **loop**, back to build while review reports violations or an axis of its premium pass is under 4. Stop when review comes back clean and every axis is 4 or more.
 
 A task does not have to be called UI work to be UI work. A change that adds a system prompt, a dialog or a sheet, an ad placement, a notification, a review or rating prompt, a permission request, a paywall, or anything an analytics event or a remote flag puts on screen changes what the person sees and when, so it takes this flow from init, with spec deciding as it would for a screen, and review running on every screen it can appear over.
 
@@ -116,6 +127,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `heuristics/game.md` | `game-` | a play surface and its HUD, what shows per game state, the centre of the play area, control zones, pausing on lost attention and held touches, the result of a round and the offers on it, locked levels, when a rewarded offer appears, progress across process death, music and effects, words painted into art |
 | `heuristics/economy.md` | `econ-` | virtual currency, lives, energy, daily caps and unlock costs: the cost on the control, contents and odds, affordability and the smallest pack that covers it, a gate shown at the entry, a disabled buy control, bundles already owned, pack bonuses and value badges, several balances and expiring credits, currency bought with money |
 | `heuristics/gamification.md` | `gamify-` | streaks, points, levels, badges, rankings, quests and random rewards: what counts and whose midnight ends a day, the home counter's done and not yet states, the celebration starting from the value before, the week strip, the next target in the act's unit, celebration sized to the milestone, protected and broken runs, the record behind the counter, points split by source, level bars with both ends, rewards inside a task, the person's own row and the cut-offs, deadline goals that can be declined, badges that say what earned them, outcomes shown before a reveal, copy that praises without threatening |
+| `heuristics/premium-patterns.md` | `prem-` | what screens people point at as well made do, as yes or no questions for the premium pass: an offer that shows the outcome, plans in equal cards with one tagged, the amount due today beside the button, a trial timeline, proof at the action, a first run that asks before it offers, one large figure, tiles that draw their data, progress as a route, one strong image, one accent on a neutral ground, a dark pill button, motion that shows the result, store images with one promise each, the app icon |
 | `heuristics/learning.md` | `learn-` | lessons, quizzes, drills and flashcards: teaching before testing, defining terms, feedback after an answer, a question answerable from its own screen, both endings of an interaction, items that come back, how much a wrong answer weighs, committing a choice, scores before the first answer, a lesson resumed after the process dies |
 
 **Platform and engineering.** Same tier and same pass as the rows above, kept in `platform/` because they are a different kind of rule. Everything in `heuristics/` says what the person experiences. These three say how the code underneath has to behave for that experience to hold: transport, scheduling, the frame budget. They name more APIs than any other file, which makes them the part that ages, so read them for the behaviour they require and treat each API as today's way of getting it. A rule here is opened, scored and blocks exactly like any other.
@@ -126,7 +138,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `platform/performance.md` | `perf-` | cold start, the main thread, the frame budget, image decoding, memory, power, app size, and measuring instead of guessing |
 | `platform/background-work.md` | `bg-` | what may run at all, now or later, periodic work, visible and stoppable, the foreground service last, declared types, location, durability, exact time, push wake-ups, restriction, exemption, failing while away |
 
-Lookup material, read on demand for one value and never as background: `references/color-construction.md`, `references/type-scales.md`, `references/fonts.json`, `references/input-fields.md`, `references/navigation-containers.md`, `references/motion-tokens.md`, `references/capability-checks.md`, `references/launch-surface.md`, `references/icon-and-image-assets.md`, `references/search-controls.md`, `references/wireframe-frame.md`, `references/design-grammars.md`, `references/accepted-exceptions.md`, `references/paywall-anatomy.md`.
+Lookup material, read on demand for one value and never as background: `references/color-construction.md`, `references/type-scales.md`, `references/fonts.json`, `references/input-fields.md`, `references/navigation-containers.md`, `references/motion-tokens.md`, `references/capability-checks.md`, `references/launch-surface.md`, `references/icon-and-image-assets.md`, `references/search-controls.md`, `references/wireframe-frame.md`, `references/design-grammars.md`, `references/accepted-exceptions.md`, `references/paywall-anatomy.md`, `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md`, `references/premium-app-icon.md`.
 
 ## Always in scope
 
@@ -143,7 +155,7 @@ A splash screen, a settings list and a chart all answer these. Open the file tha
 
 ## Loading rules
 
-- Open every base file, then every extra file this screen touches, settled by the pass over the Extra table rather than from memory of what the folder holds. Reading all of it wastes the context the code needs, and closing a file because the screen looked simple wastes the review.
+- Build reads the base as a brief, `npx trunative rubric --format brief`, and opens a base file in full where a rule's line is not enough. Review opens every base file in full. Either way, then open every extra file this screen touches, settled by the pass over the Extra table rather than from memory of what the folder holds. Reading all of it wastes the context the code needs, and closing a file because the screen looked simple wastes the review.
 - Read `references/` on demand, for one specific number or API. Never as background.
 - What was read is gone once the context is compacted or reset, and a summary of a rule is not the rule. After either, open this file, the flow file of the current step and the screen's brief again before the next line of work.
 - Work handed to a sub-agent, a workflow or a parallel worker carries the flow file of its step and the brief it builds against, by path, never a paraphrase of them. A worker that only received the orchestrator's summary is working without this skill.
@@ -467,7 +479,7 @@ The wireframe is scaffolding, not a second contract. After approval nothing read
 
 #### The colour preview
 
-Optional, and used when the character of the flow is the risk: a first run, a paywall, the screens of a game, anything where "could this belong to any app" is the question. A greyscale frame settles structure and hides identity on purpose, so an owner who is deciding whether the thing feels like their product has nothing to decide on. The owner approves or rejects what they can see.
+Required for a first run, a paywall, a home, the store images and the app icon, because colour, type, imagery and motion are what make those feel premium and a greyscale frame hides all four. For anything else it is optional, and used when the character of the flow is the risk: the screens of a game, anything where "could this belong to any app" is the question. The explore record carries a `Preview` line for the required kinds, naming the file that was rendered and the two directions it compared. A greyscale frame settles structure and hides identity on purpose, so an owner who is deciding whether the thing feels like their product has nothing to decide on. The owner approves or rejects what they can see.
 
 After the structural wireframe is drawn and looked at:
 
@@ -582,6 +594,8 @@ This line is input to every candidate. A candidate that ignores it is not unusua
 
 Runs between steps 2 and 3 for a screen or a flow whose category is well known: a first run, a paywall, an empty state, a checkout, a settings screen, a permission ask, a review prompt. A category that many products have solved in public has an answer on the web that is better than the one remembered, and what is remembered is the cleaned-up version. A screen with no such category (the one odd screen of a product) skips this section and says so in one line.
 
+The cards in `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md` and `references/premium-app-icon.md` come first, the one file that matches the screen. Read three cards, name the mechanism each one uses, and let those three be what the conventional candidate starts from. A card is read for its mechanism and never copied for its layout, so the conventional candidate that is a card redrawn has not used the card. The rules in `heuristics/premium-patterns.md` are read here too, as what a conventional candidate of this kind can do to be wanted, and they are not applied to the spatial and contextual candidates before those are written.
+
 Where a library of real app screens is connected as a tool, start there: open the screens and flows of several leading products for this job, the images and not only their listings. It shows what they do and not why, and a product's revenue is no proof that one of its screens works.
 
 Search the web for how the leading products in the category do it, and for what the teardowns, case studies and published data say about what works. Read the pages and not only the result snippets.
@@ -679,6 +693,8 @@ Judge on the lines instead when the harness cannot show an image, or when the wo
 
 A candidate that breaks a rule is not dropped for that alone. Ask whether the break is in the composition or in a detail: a primary action out of reach is the composition, and a row that would need a taller hit area is a detail build settles.
 
+For a first run, a paywall, a home, the store images or the app icon, the chosen candidate also gets two visual directions: colour, type and imagery, a line or two each, different enough that the owner can tell them apart. Both are drawn in the colour preview of `flow/spec.md`, and compared as images beside three cards of the matching file under `references/`. The direction that goes forward is written in the `Chosen` line.
+
 Novelty is never the criterion. The candidates were pushed apart so that the choice would be real, and the one that wins is the one that serves the person best, which is sometimes the conventional one. When it is, write why the other two lost. Convergence on the familiar is what owes the explanation, because it is the outcome that happens by itself.
 
 ### 6. Hand back
@@ -697,7 +713,7 @@ Lost         A reads as a schedule to study, C hides later departures behind a g
 Path         sub-agents, compared as pictures
 ```
 
-`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Research` is required in practice for a well known category and optional in the record, so a record without it still passes; when it is there it names at least one source after `primary:` or `secondary:`, or starts with `none` and gives the reason (`none, no web tool`, `none, no category`). `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
+`Default`, `Context`, `Candidates`, `Distance`, `Chosen` and `Lost` are required, and `Distance` counts all three pairs as `A/B`, `A/C` and `B/C`. `Research` is required in practice for a well known category and optional in the record, so a record without it still passes; when it is there it names at least one source after `primary:` or `secondary:`, or starts with `none` and gives the reason (`none, no web tool`, `none, no category`). `Preview` is required for a first run, a paywall, a home, the store images and the app icon, and names the colour preview that was rendered and the two visual directions compared in it (`Preview     preview-a.png against preview-b.png, warm and illustrated against dark and photographic`); `npx trunative spec` fails a brief of that kind whose record has none. `Path` says how the candidates were written, by sub-agents or sequentially, and how they were compared, as pictures or as lines, with the reason when it is not the first of each: a batch, no sub-agent tool, no image. The gate in `flow/spec.md` adds a `Gate` line under them once it has been asked or skipped.
 
 Then return to `flow/spec.md` and draw the chosen candidate. The hierarchy in the brief is updated when the winner reordered it, since the brief is the contract and this step is allowed to change its mind.
 
@@ -733,7 +749,7 @@ If framing it turns out to move hierarchy, actions, states or navigation after a
 
 ### 2. Load only what applies
 
-Read `DESIGN.md` for the tokens and `STACK.md` for the primitives that reach them. Then open every file under **Base** in `SKILL.md`, and from **Extra** the files this screen triggers. Do not read the whole folder. Use `references/` on demand, for a specific number or platform API, never as background reading.
+Read `DESIGN.md` for the tokens and `STACK.md` for the primitives that reach them. Then read **Base** in `SKILL.md` as a brief and not file by file: run `npx trunative rubric --format brief`, which prints every base rule as its id, severity, title and Check line, a fraction of the size of the files. Open the whole file of a family only when a rule in it applies and its line does not say enough to write against, and open every file in full for the review. From **Extra** open the files this screen triggers, in full, as before. Do not read the whole folder. Use `references/` on demand, for a specific number or platform API, never as background reading.
 
 Base is not part of this choice. Colour, text, targets, layout, states, actions, words, motion and artwork are on a splash screen and on a chart alike, so deciding a screen does not touch one of them is not a decision this step gets to make.
 
@@ -1035,6 +1051,25 @@ When this harness can spawn sub-agents and the review covers one screen or one f
 
 Then reconcile: the judged score stands unless a measurement contradicts it, and every score a measurement moved is printed with both numbers. The report is one table, not one pass after the other. When they could not be kept apart, the report says so on its first line.
 
+#### The premium pass
+
+The rules above find what is wrong, and a screen with nothing wrong can still be one nobody wants. This pass asks the other question, on every screen that reaches review, after the grade and before the numbers. It does not change a rule's score or the percentage, and its result is its own line in the report.
+
+Render the screen, as step 3 already requires, and put the capture beside three references of the same kind: for a paywall, a first run, a home, a store image or an icon, the cards in `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md` and `references/premium-app-icon.md`. A screen of a kind with no cards is set beside the project's own screens that were approved, and the report says that is what it was set beside. Open `heuristics/premium-patterns.md` and answer each of its rules that applies, yes or no, pointing at the place in the capture.
+
+Then score four axes from 1 to 5. Each has a test somebody can point at in the image, and none is a mood:
+
+| Axis | A 4 or more means |
+|---|---|
+| First look | Shrunk to thumbnail size, or looked at for a moment, a stranger can say what the screen is and which control is the action. |
+| Finish | Type, spacing, imagery and depth sit at the level of the references, with no region that looks unfinished or placed by default. |
+| Identity | With the logo covered, the screen could only be this product: its colour, drawing, tone and arrangement are not the category's template (`comp-distinct`). |
+| Desire | The screen shows the result the person wants, or the person in it, and not only what the product can do. |
+
+A score under 4 on an axis is written as a list of concrete changes, each naming the element, and the loop goes to `flow/build.md` with them. A change that moves the arrangement is not a build fix: it goes to `flow/explore.md`, as a `comp-` violation does. A "no" on a rule of `premium-patterns` feeds the axis it belongs to and is never a violation by itself.
+
+The pass is as honest as the rest of the review: an axis with no capture to point at is `unrun`, and an `unrun` axis does not close the screen.
+
 ### 4. The numbers
 
 Every scored rule counts with the weight of its severity, so the total says how much of what matters held, not how many rules did:
@@ -1072,6 +1107,7 @@ Bands read off the percentage, since the maximum moves with the scope:
 
 The report goes in the response, in this order:
 
+0. **Premium pass.** One line under the header: the four axes with their scores, what the capture was set beside, and the changes owed for any axis under 4.
 1. **Header.** What was reviewed, the scope, the status first, then the violations counted by severity, the total, the percentage, the coverage, and the band when the status is `CLEAN`. `BLOCKED` names the rule ids that block.
 2. **The table.** Columns: rule, severity, score or pass and fail, evidence, finding. Print every rule at 4 or below and every one of the always-in-scope nine, then one line per file for the rest: file, rules scored, weighted average, lowest.
 3. **Violations.** Every rule at 1, 2 or `fail`, ordered by severity and then by what it costs the person using the app, and never by how easy it is to fix. Each names the rule id, the file and line, what the user meets, and the fix. Say plainly when the screen is unusable one-handed, loses work on interruption, or has no failure state, and do not bury it under smaller findings.
@@ -1127,11 +1163,12 @@ First run: there is nothing to compare against. Say so in one line, name it the 
 - Any rule at 1, 2 or `fail`: go back to `flow/build.md` with this report and fix them, P0 and P1 first, then review again.
 - A violation in a `comp-` rule where the arrangement itself is the problem is not a build fix. Go back to `flow/explore.md`: a composition nobody chose is repaired by choosing one, and patching the code leaves it unchosen.
 - Drift where the code is right and the brief is stale: correct the brief and carry on. Drift where the brief is right and the code left the approved structure: that is hierarchy, actions, states or navigation moving without anyone deciding it, so go back to `flow/spec.md`, not to build.
-- Stop when all four of these hold, and not because a number was reached. An average of 4.2 closes nothing by itself:
+- Stop when all five of these hold, and not because a number was reached. An average of 4.2 closes nothing by itself:
   1. no P0 or P1 rule is a violation, so the status is not `BLOCKED`;
   2. no rule at all is at 1, 2 or `fail`;
   3. no spec drift is left unresolved, in either direction;
-  4. every rule the checklist marks `[device]`, and every one of the nine always in scope, has been checked on the evidence it requires, so none of them is `unrun`.
+  4. every rule the checklist marks `[device]`, and every one of the nine always in scope, has been checked on the evidence it requires, so none of them is `unrun`;
+  5. each of the four axes of the premium pass is at 4 or more, with its capture.
 
   Then report what was built, what was checked, what was excused and what was not seen. A run that meets the first three and not the fourth has not closed the screen: it says which checks are outstanding and what would run them.
 
@@ -7096,6 +7133,229 @@ Run the last five with the permission revoked and the app cold started, because 
 - `heuristics/settings.md`: `set-system-owned`, `set-account-exit`
 - `heuristics/states.md`: `state-permission`
 
+# heuristics/premium-patterns.md
+
+## Premium patterns
+
+What well made screens do that a merely correct one does not. The rest of the rules say what a screen must not get wrong. These say what a screen can do to be wanted, and the premium pass in `flow/review.md` asks each one that applies as a yes or no question.
+
+The file is opened for screens that sell (a paywall, an upgrade sheet), screens that start a relationship (a first run), the home a person returns to, a store listing and the app icon. A rule about a screen kind the screen is not is `n/a`. None of them outranks a rule that protects the person: `sub-terms`, `sub-billed-first` and `sub-trial-end` hold over every paywall rule here, and `a11y-name`, `color-contrast` and `motion-reduced` hold over every identity and motion rule.
+
+### Paywall
+
+Rules in this file, in order: `prem-result`, `prem-three-plans`, `prem-per-period`, `prem-today-zero`, `prem-trial-timeline`, `prem-proof-at-button`, `prem-name-title`, `prem-result-verb`, `prem-situation-plans`, `prem-hero`, `prem-ask-first`, `prem-use-answer`, `prem-crunch`, `prem-core-in-onboarding`, `prem-trust-badge`, `prem-one-number`, `prem-bento`, `prem-path`, `prem-streak`, `prem-completion`, `prem-status-timeline`, `prem-receipt`, `prem-one-image`, `prem-mascot`, `prem-one-accent`, `prem-dark-pill`, `prem-illustrated-icons`, `prem-one-icon-style`, `prem-game-kit`, `prem-result-motion`, `prem-pull-drawer`, `prem-shot-promise`, `prem-shot-highlight`, `prem-shot-breakout`, `prem-shot-reviews`, `prem-icon-character`.
+
+### `prem-result` The top of an offer shows what the person ends up with, not what the product contains [P3]
+
+A before and after, a line plotting the person's trajectory with and without the product, or a promise with a figure in it. Features go lower or nowhere. Only 17% of paywall headlines sell an outcome, against 18% that sell access and 18% a free trial. Whatever is promised is delivered by the entitlement (`copy-claims`).
+
+### `prem-three-plans` Plans sit side by side in cards of one size, and the one the product recommends is set apart by an outline and a tag [P3]
+
+Two or three plans, equal in size, so the comparison is made by reading and not by hunting. The recommended card is the one that wins the person most often, and none of the others is dimmed or hidden (`sub-plan-choice`). Among 100 top iOS paywalls, 62% show two plans, 73% use cards and 67% preselect the annual plan, and the plan that is preselected is the one most people keep.
+
+### `prem-per-period` Plans are priced against one short period so they compare at a glance [P3]
+
+A yearly plan also shows its monthly or weekly equivalent, while the amount that will be billed stays the most prominent figure (`sub-billed-first`). A plan whose only job is to make the others look cheap is left out when the product can do without it. Only 4% of paywalls express the annual price per week, so doing it is rare and cheap to try.
+
+### `prem-today-zero` With a trial, the amount due today and the date of the first charge are written beside the button [P3]
+
+The same facts `sub-trial-end` requires, placed where the eye is when the person decides: the zero due now, in the storefront's currency, and the calendar date billing starts.
+
+### `prem-trial-timeline` A trial is drawn as dated stops before the price is asked for [P3]
+
+Access begins, a reminder arrives, billing starts, each with its day. The timeline answers what happens before it asks for money, and the reminder it shows is one the app really sends (`sub-trial-end`). Trials of 17 to 32 days convert from trial to paid at a median of 42.5%, against 25.5% for trials of four days or fewer, so a timeline is drawn to the length the product actually uses.
+
+### `prem-proof-at-button` Evidence that others use it sits against the action [P3]
+
+The store's current rating, a count of people, or one real review, between the plans and the button or directly under the title. Numbers the product cannot show are `sub-honest`. Only 27% of top paywalls carry social proof, and tests that added it report lifts of 10% to 30% where it won.
+
+### `prem-name-title` The title speaks with something the person entered earlier [P3]
+
+Their name, or the goal they chose, shown as they gave it. When the value is missing the title is complete without it, never a placeholder.
+
+### `prem-result-verb` The button names what happens for the person, and the way out is stated under it [P3]
+
+A verb of the outcome and not of the transaction. Under it, in small text, the person is told they can stop at any time and where (`sub-cancel`).
+
+### `prem-situation-plans` Plans are named for the person who picks them, and the dearest leads [P3]
+
+A name says who the plan is for or what it holds, where tier words say nothing. Leading with the dearest makes the next one read as a saving, only when the saving is real (`sub-discount`).
+
+### `prem-hero` The top third of an offer is one hero: an object, a character or the product at work [P3]
+
+Rendered on a dark or graded ground, with the exit control still reachable and still contrasting against it (`sub-exit`). 54% of paywalls carry no image at all, so a hero is a difference the person can see.
+
+### First run
+
+### `prem-ask-first` A first run asks about the person before it offers anything, one question to a screen [P3]
+
+Progress at the top, the action fixed at the bottom of every screen, and an editable summary of the answers at the end. How many questions earn their screen is `onboard-questions`. The median first run has 5 screens, and a paywall inside the first run converts install to paid at 1.35% with a trial against 0.89% for one met later in the app. Multi-page paywalls inside the first run converted 12.41% against 9.07% for a single page in one vendor's data.
+
+### `prem-use-answer` A later screen speaks with an earlier answer [P3]
+
+The person's name, a name they gave to someone close to them, the goal they picked. Replying to an answer in place is `onboard-reply`.
+
+### `prem-crunch` Before the offer, a named wait and one data-backed reason for the plan [P3]
+
+A short processing screen that says what it is building, then a single fact with a chart that explains why the plan fits. The wait is as long as the work and no longer (`state-loading`), and the fact is one the product can stand behind.
+
+### `prem-core-in-onboarding` The person performs the product's central action once before the first run ends [P3]
+
+They choose a first item, open the first free reward, make the first mark, and the screen says how many steps remain. Buttons name that action. It is `onboard-play-first` as it looks when done well.
+
+### `prem-trust-badge` The first screen carries a store badge or a rating directly under the title [P3]
+
+Only one the store has given and shows now (`sub-honest`).
+
+### Home and screens in use
+
+### `prem-one-number` One figure on a screen is large and everything else is quiet [P3]
+
+The figure sits inside a ring, an arc or a counter, with its unit and its target small beside it. A counter whose digits flip suits a value that changes while the person watches.
+
+### `prem-bento` A dashboard is tiles, and each tile draws its own data [P3]
+
+A level that rises, bars over time, a ring of percentage. A tile holding a number and a label is a row dressed as a tile (`comp-distinct`).
+
+### `prem-path` Progress is drawn as a route or a place the person is at, not as a list [P3]
+
+A winding track with named stages, something that grows with the days, a map whose later stops are locked. A lock says what opens it (`gamify-next`).
+
+### `prem-streak` A streak shows its number at the top and the milestones ahead with what each earns [P3]
+
+A fixed ladder of run lengths, a reward on each rung, and a way to share the one just reached. How a day is counted and how a run is protected belong to `gamify-day` and `gamify-protect`.
+
+### `prem-completion` Finishing a task is a reward screen with three figures and the next step already offered [P3]
+
+A mark of achievement, the person addressed by name, three numbers describing the session, and the next item ready under the thumb. The size of the celebration follows `gamify-scale`.
+
+### `prem-status-timeline` A submitted thing shows its status as a timeline, and the main button's label follows the state [P3]
+
+Stages in order with the current one marked. The button reads what pressing it does now and changes as the state does (`track-` rules own the stages).
+
+### `prem-receipt` A settled payment looks like the paper it replaces [P3]
+
+Cut edges and a code, with the amount and the parties as the proof. The code is a real one (`data-` owns codes shown to be scanned), and the screen still reads at the largest text step.
+
+### Identity
+
+### `prem-one-image` Each screen has one strong image taking a third to a half of its height [P3]
+
+A cut-out photograph of the person doing the thing, a rendered character, a rendered object the person picked. It depicts the product's job (`icon-depicts`) and its space is reserved before it loads (`icon-reserve`).
+
+### `prem-mascot` A mascot changes role with the context and is one drawing everywhere [P3]
+
+The same character, posed or dressed for what the screen does, in the app, in the store and on the web. Poses from one hand are `icon-character`.
+
+### `prem-one-accent` A neutral ground and one accent colour, spent only on what matters on that screen [P3]
+
+The accent marks the action or the thing being tracked and nothing decorative. Roles and limits are `color-` rules.
+
+### `prem-dark-pill` The primary button is a filled pill and the heaviest element on the screen [P3]
+
+On a dark theme it is the lightest filled element. `button-one-primary` still decides that there is exactly one.
+
+### `prem-illustrated-icons` Lists of choices use small illustrations where each option can be drawn [P3]
+
+One picture per option, in place of line icons. Where an option has nothing to draw, `icon-one-set` governs.
+
+### `prem-one-icon-style` One icon style runs through the product: a stroke width and a palette [P3]
+
+`icon-one-set` and `icon-weight`, extended to illustrated icons.
+
+### `prem-game-kit` A game or a children's app fixes five colours and three key screens before it is built [P3]
+
+The palette and three screens (title, play surface, result, for example) are written down first as a short design file, and the other screens are derived from them.
+
+### Motion
+
+### `prem-result-motion` Every important action has a motion that shows its result [P3]
+
+A level rises when the amount is added, a ring fills, a finished item slides to its new day, a full-screen countdown precedes an effort, digits flip. The motion answers the action, and it is still when the system asks for less (`motion-answered`, `motion-reduced`).
+
+### `prem-pull-drawer` Extra options live in a drawer pulled up from below, with the main screen still visible above it [P3]
+
+Its handle says what is inside. Choosing between a drawer, a sheet and a screen is `nav-` territory.
+
+### Store listing
+
+### `prem-shot-promise` The first store image is one large promise in two or three lines, with proof beside it [P3]
+
+A rating or a count the store and the product can both show (`sub-honest`). Vendors who publish screenshot tests report 20% to 30% conversion lifts from redesigned screenshots, and since only their wins are published, read it as a direction and not a promise.
+
+### `prem-shot-highlight` Each store image carries one benefit, with one word of its title highlighted [P3]
+
+A colour or a marker stroke on that word. The title sits outside the phone frame, so it reads at thumbnail size.
+
+### `prem-shot-breakout` Objects cross the phone frame, and an app that improves something shows before and after [P3]
+
+Pieces of the product's world (coins, stickers, the mascot) overlap the frame. A before and after uses the same input on both sides.
+
+### `prem-shot-reviews` The last store image is reviews: stars and a line from a real user [P3]
+
+Shortened from a real review and never rewritten.
+
+### App icon
+
+### `prem-icon-character` The icon is one large soft character cut by the edge, warm on a light ground, with no text [P3]
+
+It is looked at on a dark home screen beside other apps before it is chosen. The icon rules are `icon-app`. Vendors report 10% to 25% conversion lifts from a better icon, with the same selection bias, so the icon is tested in the store's own product page experiments and not assumed.
+
+### Check
+
+Review answers each of these against the code, pointing at the line:
+
+- The first screenful of an offer shows what the person gets, as a picture or a figure, and the feature list is below it. `prem-result`
+- Plans are cards of one size in a row, the recommended one is outlined and tagged, and none is hidden. `prem-three-plans`
+- Every plan shows a price for the same period, and the billed amount is still the most prominent figure. `prem-per-period`
+- With a trial, the amount due today and the date of the first charge are written directly above the button. `prem-today-zero`
+- With a trial, a dated timeline of at least three stops comes before the price. `prem-trial-timeline`
+- A real rating, count or review sits next to the plans or the button. `prem-proof-at-button`
+- The title uses an answer the person gave, and is complete without it. `prem-name-title`
+- The button names an outcome, and the way to cancel is stated under it. `prem-result-verb`
+- Plan names say who they are for, and a saving shown against the first plan is true. `prem-situation-plans`
+- The top third is one hero image, and the exit control contrasts against it. `prem-hero`
+- A first run asks one question per screen before any offer, shows progress and ends with a summary. `prem-ask-first`
+- At least one later screen uses an earlier answer. `prem-use-answer`
+- A named wait and a data-backed explanation come before the offer. `prem-crunch`
+- The person does the central action once before the first run ends. `prem-core-in-onboarding`
+- The first screen shows a current store badge or rating directly under the title. `prem-trust-badge`
+- One figure on the screen is visibly larger than all others. `prem-one-number`
+- Each dashboard tile draws its data and is not only a number. `prem-bento`
+- Progress is a route or a place where the person's position is marked. `prem-path`
+- A streak shows its number, the milestones ahead and the reward for each. `prem-streak`
+- A finished task shows a reward screen with three figures and the next step. `prem-completion`
+- A submitted item shows a status timeline, and the main button's label follows the state. `prem-status-timeline`
+- A settled payment is drawn as a receipt with a real code. `prem-receipt`
+- One image takes between a third and a half of the height, depicts the job and has reserved space. `prem-one-image`
+- A mascot, where there is one, changes role by context and is the same drawing everywhere. `prem-mascot`
+- The ground is neutral and one accent colour marks what matters. `prem-one-accent`
+- The primary button is a filled pill and the heaviest element on the screen. `prem-dark-pill`
+- Choice lists whose options can be drawn use illustrations. `prem-illustrated-icons`
+- Every icon and illustration shares one stroke width and one palette. `prem-one-icon-style`
+- A game or children's app has a five colour palette and three key screens written down before the build. `prem-game-kit`
+- Each important action has a motion that shows its result, and it is still under reduced motion. `prem-result-motion`
+- Extra options sit in a drawer pulled from below, with a handle that says what is inside. `prem-pull-drawer`
+- The first store image carries a two or three line promise and proof. `prem-shot-promise`
+- Each store image has one benefit and one highlighted word, and the title is outside the frame. `prem-shot-highlight`
+- At least one store image has an object crossing the frame, or a before and after. `prem-shot-breakout`
+- The last store image shows stars and a real line from a user. `prem-shot-reviews`
+- The icon is one cropped character with no text, and was looked at on a dark home screen. `prem-icon-character`
+
+### Reaches
+
+- `heuristics/accessibility.md`: `a11y-name`
+- `heuristics/buttons.md`: `button-one-primary`
+- `heuristics/colors.md`: `color-contrast`
+- `heuristics/composition.md`: `comp-distinct`
+- `heuristics/copy.md`: `copy-claims`
+- `heuristics/gamification.md`: `gamify-next`, `gamify-day`, `gamify-protect`, `gamify-scale`
+- `heuristics/icons-and-imagery.md`: `icon-depicts`, `icon-reserve`, `icon-character`, `icon-one-set`, `icon-weight`, `icon-app`
+- `heuristics/motion.md`: `motion-reduced`, `motion-answered`
+- `heuristics/onboarding.md`: `onboard-questions`, `onboard-reply`, `onboard-play-first`
+- `heuristics/states.md`: `state-loading`
+- `heuristics/subscriptions.md`: `sub-terms`, `sub-billed-first`, `sub-trial-end`, `sub-plan-choice`, `sub-honest`, `sub-cancel`, `sub-discount`, `sub-exit`
+
 # heuristics/privacy-ui.md
 
 ## Privacy on screen
@@ -11160,6 +11420,690 @@ A store of consumables, coins, credits, lives, has its own parts.
 - **Subscriptions in a shop.** A membership or a currency subscription sits in its own section, labelled as renewing, with its billing line, apart from one-off packs (`sub-terms`).
 - **Limits.** A purchase limit the app enforces is shown with what remains of it, before the person reaches it (`shop-quantity` treats the same for goods).
 - **Entry from a shortfall.** Opened from an unaffordable item, the shop scrolls to the smallest pack that covers the shortfall and says what will be left (`econ-afford`).
+
+# references/premium-app-icon.md
+
+## Premium references: app icons
+
+Cards of app icons. Read three before drawing an icon (`flow/explore.md`), and set the capture beside three in the premium pass (`flow/review.md`). A card is a mechanism, never a drawing to copy. The rules are `icon-app` and `prem-icon-character`.
+
+Same fields as `references/premium-paywall.md`.
+
+#### Soft character icon (2026)
+- **Image:** one large character cropped by the edge, soft shading, warm colour on a light ground, no text.
+- **Big idea:** a face is recognised faster than a word.
+- **Key concepts:** one character, crop, no text, warm on light.
+- **Steal this:** one subject, cut by the edge, with no lettering.
+- **Use it if:** the product has a friendly character.
+#### Same icon on a dark home screen (2026)
+- **Image:** the icon placed in a grid of other apps on a dark wallpaper.
+- **Big idea:** an icon is judged next to its neighbours.
+- **Key concepts:** context test, dark ground.
+- **Steal this:** look at the icon in a dark grid before choosing it.
+- **Use it if:** always, before an icon is chosen.
+#### Icon set in one style (2026)
+- **Image:** a family of icons with one stroke width and one palette.
+- **Big idea:** consistency reads as quality.
+- **Key concepts:** one style, one palette.
+- **Steal this:** fix the stroke width and the palette before drawing a second icon.
+- **Use it if:** the product has more than a few icons.
+
+#### Duolingo
+- **Image:** a green square with the owl's face large and centred.
+- **Big idea:** a face with a clear expression is recognised before any detail.
+- **Key concepts:** character, one colour, large face.
+- **Steal this:** one face filling most of the square.
+- **Use it if:** a character is the brand.
+
+#### Snapchat
+- **Image:** a white ghost outline on a yellow square.
+- **Big idea:** one flat shape and one strong colour.
+- **Key concepts:** silhouette, flat colour.
+- **Steal this:** a silhouette that works at the smallest size.
+- **Use it if:** the mark is a simple figure.
+
+#### Spotify
+- **Image:** a green disc with three curved bars on a black square.
+- **Big idea:** a single glyph on a ground with maximum contrast.
+- **Key concepts:** glyph, contrast, one accent.
+- **Steal this:** one accent colour against black.
+- **Use it if:** the product is dark and audio.
+
+#### Instagram
+- **Image:** a camera outline in white over a warm gradient.
+- **Big idea:** a simple outline given depth by a gradient.
+- **Key concepts:** outline, gradient.
+- **Steal this:** a gradient that adds warmth to a plain symbol.
+- **Use it if:** the symbol is generic and the colour carries identity.
+
+#### Notes app with a paper motif
+- **Image:** a warm yellow page with a single fold.
+- **Big idea:** the object is the product.
+- **Key concepts:** object, warm ground.
+- **Steal this:** draw the thing the product replaces.
+- **Use it if:** the product has a physical counterpart.
+
+#### Meditation app
+- **Image:** a soft gradient with one simple shape, no text.
+- **Big idea:** the icon is calm before the app is opened.
+- **Key concepts:** gradient, one shape, calm.
+- **Steal this:** a restrained palette with a single form.
+- **Use it if:** the product's tone is quiet.
+
+#### Pet companion
+- **Image:** the animal's head cropped by the square, soft shading, a warm colour on a pale ground.
+- **Big idea:** a cute face is a reason to tap.
+- **Key concepts:** character, crop, soft light.
+- **Steal this:** crop the head by the edge and keep the eyes large.
+- **Use it if:** the product has a pet.
+
+#### Payment app
+- **Image:** a bold symbol on a saturated flat colour.
+- **Big idea:** money apps look sure of themselves.
+- **Key concepts:** flat colour, bold symbol.
+- **Steal this:** one symbol with thick strokes.
+- **Use it if:** trust and speed are the pitch.
+
+#### Fitness app
+- **Image:** a single bold shape in an energetic colour on a dark ground.
+- **Big idea:** energy through colour and one shape.
+- **Key concepts:** bold shape, energetic colour.
+- **Steal this:** a saturated accent on dark.
+- **Use it if:** the product is for effort.
+
+#### Dating app
+- **Image:** a flame or heart shape on a warm gradient.
+- **Big idea:** an emotion shown as one symbol.
+- **Key concepts:** symbol, warm gradient.
+- **Steal this:** a symbol of the feeling and not of the feature.
+- **Use it if:** the product trades on emotion.
+
+#### Habit app
+- **Image:** a simple check or flame in the product's accent colour on white.
+- **Big idea:** the act the person repeats is the mark.
+- **Key concepts:** checkmark, white ground.
+- **Steal this:** show the repeated act.
+- **Use it if:** the product is about doing something daily.
+
+#### Travel app
+- **Image:** a single symbol of place on a bright flat colour.
+- **Big idea:** one symbol and one colour read at any size.
+- **Key concepts:** place, flat colour.
+- **Steal this:** a symbol that stands for the destination and not the booking.
+- **Use it if:** the product is about going somewhere.
+
+#### Game app
+- **Image:** the lead character in action on a rich background, with depth and lighting.
+- **Big idea:** a game icon is a tiny poster.
+- **Key concepts:** character, action, depth.
+- **Steal this:** the main character mid-motion.
+- **Use it if:** the game has a lead character.
+
+#### Utility app
+- **Image:** a clear object, a tool or a gauge, in two colours on a plain ground.
+- **Big idea:** the job is named by the object.
+- **Key concepts:** object, two colours.
+- **Steal this:** draw the tool that does the job.
+- **Use it if:** the product does one practical thing.
+
+#### Photo editor
+- **Image:** a lens or a sparkle on a colourful gradient.
+- **Big idea:** colour implies what the app does to a picture.
+- **Key concepts:** lens, gradient.
+- **Steal this:** colour that hints at the output.
+- **Use it if:** the product transforms images.
+
+#### Reading app
+- **Image:** an open book or a bookmark on a warm paper colour.
+- **Big idea:** the shape tells the category at once.
+- **Key concepts:** book, warm ground.
+- **Steal this:** an object people already know.
+- **Use it if:** the category has a known object.
+
+#### Icon in dark and tinted appearances
+- **Image:** the same icon drawn three times: standard, dark and tinted.
+- **Big idea:** an icon is a set of appearances and not one picture.
+- **Key concepts:** dark variant, tinted variant.
+- **Steal this:** make the dark and tinted versions on purpose (`icon-dark`).
+- **Use it if:** the platform offers those appearances.
+
+# references/premium-home.md
+
+## Premium references: homes and screens in use
+
+Cards of screens a person returns to: one large figure, tiles that draw their data, progress as a route, a reward at the end. Read three before writing the conventional candidate of a home or a dashboard (`flow/explore.md`), and set the capture beside three in the premium pass (`flow/review.md`). A card is a mechanism, never a layout to copy. The rules are `prem-`, `gamify-` and `data-`.
+
+Same fields as `references/premium-paywall.md`.
+
+#### Step counter (2026)
+- **Image:** a large step count under an arc of progress, everything else small.
+- **Big idea:** the one number the person came for is the loudest thing.
+- **Key concepts:** one figure, arc, quiet rest.
+- **Steal this:** one number at least three times the size of any other.
+- **Use it if:** the product has a daily figure.
+#### Calorie tracker (2026)
+- **Image:** consumed against target in a ring, with the unit small beside the figure.
+- **Big idea:** a ring says progress and remaining in one shape.
+- **Key concepts:** ring, target, unit.
+- **Steal this:** the figure inside the ring and the target as a small second line.
+- **Use it if:** a daily budget exists.
+#### Workout counter (2026)
+- **Image:** the timer in large digits that flip like a scoreboard.
+- **Big idea:** the screen can be read at arm's length.
+- **Key concepts:** big digits, flip.
+- **Steal this:** large digits for anything read mid-effort.
+- **Use it if:** the person is moving.
+#### Habit dashboard (2026)
+- **Image:** tiles where water is a rising wave, sleep is bars and tasks are a ring of percentage.
+- **Big idea:** each tile shows its data the way that data looks.
+- **Key concepts:** tiles, drawn data.
+- **Steal this:** draw the data in every tile.
+- **Use it if:** the home holds several unrelated measures.
+#### Growth tracker (2026)
+- **Image:** a curved trail with stages named from a seed to a bloom, and a plant that grows by day.
+- **Big idea:** progress is a place the person is in.
+- **Key concepts:** route, stages, growth.
+- **Steal this:** name the stages and mark the current one.
+- **Use it if:** progress is slow and long.
+#### Streak screen (2026)
+- **Image:** a flame with the number at the top, a ladder of milestones with a prize each, a share button on the big ones.
+- **Big idea:** the next reward is always in sight.
+- **Key concepts:** streak, ladder, share.
+- **Steal this:** a fixed ladder of run lengths with a reward on each.
+- **Use it if:** the product depends on return visits.
+#### Lesson result (2026)
+- **Image:** a trophy, the child's name, three figures and the next lesson already offered.
+- **Big idea:** the ending is the reward and the beginning of the next.
+- **Key concepts:** completion, three figures, next step.
+- **Steal this:** three numbers and a next action.
+- **Use it if:** a session ends.
+#### Application status (2026)
+- **Image:** a timeline of attached, sent and in review, and a main button whose label follows the state.
+- **Big idea:** the screen and the button say where the person is.
+- **Key concepts:** status timeline, changing label.
+- **Steal this:** change the main button's words as the state changes.
+- **Use it if:** a submitted thing waits on somebody.
+#### Expense settled (2026)
+- **Image:** a receipt with cut edges and a barcode.
+- **Big idea:** the confirmation looks like the object it replaces.
+- **Key concepts:** receipt, code.
+- **Steal this:** a receipt shape for anything the person may need to show.
+- **Use it if:** money moved.
+#### Alarm app (2026)
+- **Image:** a drawer pulled up from below with suggested alarms, and the main screen still visible above it.
+- **Big idea:** extras are one pull away without leaving the screen.
+- **Key concepts:** drawer, handle label.
+- **Steal this:** a handle that names what is inside.
+- **Use it if:** secondary options are many and rarely used.
+#### Travel split (2026)
+- **Image:** dark green with cream type and one accent, the amount owed large.
+- **Big idea:** two colours and one accent are enough.
+- **Key concepts:** neutral ground, one accent.
+- **Steal this:** limit the palette to a ground and one spent colour.
+- **Use it if:** the screen is about one figure.
+#### Workout home (2026)
+- **Image:** light grey ground, a cut-out photo of a person exercising, orange only on the workout, a dark pill for "start".
+- **Big idea:** a single image and a single colour lead to a single action.
+- **Key concepts:** cut-out, accent, dark pill.
+- **Steal this:** keep the accent for the thing to do.
+- **Use it if:** the home has one primary job.
+
+#### Apple Fitness
+- **Image:** three concentric rings for move, exercise and stand, filled by the day.
+- **Big idea:** three goals read as one shape, and closing it is the aim.
+- **Key concepts:** rings, daily goal, closure.
+- **Steal this:** draw several goals as one figure whose completion is visible.
+- **Use it if:** the person has two or three daily targets.
+
+#### Sleep and readiness score
+- **Image:** one large score with a word beside it, and the contributing measures small underneath.
+- **Big idea:** a single verdict first, the evidence second.
+- **Key concepts:** one score, verdict word, drill-down.
+- **Steal this:** a number and a plain word, with the detail one touch away.
+- **Use it if:** many measures roll up into how the person should act today.
+
+#### Today card in a meditation app
+- **Image:** one card for today's session at the top, with the rest of the library below it.
+- **Big idea:** the app chooses so the person does not have to.
+- **Key concepts:** today, one suggestion, library below.
+- **Steal this:** put one default choice above the catalogue.
+- **Use it if:** the catalogue is large and the person returns daily.
+
+#### Language lesson path
+- **Image:** a winding path of lesson nodes, the finished ones filled and the later ones locked.
+- **Big idea:** where you are and what is next are one picture.
+- **Key concepts:** path, nodes, locked next.
+- **Steal this:** a node for each step, with the current one larger.
+- **Use it if:** content has a fixed order.
+
+#### Pet companion home
+- **Image:** the character in its room, with the day's tasks as small objects around it.
+- **Big idea:** the home is a place with someone in it.
+- **Key concepts:** character, room, tasks as objects.
+- **Steal this:** attach each task to something in the scene.
+- **Use it if:** the product is a daily habit with a character.
+
+#### Task list focused on today
+- **Image:** a calm list headed by the date, a few items, generous spacing, no chrome.
+- **Big idea:** a short list that fits the screen is a list that gets done.
+- **Key concepts:** today only, space, short list.
+- **Steal this:** show today and push everything else a tap away.
+- **Use it if:** the person plans each day.
+
+#### Investing portfolio
+- **Image:** the total value large, a line chart of its change beneath, and the period selectable.
+- **Big idea:** the figure and its shape are the first thing seen.
+- **Key concepts:** one figure, one chart, period switch.
+- **Steal this:** a large total with a chart that has a clear start.
+- **Use it if:** a value changes over time and is checked often.
+
+#### Transit next departure
+- **Image:** the next departure in large digits for the saved stop, and later ones in a quiet strip.
+- **Big idea:** the answer is on the screen before any touch.
+- **Key concepts:** next, glance, saved stop.
+- **Steal this:** open on the answer for the person's usual case.
+- **Use it if:** the screen is opened many times a day for one question.
+
+# references/premium-onboarding.md
+
+## Premium references: first runs
+
+Cards of first runs that ask, reply and hand the person something before they are asked for anything. Read three of them before writing the conventional candidate of a first run (`flow/explore.md`), and set the capture beside three of them in the premium pass (`flow/review.md`). A card is a mechanism, not a layout. The rules these flows answer to are `onboard-` and `prem-`.
+
+Same fields and same caution as `references/premium-paywall.md`: open a capture of the product before borrowing anything from a card.
+
+#### Sleep app for parents (2026)
+- **Image:** about ten single-question screens: where they found the app, goals as a multiple choice, the child's birth date, a name, who the person is to the child, then a summary asking whether it is right.
+- **Big idea:** the flow is a conversation, and the summary lets the person correct it.
+- **Key concepts:** one question per screen, progress bar, fixed button, editable summary.
+- **Steal this:** end the questions with a read-back that can be edited.
+- **Use it if:** the product is personalised by facts about the person or someone close to them.
+#### Sleep app for parents, reply (2026)
+- **Image:** a question that names the child and the person's role from earlier answers.
+- **Big idea:** the product shows that it listened.
+- **Key concepts:** answer reuse, name.
+- **Steal this:** use an answer on the very next screen.
+- **Use it if:** you collect a name or a role.
+#### Sleep app for parents, processing (2026)
+- **Image:** a "crunching your data" screen, then one fact with a chart before the offer.
+- **Big idea:** the wait is used to explain why the plan fits.
+- **Key concepts:** named wait, one reason, chart.
+- **Steal this:** follow the wait with a single piece of evidence.
+- **Use it if:** a plan is built from the answers.
+#### Sleep app for parents, first screen (2026)
+- **Image:** a store badge and a rating between laurels under the title.
+- **Big idea:** trust is placed before the first question.
+- **Key concepts:** badge, rating.
+- **Steal this:** one badge the store gave, directly under the headline.
+- **Use it if:** the product has one.
+#### Sticker album app (2026)
+- **Image:** choose an album, open a free pack, peel the first sticker, and see "one down, two to go".
+- **Big idea:** the first run is the product, with the reward granted.
+- **Key concepts:** core action, free reward, progress count, verb buttons.
+- **Steal this:** let the person do the main thing once and keep what they made.
+- **Use it if:** the main action is a delight in itself.
+#### Duolingo
+- **Image:** a lesson starts before an account is asked for.
+- **Big idea:** the person tries before they commit.
+- **Key concepts:** play first, account later.
+- **Steal this:** move sign-up after the first success.
+- **Use it if:** the product can run without an identity.
+#### Headspace
+- **Image:** a short set of questions about goals, followed by a calm, personalised welcome.
+- **Big idea:** the questions set the tone as well as the plan.
+- **Key concepts:** goals, tone.
+- **Steal this:** write the questions in the product's voice.
+- **Use it if:** the product's feel is part of the value.
+#### Noom
+- **Image:** a long quiz with a progress bar, interleaved with short messages that speak back.
+- **Big idea:** each question earns a reply, so the quiz feels like attention.
+- **Key concepts:** reply to answers, long flow made light.
+- **Steal this:** a line after a group of questions that says what was learned.
+- **Use it if:** the flow has more than five questions.
+#### Cal AI
+- **Image:** goal, body measurements and activity in single screens, then a plan with a target.
+- **Big idea:** the plan is a number the person helped make.
+- **Key concepts:** inputs, target.
+- **Steal this:** present the result of the inputs as a figure with a chart.
+- **Use it if:** the output is a number.
+#### Finch
+- **Image:** a character welcomes the person, asks their name, and asks them to name a pet.
+- **Big idea:** the relationship begins with something the person owns.
+- **Key concepts:** mascot, naming, ownership.
+- **Steal this:** let them name or choose something that stays in the product.
+- **Use it if:** a character is central.
+#### Fabulous
+- **Image:** a soft, paced introduction with a guide's voice and a few commitments.
+- **Big idea:** the guide asks for a small promise before the product starts.
+- **Key concepts:** guide, commitment.
+- **Steal this:** ask for one thing they will do.
+- **Use it if:** the product depends on habit.
+#### Calm
+- **Image:** a question about why the person is here, then a first calming scene.
+- **Big idea:** one question, one immediate payoff.
+- **Key concepts:** one question, instant use.
+- **Steal this:** a first session that lasts seconds.
+- **Use it if:** the product can be tasted quickly.
+#### Strava
+- **Image:** a choice of activities and a connection to a device or a contacts list, each with the reason beside it.
+- **Big idea:** every permission arrives with its benefit.
+- **Key concepts:** permission rationale, activity choice.
+- **Steal this:** ask for access on the screen that shows what it unlocks.
+- **Use it if:** the product asks for sensors or contacts.
+#### Photo editing app
+- **Image:** a sample photo already edited, before and after, then the person's own picture.
+- **Big idea:** the person sees the result on an example before they supply their own.
+- **Key concepts:** sample, before and after.
+- **Steal this:** a done example on the first screen.
+- **Use it if:** the product transforms input.
+#### Language app with placement
+- **Image:** a short level test that adapts, then a plan.
+- **Big idea:** the test is the first lesson.
+- **Key concepts:** adaptive, placement.
+- **Steal this:** make the assessment feel like use.
+- **Use it if:** the product has levels.
+#### Budget app
+- **Image:** a choice of what the person wants to achieve, then one account connection with a clear scope line.
+- **Big idea:** the sensitive step is small and explained.
+- **Key concepts:** goal, connect with scope.
+- **Steal this:** state what is read and what is never done.
+- **Use it if:** the product needs a connection to money data.
+#### Meditation timer
+- **Image:** a duration picker and a start button on the first screen, and nothing else.
+- **Big idea:** the first run has no first run.
+- **Key concepts:** immediate use, defaults.
+- **Steal this:** make the first screen the product with sensible defaults.
+- **Use it if:** the product has a single obvious job.
+#### Kids learning app
+- **Image:** a mascot asks for the child's name and avatar, then opens a map with the first stop open and the rest locked.
+- **Big idea:** the child makes a first choice and sees where they are going.
+- **Key concepts:** avatar, map, locked later stops.
+- **Steal this:** show the whole path with only the first step open.
+- **Use it if:** the audience is children.
+#### Fitness tracker
+- **Image:** goal, level and days per week as three screens, then a first week laid out.
+- **Big idea:** the person leaves with a plan they can see.
+- **Key concepts:** three inputs, first week.
+- **Steal this:** end on the first concrete thing to do.
+- **Use it if:** the product plans.
+#### Notes app
+- **Image:** a blank page with a cursor and a one-line hint.
+- **Big idea:** no setup, the product is already open.
+- **Key concepts:** empty start, hint.
+- **Steal this:** a hint line that disappears on the first touch.
+- **Use it if:** the first action takes no input from the product.
+
+# references/premium-paywall.md
+
+## Premium references: paywalls
+
+Cards of offer screens that make the choice easy and the value clear. Read three of them before writing the conventional candidate of a paywall (`flow/explore.md`), and set the capture beside three of them in the premium pass (`flow/review.md`). A card is a mechanism to understand, never a layout to copy: taking a card whole breaks `comp-distinct`. The rules these screens answer to are `sub-`, `pay-` and `prem-`.
+
+Every card has the same fields. A card with a year in its heading describes a screen from the notes the skill was written from, and one without is written from the product as remembered. Neither was checked against a screenshot here, so open a capture of the product before borrowing anything from a card.
+
+#### Duolingo (2026)
+- **Image:** the plans stacked, the dearest at the top, each with its price over a shorter period.
+- **Big idea:** the first price seen is the high one, so the next looks reasonable.
+- **Key concepts:** anchor, plan order, price per period.
+- **Steal this:** lead with the plan that costs most when the saving on the others is real.
+- **Use it if:** the plans differ by length and the long one is the one you want chosen.
+#### Headspace (2026)
+- **Image:** a vertical timeline of the trial before any price: today, a reminder, the first charge.
+- **Big idea:** the person sees what will happen before they are asked to pay.
+- **Key concepts:** trial timeline, reminder, trust.
+- **Steal this:** draw three dated stops and put the price after them.
+- **Use it if:** the product has a free trial that converts by itself.
+#### Cal AI (2026)
+- **Image:** the exact date of the first charge and a "nothing due now" line directly above the button.
+- **Big idea:** removing the fear of an unexpected charge removes the hesitation.
+- **Key concepts:** amount due today, billing date, button proximity.
+- **Steal this:** write the zero and the date in the same eye line as the action.
+- **Use it if:** a trial or an intro price exists.
+#### Strava and Runna (2026)
+- **Image:** two apps sold as one bundle, with a discount badge on the pair.
+- **Big idea:** a bundle makes the price a saving instead of a cost.
+- **Key concepts:** bundle, badge, cross-sell.
+- **Steal this:** name what the person gets by taking both and what it saves.
+- **Use it if:** you own or partner with a second product the same person uses.
+#### Flo (2026)
+- **Image:** a single five-star rating directly above the plan cards.
+- **Big idea:** proof placed at the moment of choice outweighs proof placed elsewhere.
+- **Key concepts:** social proof, placement.
+- **Steal this:** one real rating between the title and the plans.
+- **Use it if:** the store rating is high and current.
+#### Babbel (2026)
+- **Image:** no monthly plan, and every plan labelled with a price per month.
+- **Big idea:** a shorter menu and one unit of price make the comparison easy.
+- **Key concepts:** fewer plans, one unit, no decoy.
+- **Steal this:** drop the plan nobody should pick, and show the rest in the same unit.
+- **Use it if:** a long commitment is what the product needs to retain people.
+#### Peloton (2026)
+- **Image:** plan names that describe the person's situation, and not tier words.
+- **Big idea:** the person finds themselves in a name before they read a price.
+- **Key concepts:** naming, segmentation.
+- **Steal this:** name a plan for who it is for.
+- **Use it if:** the plans really do serve different people.
+#### Remini (2026)
+- **Image:** a before and after at the top, and a yearly plan priced per week.
+- **Big idea:** show the result first and make the price small by dividing it.
+- **Key concepts:** outcome, per-week price.
+- **Steal this:** a pair of images before any plan appears.
+- **Use it if:** the product transforms something the person supplies.
+#### Speak (2026)
+- **Image:** a chart of the person's progress with the app against without it, and a promise with a number.
+- **Big idea:** the offer is a trajectory, not a feature list.
+- **Key concepts:** projection, outcome, figure.
+- **Steal this:** one plotted line pair on the first screenful.
+- **Use it if:** the product's result accumulates over time.
+#### Sleep app for parents (2026)
+- **Image:** a dated trial timeline, the amount due today, and a button naming the result.
+- **Big idea:** every doubt is answered on the screen before the person asks it.
+- **Key concepts:** timeline, zero today, outcome verb, small cancel line.
+- **Steal this:** put the answers to "when do I pay" and "can I leave" under the button.
+- **Use it if:** the buyer is cautious, a parent or a first-time subscriber.
+#### Three-plan card row with a middle tag (2026)
+- **Image:** three equal cards, the centre one outlined in the accent colour with a tag above.
+- **Big idea:** one visual difference is enough to make a recommendation.
+- **Key concepts:** equal cards, one outline, tag.
+- **Steal this:** one outline and one tag, nothing else varied.
+- **Use it if:** three plans exist and one is the target.
+#### Calm
+- **Image:** a full-bleed scenic image behind the offer, with the plans in a panel over it.
+- **Big idea:** the screen already feels like the product.
+- **Key concepts:** media ground, panel, mood.
+- **Steal this:** use the product's own imagery as the ground and keep the panel opaque enough to read.
+- **Use it if:** the product is a feeling.
+#### Spotify
+- **Image:** plan cards with an introductory price on the first period and the standard price in smaller type under it.
+- **Big idea:** the person sees the low price and the true price in one place.
+- **Key concepts:** intro price, standard price disclosed.
+- **Steal this:** the later price in the same card as the first.
+- **Use it if:** there is an introductory price.
+#### Noom
+- **Image:** a result projected for the person from their quiz answers, then the plan.
+- **Big idea:** the offer is built from what the person just said.
+- **Key concepts:** personalised projection, quiz.
+- **Steal this:** carry two or three of their answers onto the offer.
+- **Use it if:** a first run collected answers.
+#### Fitbod
+- **Image:** a preview of the plan the person will get, locked behind the offer.
+- **Big idea:** the thing being sold is already visible.
+- **Key concepts:** preview, locked content.
+- **Steal this:** show a real generated output, blurred or partial.
+- **Use it if:** the product generates something for the person.
+#### Audible
+- **Image:** one plan, one price, a short list of what is included, one button.
+- **Big idea:** a single plan removes the choice.
+- **Key concepts:** one plan, short list.
+- **Steal this:** when there is one thing to buy, do not invent a second.
+- **Use it if:** the product has a single tier.
+#### YouTube Premium
+- **Image:** the price, the benefits as a few lines with simple marks, a family plan as a second option.
+- **Big idea:** the benefits are things the person already wants removed or added.
+- **Key concepts:** removal as value, family plan.
+- **Steal this:** state benefits as what stops being annoying.
+- **Use it if:** the free product has a clear annoyance.
+#### Canva
+- **Image:** a grid of locked templates and a short upgrade line when a locked one is tapped.
+- **Big idea:** the offer appears at the moment the person wants the locked thing.
+- **Key concepts:** contextual offer, lock.
+- **Steal this:** raise the paywall from the item that was wanted.
+- **Use it if:** the free tier has visible paid items.
+#### Finch
+- **Image:** the product's character on the offer screen, and the plans below it.
+- **Big idea:** the mascot is the reason to stay.
+- **Key concepts:** mascot, warmth.
+- **Steal this:** put the character in the hero and have it say the one line.
+- **Use it if:** a character carries the product.
+#### Photo editing upgrade sheet
+- **Image:** a sheet over the editor, with the edit the person just tried shown as the preview.
+- **Big idea:** the paywall is a continuation of what they were doing.
+- **Key concepts:** sheet over context, own content.
+- **Steal this:** show the person's own work on the offer.
+- **Use it if:** the paid step comes in the middle of a task.
+
+# references/premium-store-screenshots.md
+
+## Premium references: store images
+
+Cards of store listing images. Read three before writing the images for a listing (`flow/explore.md`), and set the capture beside three in the premium pass (`flow/review.md`). A card is a mechanism, never a layout to copy. The rules are the store ones in `prem-` and `icon-app`.
+
+Same fields as `references/premium-paywall.md`.
+
+#### Skills app, first image (2026)
+- **Image:** a large promise in three lines, a rating and a user count, and the phone below.
+- **Big idea:** the first image is the whole pitch.
+- **Key concepts:** promise, proof, thumbnail legibility.
+- **Steal this:** the promise in at most three lines, with proof beside it.
+- **Use it if:** the first image is all that is seen in search results.
+#### Skills app, benefit images (2026)
+- **Image:** one benefit per image, with one word of the title in a highlight colour.
+- **Big idea:** the eye lands on the word that matters.
+- **Key concepts:** one benefit, highlight, title outside the phone.
+- **Steal this:** highlight one word per title.
+- **Use it if:** the images are skimmed.
+#### Coin game images (2026)
+- **Image:** coins and stickers coming out of the phone frame.
+- **Big idea:** the product's world escapes the screen.
+- **Key concepts:** breakout, depth.
+- **Steal this:** let two or three objects cross the frame.
+- **Use it if:** the product has a tangible world.
+#### Cleaner app images (2026)
+- **Image:** a before and after on the same input.
+- **Big idea:** the improvement is visible without reading.
+- **Key concepts:** before and after, same input.
+- **Steal this:** two halves of one image.
+- **Use it if:** the product removes or improves something.
+#### Skills app, last image (2026)
+- **Image:** the stars and one line of praise from a user.
+- **Big idea:** the listing ends on other people.
+- **Key concepts:** reviews, stars.
+- **Steal this:** the last image as reviews.
+- **Use it if:** there are good real reviews.
+#### Mascot listing (2026)
+- **Image:** the same mascot in the app, in the store images and on the web page.
+- **Big idea:** one character is a brand.
+- **Key concepts:** mascot, consistency.
+- **Steal this:** one drawing across every surface.
+- **Use it if:** a mascot exists.
+
+#### Language app listing
+- **Image:** a bright ground, the mascot large in the first image, one short line per image.
+- **Big idea:** the listing already looks like the product's voice.
+- **Key concepts:** mascot, bright ground, short lines.
+- **Steal this:** make the first image the character and the promise.
+- **Use it if:** the product has a character and a tone.
+
+#### Meditation app listing
+- **Image:** calm full-bleed scenes with one line of text over each, the phone small or absent.
+- **Big idea:** the mood is the message.
+- **Key concepts:** full-bleed, mood, little text.
+- **Steal this:** let the image carry the feeling and keep the line short.
+- **Use it if:** the value is a feeling.
+
+#### Productivity app listing
+- **Image:** the product's real screen large, one benefit as a heading above it, a single background colour per image.
+- **Big idea:** the product is the picture, and the heading is the reason.
+- **Key concepts:** real screen, heading, one colour per image.
+- **Steal this:** show the actual screen and name the benefit above it.
+- **Use it if:** the interface is attractive on its own.
+
+#### Marketplace listing
+- **Image:** photographs of the places or items first, the interface second.
+- **Big idea:** the content is the draw.
+- **Key concepts:** content first, interface second.
+- **Steal this:** lead with what people come to look at.
+- **Use it if:** the value is what the catalogue holds.
+
+#### Fitness listing
+- **Image:** people exercising cut out over a colour field, with the app screen overlapping them.
+- **Big idea:** the person comes first and the app supports them.
+- **Key concepts:** cut-outs, overlap, colour field.
+- **Steal this:** let the person overlap the phone frame.
+- **Use it if:** the product is about a body in motion.
+
+#### Finance listing
+- **Image:** a large figure on each image as the heading, and the interface showing that figure.
+- **Big idea:** a number is the headline.
+- **Key concepts:** figure as heading, matching screen.
+- **Steal this:** use the product's best number as the title.
+- **Use it if:** the product has an impressive true figure.
+
+#### Game listing
+- **Image:** the first image is the best moment of play, the next ones show variety, and one shows rewards.
+- **Big idea:** show what playing feels like in the first second.
+- **Key concepts:** best moment, variety, rewards.
+- **Steal this:** open on action and not on a menu.
+- **Use it if:** the game looks good in motion.
+
+#### Creative tool listing
+- **Image:** before and after pairs of edited work, with the tool visible at the bottom.
+- **Big idea:** the output sells it.
+- **Key concepts:** results, tool strip.
+- **Steal this:** show finished work beside its source.
+- **Use it if:** the person makes something with it.
+
+#### Social app listing
+- **Image:** people's faces and a conversation in the first image, a short line on safety or privacy later.
+- **Big idea:** belonging first, reassurance second.
+- **Key concepts:** people, belonging, trust.
+- **Steal this:** put a human in the first image.
+- **Use it if:** the product connects people.
+
+#### Utility app listing
+- **Image:** one problem per image written as a question, and the screen that answers it.
+- **Big idea:** the person sees their own problem named.
+- **Key concepts:** question heading, matching answer.
+- **Steal this:** phrase each heading as the person's problem.
+- **Use it if:** the product solves separate small problems.
+
+#### Listing with a dark theme
+- **Image:** images set on a dark ground with one accent colour for the highlighted word.
+- **Big idea:** a dark ground makes the interface glow and the accent pop.
+- **Key concepts:** dark ground, accent word.
+- **Steal this:** a dark ground when the interface is dark too.
+- **Use it if:** the product ships a strong dark appearance.
+
+#### Listing with a video preview
+- **Image:** a short preview that shows the main action in the first seconds, followed by the images.
+- **Big idea:** movement shows what a still cannot.
+- **Key concepts:** preview, first seconds.
+- **Steal this:** open the preview on the main action.
+- **Use it if:** the product's value is motion or a flow.
+
+#### Listing that shows the unlock
+- **Image:** the last images show what the paid tier adds, framed as a result.
+- **Big idea:** the listing prepares the person for the offer.
+- **Key concepts:** paid tier, result.
+- **Steal this:** one image for what the paid tier gives.
+- **Use it if:** the product has a paid tier.
+
+#### Listing with a localised first image
+- **Image:** the first image's heading written in the storefront's language.
+- **Big idea:** the promise is read in the reader's own language.
+- **Key concepts:** localisation, first image.
+- **Steal this:** translate the first image at least.
+- **Use it if:** the product ships in several storefronts.
 
 # references/search-controls.md
 

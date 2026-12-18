@@ -188,6 +188,25 @@ When this harness can spawn sub-agents and the review covers one screen or one f
 
 Then reconcile: the judged score stands unless a measurement contradicts it, and every score a measurement moved is printed with both numbers. The report is one table, not one pass after the other. When they could not be kept apart, the report says so on its first line.
 
+### The premium pass
+
+The rules above find what is wrong, and a screen with nothing wrong can still be one nobody wants. This pass asks the other question, on every screen that reaches review, after the grade and before the numbers. It does not change a rule's score or the percentage, and its result is its own line in the report.
+
+Render the screen, as step 3 already requires, and put the capture beside three references of the same kind: for a paywall, a first run, a home, a store image or an icon, the cards in `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md` and `references/premium-app-icon.md`. A screen of a kind with no cards is set beside the project's own screens that were approved, and the report says that is what it was set beside. Open `heuristics/premium-patterns.md` and answer each of its rules that applies, yes or no, pointing at the place in the capture.
+
+Then score four axes from 1 to 5. Each has a test somebody can point at in the image, and none is a mood:
+
+| Axis | A 4 or more means |
+|---|---|
+| First look | Shrunk to thumbnail size, or looked at for a moment, a stranger can say what the screen is and which control is the action. |
+| Finish | Type, spacing, imagery and depth sit at the level of the references, with no region that looks unfinished or placed by default. |
+| Identity | With the logo covered, the screen could only be this product: its colour, drawing, tone and arrangement are not the category's template (`comp-distinct`). |
+| Desire | The screen shows the result the person wants, or the person in it, and not only what the product can do. |
+
+A score under 4 on an axis is written as a list of concrete changes, each naming the element, and the loop goes to `flow/build.md` with them. A change that moves the arrangement is not a build fix: it goes to `flow/explore.md`, as a `comp-` violation does. A "no" on a rule of `premium-patterns` feeds the axis it belongs to and is never a violation by itself.
+
+The pass is as honest as the rest of the review: an axis with no capture to point at is `unrun`, and an `unrun` axis does not close the screen.
+
 ## 4. The numbers
 
 Every scored rule counts with the weight of its severity, so the total says how much of what matters held, not how many rules did:
@@ -225,6 +244,7 @@ Bands read off the percentage, since the maximum moves with the scope:
 
 The report goes in the response, in this order:
 
+0. **Premium pass.** One line under the header: the four axes with their scores, what the capture was set beside, and the changes owed for any axis under 4.
 1. **Header.** What was reviewed, the scope, the status first, then the violations counted by severity, the total, the percentage, the coverage, and the band when the status is `CLEAN`. `BLOCKED` names the rule ids that block.
 2. **The table.** Columns: rule, severity, score or pass and fail, evidence, finding. Print every rule at 4 or below and every one of the always-in-scope nine, then one line per file for the rest: file, rules scored, weighted average, lowest.
 3. **Violations.** Every rule at 1, 2 or `fail`, ordered by severity and then by what it costs the person using the app, and never by how easy it is to fix. Each names the rule id, the file and line, what the user meets, and the fix. Say plainly when the screen is unusable one-handed, loses work on interruption, or has no failure state, and do not bury it under smaller findings.
@@ -280,11 +300,12 @@ First run: there is nothing to compare against. Say so in one line, name it the 
 - Any rule at 1, 2 or `fail`: go back to `flow/build.md` with this report and fix them, P0 and P1 first, then review again.
 - A violation in a `comp-` rule where the arrangement itself is the problem is not a build fix. Go back to `flow/explore.md`: a composition nobody chose is repaired by choosing one, and patching the code leaves it unchosen.
 - Drift where the code is right and the brief is stale: correct the brief and carry on. Drift where the brief is right and the code left the approved structure: that is hierarchy, actions, states or navigation moving without anyone deciding it, so go back to `flow/spec.md`, not to build.
-- Stop when all four of these hold, and not because a number was reached. An average of 4.2 closes nothing by itself:
+- Stop when all five of these hold, and not because a number was reached. An average of 4.2 closes nothing by itself:
   1. no P0 or P1 rule is a violation, so the status is not `BLOCKED`;
   2. no rule at all is at 1, 2 or `fail`;
   3. no spec drift is left unresolved, in either direction;
-  4. every rule the checklist marks `[device]`, and every one of the nine always in scope, has been checked on the evidence it requires, so none of them is `unrun`.
+  4. every rule the checklist marks `[device]`, and every one of the nine always in scope, has been checked on the evidence it requires, so none of them is `unrun`;
+  5. each of the four axes of the premium pass is at 4 or more, with its capture.
 
   Then report what was built, what was checked, what was excused and what was not seen. A run that meets the first three and not the fourth has not closed the screen: it says which checks are outstanding and what would run them.
 

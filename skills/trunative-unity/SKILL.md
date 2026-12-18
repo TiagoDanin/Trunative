@@ -13,6 +13,17 @@ A phone is not a small desktop. Input is imprecise and one-handed, the session g
 
 **Variation is not exploration.** Changing spacing, colour, radius, type, wording or the size of a component does not produce a second layout. A second layout changes where things sit relative to each other, or how the person operates them.
 
+## What premium means here
+
+Passing the rules is the floor. A screen that sells, welcomes or is returned to every day is also judged by four things anyone can point at in a render, and review scores each from 1 to 5 in its premium pass:
+
+- **First look.** At thumbnail size, or after a moment, a stranger says what the screen is and which control is the action.
+- **Finish.** Type, spacing, imagery and depth hold up beside real products of the same kind.
+- **Identity.** With the logo covered, the screen could only be this product.
+- **Desire.** It shows the result the person wants, or the person in it, and not only what the product can do.
+
+The comparison is made against cards of real screens, `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md` and `references/premium-app-icon.md`, and against the rules in `heuristics/premium-patterns.md`. Explore reads the cards before it writes the conventional candidate, so the familiar layout is the best known one and not a remembered one.
+
 ## Flow
 
 Follow it in order. Never skip init, never end on build.
@@ -22,7 +33,7 @@ Follow it in order. Never skip init, never end on build.
 3. **explore**, read `flow/explore.md`. Inside spec, between the brief and the wireframe. It names the layout the screen would get by default, writes three candidates that differ in structure, each from the brief alone, measures how far apart they are, and only then judges them and picks one.
 4. **build**, read `flow/build.md`. One screen, one component, or one flow at a time.
 5. **review**, read `flow/review.md`. Runs on the code that was just written, and again on request over a finished screen. It scores every rule in scope from 1 to 5, or pass or fail where the rule is binary. A 1, a 2 or a fail is a violation, and a violation on a P0 or P1 rule blocks the screen whatever the percentage says.
-6. **loop**, back to build while review reports violations. Stop when review comes back clean.
+6. **loop**, back to build while review reports violations or an axis of its premium pass is under 4. Stop when review comes back clean and every axis is 4 or more.
 
 A task does not have to be called UI work to be UI work. A change that adds a system prompt, a dialog or a sheet, an ad placement, a notification, a review or rating prompt, a permission request, a paywall, or anything an analytics event or a remote flag puts on screen changes what the person sees and when, so it takes this flow from init, with spec deciding as it would for a screen, and review running on every screen it can appear over.
 
@@ -112,6 +123,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `heuristics/game.md` | `game-` | a play surface and its HUD, what shows per game state, the centre of the play area, control zones, pausing on lost attention and held touches, the result of a round and the offers on it, locked levels, when a rewarded offer appears, progress across process death, music and effects, words painted into art |
 | `heuristics/economy.md` | `econ-` | virtual currency, lives, energy, daily caps and unlock costs: the cost on the control, contents and odds, affordability and the smallest pack that covers it, a gate shown at the entry, a disabled buy control, bundles already owned, pack bonuses and value badges, several balances and expiring credits, currency bought with money |
 | `heuristics/gamification.md` | `gamify-` | streaks, points, levels, badges, rankings, quests and random rewards: what counts and whose midnight ends a day, the home counter's done and not yet states, the celebration starting from the value before, the week strip, the next target in the act's unit, celebration sized to the milestone, protected and broken runs, the record behind the counter, points split by source, level bars with both ends, rewards inside a task, the person's own row and the cut-offs, deadline goals that can be declined, badges that say what earned them, outcomes shown before a reveal, copy that praises without threatening |
+| `heuristics/premium-patterns.md` | `prem-` | what screens people point at as well made do, as yes or no questions for the premium pass: an offer that shows the outcome, plans in equal cards with one tagged, the amount due today beside the button, a trial timeline, proof at the action, a first run that asks before it offers, one large figure, tiles that draw their data, progress as a route, one strong image, one accent on a neutral ground, a dark pill button, motion that shows the result, store images with one promise each, the app icon |
 | `heuristics/learning.md` | `learn-` | lessons, quizzes, drills and flashcards: teaching before testing, defining terms, feedback after an answer, a question answerable from its own screen, both endings of an interaction, items that come back, how much a wrong answer weighs, committing a choice, scores before the first answer, a lesson resumed after the process dies |
 
 **Platform and engineering.** Same tier and same pass as the rows above, kept in `platform/` because they are a different kind of rule. Everything in `heuristics/` says what the person experiences. These three say how the code underneath has to behave for that experience to hold: transport, scheduling, the frame budget. They name more APIs than any other file, which makes them the part that ages, so read them for the behaviour they require and treat each API as today's way of getting it. A rule here is opened, scored and blocks exactly like any other.
@@ -122,7 +134,7 @@ It fails in two quiet ways. Judging by the feature closes a file that owns somet
 | `platform/performance.md` | `perf-` | cold start, the main thread, the frame budget, image decoding, memory, power, app size, and measuring instead of guessing |
 | `platform/background-work.md` | `bg-` | what may run at all, now or later, periodic work, visible and stoppable, the foreground service last, declared types, location, durability, exact time, push wake-ups, restriction, exemption, failing while away |
 
-Lookup material, read on demand for one value and never as background: `references/color-construction.md`, `references/type-scales.md`, `references/fonts.json`, `references/input-fields.md`, `references/navigation-containers.md`, `references/motion-tokens.md`, `references/capability-checks.md`, `references/launch-surface.md`, `references/icon-and-image-assets.md`, `references/search-controls.md`, `references/wireframe-frame.md`, `references/design-grammars.md`, `references/accepted-exceptions.md`, `references/paywall-anatomy.md`.
+Lookup material, read on demand for one value and never as background: `references/color-construction.md`, `references/type-scales.md`, `references/fonts.json`, `references/input-fields.md`, `references/navigation-containers.md`, `references/motion-tokens.md`, `references/capability-checks.md`, `references/launch-surface.md`, `references/icon-and-image-assets.md`, `references/search-controls.md`, `references/wireframe-frame.md`, `references/design-grammars.md`, `references/accepted-exceptions.md`, `references/paywall-anatomy.md`, `references/premium-paywall.md`, `references/premium-onboarding.md`, `references/premium-home.md`, `references/premium-store-screenshots.md`, `references/premium-app-icon.md`.
 
 ## Always in scope
 
@@ -139,7 +151,7 @@ A splash screen, a settings list and a chart all answer these. Open the file tha
 
 ## Loading rules
 
-- Open every base file, then every extra file this screen touches, settled by the pass over the Extra table rather than from memory of what the folder holds. Reading all of it wastes the context the code needs, and closing a file because the screen looked simple wastes the review.
+- Build reads the base as a brief, `npx trunative rubric --format brief`, and opens a base file in full where a rule's line is not enough. Review opens every base file in full. Either way, then open every extra file this screen touches, settled by the pass over the Extra table rather than from memory of what the folder holds. Reading all of it wastes the context the code needs, and closing a file because the screen looked simple wastes the review.
 - Read `references/` on demand, for one specific number or API. Never as background.
 - What was read is gone once the context is compacted or reset, and a summary of a rule is not the rule. After either, open this file, the flow file of the current step and the screen's brief again before the next line of work.
 - Work handed to a sub-agent, a workflow or a parallel worker carries the flow file of its step and the brief it builds against, by path, never a paraphrase of them. A worker that only received the orchestrator's summary is working without this skill.

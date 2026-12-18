@@ -28,7 +28,7 @@ If framing it turns out to move hierarchy, actions, states or navigation after a
 
 ## 2. Load only what applies
 
-Read `DESIGN.md` for the tokens and `STACK.md` for the primitives that reach them. Then open every file under **Base** in `SKILL.md`, and from **Extra** the files this screen triggers. Do not read the whole folder. Use `references/` on demand, for a specific number or platform API, never as background reading.
+Read `DESIGN.md` for the tokens and `STACK.md` for the primitives that reach them. Then read **Base** in `SKILL.md` as a brief and not file by file: run `npx trunative rubric --format brief`, which prints every base rule as its id, severity, title and Check line, a fraction of the size of the files. Open the whole file of a family only when a rule in it applies and its line does not say enough to write against, and open every file in full for the review. From **Extra** open the files this screen triggers, in full, as before. Do not read the whole folder. Use `references/` on demand, for a specific number or platform API, never as background reading.
 
 Base is not part of this choice. Colour, text, targets, layout, states, actions, words, motion and artwork are on a splash screen and on a chart alike, so deciding a screen does not touch one of them is not a decision this step gets to make.
 
