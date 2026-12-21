@@ -24,7 +24,7 @@ Each entry: what to **build**, what it **moves**, what keeps it **shippable**, a
 
 ### Targeting and experiments
 
-The patterns below the first four read who the person is. These four are what they read from.
+The patterns in the sections after this one read who the person is. The ones here are what they read from.
 
 **Return probability.** A per person estimate of coming back tomorrow, recomputed every day, that decides which intervention each person gets.
 - Build: features from the last weeks of use (sessions per day, how each session started, from a notification or from the icon, mistakes or failures in the last session, a crash since the last open, days since the last purchase), a model trained on whether the person came back the next day, a score stored per person, and the previous score kept beside it so a drop is visible. Below a threshold, the person gets the cheapest intervention that works for their segment: an easier session, a reminder, a streak freeze, a discount.
@@ -434,7 +434,7 @@ The patterns below the first four read who the person is. These four are what th
 
 ## 3. What it does not build
 
-These are not growth patterns but misrepresentation or taking money without a clear yes. They are what gets apps removed and companies fined, and asked for by name, this command builds the lever in the right column and says it did:
+These are not growth patterns but misrepresentation or taking money without a clear yes. They are what gets apps removed and companies fined, so when one is asked for by name, build the lever in the right column and say so:
 
 | Asked for | Built instead |
 |---|---|

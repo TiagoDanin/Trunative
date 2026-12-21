@@ -53,7 +53,7 @@ Then sort what was found by who wrote it:
 - **Primary**: the company's own writing or data about its own product, an engineering post, a conference talk, a published experiment, the platform's documentation.
 - **Secondary**: a vendor's blog, a teardown by someone who sells to the category, a roundup, a newsletter. These describe what a product does and are weaker on why it works.
 
-A figure is used only with its source named beside it. A percentage or a lift that arrives without one is dropped, however often it has been repeated.
+A figure is used only with its source named beside it. A percentage or a lift that arrives without one is dropped, however often it has been repeated. The figures inside `heuristics/premium-patterns.md` say how common or how effective a pattern is, and they never go in the `Research` line.
 
 Write the `Research` line of step 6: what was found, which source is primary and which is secondary, what was borrowed and what was deliberately left. Borrowed means a relation, a step or a mechanism, never a sentence or a drawing. The findings go to the conventional candidate first, since they describe what the category already does, and the spatial and contextual candidates are still written from the brief alone, with the findings as what they have to depart from or improve on.
 
@@ -85,13 +85,13 @@ Operates     one tap on the figure, horizontal swipe through later departures
 Write each one from the brief, not from the previous candidate. A candidate written with another one in view comes out as a revision of it.
 
 <If agent="claude">
-When the task is one screen or one flow and the Agent tool is available, spawn three sub-agents in one message, one per lens. Each receives the brief, the context line from step 2, the lens, and the two reference files, and nothing else: not the default line, not the other lenses, not the heuristics. The conventional one also gets the Research line. Each returns its five lines.
+When the task is one screen or one flow and the Agent tool is available, spawn three sub-agents in one message, one per lens. Each receives the brief, the context line from step 2, the lens, and the reference files named above that fit the screen, and nothing else: not the default line, not the other lenses, not the heuristics. The conventional one also gets the Research line and the three cards chosen in the research step. Each returns its five lines.
 
 Write them yourself, one at a time, when no Agent tool is available (you are already a sub-agent, or the harness has none), or when the work is a batch of screens where three sub-agents per screen would cost more than the screens themselves. Re-read the brief before each candidate and never quote, compare against or refer to a candidate already written. Either path is legitimate; the one taken goes in the `Path` line of step 6.
 </If>
 
 <If agent="codex,antigravity,opencode,other">
-When the task is one screen or one flow and this harness can spawn sub-agents, spawn one per lens. Each gets the brief, the context line, the lens and the two reference files, and nothing else. When it cannot, or when the work is a batch of screens where three sub-agents per screen would cost more than the screens themselves, write the candidates one at a time, re-reading the brief before each and never quoting, comparing against or referring to a candidate already written. The comparison happens in step 4, and doing it earlier is how three candidates become one. The path taken goes in the `Path` line of step 6.
+When the task is one screen or one flow and this harness can spawn sub-agents, spawn one per lens. Each gets the brief, the context line, the lens and the reference files named above that fit the screen, and nothing else. The conventional one also gets the Research line and the three cards chosen in the research step. When it cannot, or when the work is a batch of screens where three sub-agents per screen would cost more than the screens themselves, write the candidates one at a time, re-reading the brief before each and never quoting, comparing against or referring to a candidate already written. The comparison happens in step 4, and doing it earlier is how three candidates become one. The path taken goes in the `Path` line of step 6.
 </If>
 
 Heuristics stay closed during this step. The one constraint a candidate carries while it is being written is the brief: the hierarchy line, the primary action, the six states and the context.
@@ -149,7 +149,7 @@ Judge on the lines instead when the harness cannot show an image, or when the wo
 
 A candidate that breaks a rule is not dropped for that alone. Ask whether the break is in the composition or in a detail: a primary action out of reach is the composition, and a row that would need a taller hit area is a detail build settles.
 
-For a first run, a paywall, a home, the store images or the app icon, the chosen candidate also gets two visual directions: colour, type and imagery, a line or two each, different enough that the owner can tell them apart. Both are drawn in the colour preview of `flow/spec.md`, and compared as images beside three cards of the matching file under `references/`. The direction that goes forward is written in the `Chosen` line.
+For a first run, a paywall, a home, the store images or the app icon, the chosen candidate also gets two visual directions: colour, type and imagery, a line or two each, different enough that the owner can tell them apart. Both are drawn in the colour preview of `flow/spec.md`, and compared as images beside captures of three products from the cards of the matching file under `references/`, found the way the premium pass of `flow/review.md` finds them. The direction that goes forward is written in the `Chosen` line.
 
 Novelty is never the criterion. The candidates were pushed apart so that the choice would be real, and the one that wins is the one that serves the person best, which is sometimes the conventional one. When it is, write why the other two lost. Convergence on the familiar is what owes the explanation, because it is the outcome that happens by itself.
 

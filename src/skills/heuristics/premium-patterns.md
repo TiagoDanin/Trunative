@@ -36,7 +36,7 @@ Their name, or the goal they chose, shown as they gave it. When the value is mis
 
 ## <Rule id="prem-result-verb" severity="p3" description="The button names what happens for the person, and the way out is stated under it" />
 
-A verb of the outcome and not of the transaction. Under it, in small text, the person is told they can stop at any time and where (`sub-cancel`).
+The outcome in the person's words, with the trial or the charge it starts still named on the button (`sub-plan-choice`). Under it, in small text, the person is told they can stop at any time and where (`sub-cancel`).
 
 ## <Rule id="prem-situation-plans" severity="p3" description="Plans are named for the person who picks them, and the dearest leads" />
 
@@ -171,7 +171,7 @@ It is looked at on a dark home screen beside other apps before it is chosen. The
 <Verify rule="prem-trial-timeline">With a trial, a dated timeline of at least three stops comes before the price.</Verify>
 <Verify rule="prem-proof-at-button">A real rating, count or review sits next to the plans or the button.</Verify>
 <Verify rule="prem-name-title">The title uses an answer the person gave, and is complete without it.</Verify>
-<Verify rule="prem-result-verb">The button names an outcome, and the way to cancel is stated under it.</Verify>
+<Verify rule="prem-result-verb">The button names an outcome and the trial or charge it starts, and the way to cancel is stated under it.</Verify>
 <Verify rule="prem-situation-plans">Plan names say who they are for, and a saving shown against the first plan is true.</Verify>
 <Verify rule="prem-hero">The top third is one hero image, and the exit control contrasts against it.</Verify>
 <Verify rule="prem-ask-first">A first run asks one question per screen before any offer, shows progress and ends with a summary.</Verify>

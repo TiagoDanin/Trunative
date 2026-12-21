@@ -47,7 +47,7 @@ Gated by the `Dark UX:` line in `PRODUCT.md` (`not-allowed` when absent): on a r
 
 ## Heuristics
 
-One concern per file, in two tiers. The tier decides when a file is opened, not how much it counts: a rule in an extra file binds exactly like a rule in a base file once the screen touches it.
+One concern per file, in two tiers. The tier decides when a file is opened, not how much it counts: a rule in an extra file binds exactly like a rule in a base file once the screen touches it. The one exception is `heuristics/premium-patterns.md`, answered yes or no in the premium pass of `flow/review.md`.
 
 No screen answers to every rule in the folder. How a rule reaches a screen has four levels, and knowing which one a rule sits at is what keeps a simple screen from being graded against hundreds of lines that are not about it:
 
@@ -62,7 +62,7 @@ The rules mix three kinds of statement and it helps to know which one is in fron
 
 ### Base
 
-Opened on every screen, before writing. Every screen has colour, text, targets, a layout, a composition, states, at least one action, words, a decision about motion, and something drawn, so nobody gets to decide a screen does not touch these. The decision about motion includes deciding that nothing animates: `motion-job` has a still screen at rest, and what is owed is the look at every change of state, not a movement.
+Read on every screen: as the brief before writing, and in full for the review. Every screen has colour, text, targets, a layout, a composition, states, at least one action, words, a decision about motion, and something drawn, so nobody gets to decide a screen does not touch these. The decision about motion includes deciding that nothing animates: `motion-job` has a still screen at rest, and what is owed is the look at every change of state, not a movement.
 
 <Index of="base" />
 

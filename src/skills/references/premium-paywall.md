@@ -2,7 +2,7 @@
 
 Cards of offer screens that make the choice easy and the value clear. Read three of them before writing the conventional candidate of a paywall (`flow/explore.md`), and set the capture beside three of them in the premium pass (`flow/review.md`). A card is a mechanism to understand, never a layout to copy: taking a card whole breaks `comp-distinct`. The rules these screens answer to are `sub-`, `pay-` and `prem-`.
 
-Every card has the same fields. A card with a year in its heading describes a screen from the notes the skill was written from, and one without is written from the product as remembered. Neither was checked against a screenshot here, so open a capture of the product before borrowing anything from a card.
+Every card has the same fields. A card describes a product at one moment, and products change: open a capture of the product before borrowing anything from a card.
 
 ### Duolingo (2026)
 - **Image:** the plans stacked, the dearest at the top, each with its price over a shorter period.

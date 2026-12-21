@@ -84,7 +84,7 @@ Ask which appearances the product ships: following the system, which builds both
 **A stated constraint moves the recommendation off Flutter**, and only a stated one does. Never a preference of yours. When code already exists, or the team already ships in another stack, use what is there and do not ask at all. A Unity project is recognised by `ProjectSettings/ProjectVersion.txt` beside an `Assets/` folder and `Packages/manifest.json`, and records `Stack: unity`; a game the user says is built in Unity is a stated constraint in the same way. Otherwise:
 
 <If stack="flutter, expo, react-native, swiftui, compose, web, unity">
-This copy of the skill was built for one stack, which is the answer. Record it in `STACK.md` with the reason it was chosen, and do not ask.
+When the name of this copy ends in a framework, as `trunative-flutter` does, that framework is the answer: record it in `STACK.md` with the reason it was chosen, and do not ask.
 </If>
 
 <If stack="undecided">
